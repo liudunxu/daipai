@@ -82,6 +82,22 @@
 
 在 GA4 / 百度统计里把这些事件设为转化，就能衡量每条变现路径。
 
+## 5. 每日 SEO 文章自动增长（流量杠杆）
+
+已接好 Vercel Cron：每天 07:00 UTC 打 `/api/seo/cron`，自动挑 1 个 `pending` 关键词生成文章。
+
+**要让它跑起来，需在 Vercel 环境变量设置：**
+```
+CRON_SECRET=<随便一个强随机串>
+```
+- Vercel Cron 会自动把 `CRON_SECRET` 作为 Bearer 头发给该接口；未配置或不匹配一律 401，防止被外部刷 LLM 费用。
+- 护栏：每次最多 1 篇；没有 pending 关键词、或没配 `OPENROUTER_API_KEY`/`MINIMAX_API_KEY` 时直接跳过，不产生费用；失败次日自动重试。
+- 关键词在 `/seo` 后台维护（`seo_keywords` 表，status=pending 的会被依次生成）。
+
+> 成本：约 1 篇/天，LLM 费用很低；文章进入 sitemap + SSR 正文，持续累积长尾流量。
+
+---
+
 ## 还没接、但值得做的（见 ROADMAP）
 
 - **券商开户 CPA / AI 工具返佣**：单价远高于展示广告，适合 `/stock`、`/ai/*`。

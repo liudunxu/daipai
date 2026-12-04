@@ -3,6 +3,10 @@
     {
       "path": "/api/health",
       "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/seo/cron",
+      "schedule": "0 7 * * *"
     }
   ],
   "functions": {
