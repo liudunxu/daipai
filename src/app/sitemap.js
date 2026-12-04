@@ -1,5 +1,8 @@
 import { supabase } from '../lib/supabase'
 
+// 动态渲染：实时查 Supabase。避免构建时 Supabase 恰好暂停/无数据，把空文章列表烤进静态 sitemap。
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap() {
   const baseUrl = 'https://www.zkwatcher.top'
 
