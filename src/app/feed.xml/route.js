@@ -51,15 +51,15 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>极客观察 - AI科技经济资讯</title>
+    <title>AI观察 - AI科技经济资讯</title>
     <link>${baseUrl}</link>
-    <description>极客观察 - 混排AI、科技、经济相关资讯，提供运势查询、实用工具等</description>
+    <description>AI观察 - 混排AI、科技、经济相关资讯，提供运势查询、实用工具等</description>
     <language>zh-CN</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml" />
-    <copyright>Copyright ${new Date().getFullYear()} 极客观察</copyright>
-    <managingEditor>contact@zkwatcher.top (极客观察)</managingEditor>
-    <webMaster>contact@zkwatcher.top (极客观察)</webMaster>
+    <copyright>Copyright ${new Date().getFullYear()} AI观察</copyright>
+    <managingEditor>contact@zkwatcher.top (AI观察)</managingEditor>
+    <webMaster>contact@zkwatcher.top (AI观察)</webMaster>
     ${allItems.map(item => `
     <item>
       <title><![CDATA[${item.title}]]></title>

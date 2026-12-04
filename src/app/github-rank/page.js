@@ -8,7 +8,7 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/github-rank',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: 'GitHub每周热门项目 Top 20',
     description: '追踪GitHub每周最受欢迎的开源项目，包含AI、编程工具、Agent框架等热门项目排行。',
   },

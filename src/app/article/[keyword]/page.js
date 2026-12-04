@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }) {
           </div>
           <div className="px-6 py-4 border-t border-[#eee]">
             <div className="flex justify-between items-center text-xs text-[#999]">
-              <span>极客观察 · 原创文章</span>
+              <span>AI观察 · 原创文章</span>
               <span>{dateText}</span>
             </div>
           </div>

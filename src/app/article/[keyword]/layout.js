@@ -11,20 +11,20 @@ export async function generateMetadata({ params }) {
   const image = article ? firstImage(renderArticleHtml(article.content)) : ''
 
   return {
-    title: `${title} - 极客观察`,
+    title: `${title} - AI观察`,
     description,
     keywords: article?.keyword || '',
     openGraph: {
-      title: `${title} - 极客观察`,
+      title: `${title} - AI观察`,
       description,
       url: canonicalUrl,
       type: 'article',
-      siteName: '极客观察',
+      siteName: 'AI观察',
       ...(image ? { images: [{ url: image }] } : {}),
     },
     twitter: {
       card: image ? 'summary_large_image' : 'summary',
-      title: `${title} - 极客观察`,
+      title: `${title} - AI观察`,
       description,
       ...(image ? { images: [image] } : {}),
     },

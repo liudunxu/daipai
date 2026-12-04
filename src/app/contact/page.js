@@ -13,7 +13,7 @@ export default function ContactPage() {
       return
     }
     // 通过邮件客户端真实送达，避免线索被静默丢弃
-    const subject = encodeURIComponent(`[极客观察留言] 来自 ${form.name}`)
+    const subject = encodeURIComponent(`[AI观察留言] 来自 ${form.name}`)
     const body = encodeURIComponent(`姓名：${form.name}\n邮箱：${form.email}\n\n${form.message}`)
     window.location.href = `mailto:contact@zkwatcher.top?subject=${subject}&body=${body}`
     setSubmitted(true)

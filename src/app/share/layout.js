@@ -8,7 +8,7 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/share',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: '引流素材 - 社交媒体引流文案生成',
     description: '各平台引流文案一键复制',
   },

@@ -1,20 +1,19 @@
 export const metadata = {
-  title: 'A股涨跌预测 - 今日股市运势预测',
-  description: '趣味A股涨跌预测，输入股票代码或名称，预测今日运势！纯属娱乐，仅供消遣。股市有风险，投资需谨慎。',
-  keywords: ['A股预测', '股市预测', '股票运势', '今日股市', '趣味测试', '股票涨跌预测', '今日涨停预测'],
+  title: 'AI财经 - AI概念股今日涨跌趣味预测 | AI观察',
+  description: 'AI 概念股今日涨跌趣味预测，娱乐一下。聚焦人工智能与投资动态。纯属娱乐，仅供消遣，不构成投资建议。股市有风险，投资需谨慎。',
+  keywords: ['AI财经', 'AI概念股', 'AI股票', '人工智能投资', '股市趣味预测', 'AI投资'],
   openGraph: {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/stock',
-    siteName: '极客观察',
-    title: 'A股涨跌预测 - 今日股市运势预测',
-    description: '趣味A股涨跌预测，输入股票代码预测今日运势',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    siteName: 'AI观察',
+    title: 'AI财经 - AI概念股今日涨跌趣味预测',
+    description: 'AI 概念股涨跌趣味预测，仅供娱乐，不构成投资建议',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'A股涨跌预测 - 测测你的股票今日运势',
-    description: '输入股票代码，趣味预测今日涨跌',
+    title: 'AI财经 - AI概念股今日涨跌趣味预测',
+    description: 'AI 概念股涨跌趣味预测，仅供娱乐',
   },
   alternates: {
     canonical: 'https://www.zkwatcher.top/stock',

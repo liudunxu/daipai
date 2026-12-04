@@ -6,7 +6,7 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/guru',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: '投资大佬持仓 - 巴菲特段永平美股持仓追踪',
     description: '追踪顶级投资人的美股持仓，学习价值投资',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],

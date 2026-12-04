@@ -16,12 +16,12 @@ export function WebSiteSchema({ name, url, description }) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: name || '极客观察',
+    name: name || 'AI观察',
     url: url || 'https://www.zkwatcher.top',
     description: description || 'AI科技经济资讯平台',
     publisher: {
       '@type': 'Organization',
-      name: '极客观察'
+      name: 'AI观察'
     }
   }
 
@@ -32,7 +32,7 @@ export function OrganizationSchema() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: '极客观察',
+    name: 'AI观察',
     url: 'https://www.zkwatcher.top',
     logo: 'https://www.zkwatcher.top/logo.png',
     sameAs: [
@@ -103,12 +103,12 @@ export function ArticleSchema({ title, description, url, datePublished, author, 
     datePublished,
     author: {
       '@type': 'Person',
-      name: author || '极客观察'
+      name: author || 'AI观察'
     },
     image,
     publisher: {
       '@type': 'Organization',
-      name: '极客观察',
+      name: 'AI观察',
       logo: {
         '@type': 'ImageObject',
         url: 'https://www.zkwatcher.top/logo.png'
@@ -161,7 +161,7 @@ export function WebPageSchema({ name, description, url }) {
     url: `https://www.zkwatcher.top${url}`,
     isPartOf: {
       '@type': 'WebSite',
-      name: '极客观察',
+      name: 'AI观察',
       url: 'https://www.zkwatcher.top'
     }
   }

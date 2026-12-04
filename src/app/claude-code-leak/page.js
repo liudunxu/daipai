@@ -8,7 +8,7 @@ export const metadata = {
     type: 'article',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/claude-code-leak',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: 'Claude Code源码泄漏事件完整解析',
     description: '51万行代码暴露了什么？深入解析Claude Code源码泄漏事件，用费曼学习法让你彻底理解。',
     images: [

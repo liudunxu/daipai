@@ -19,7 +19,7 @@ function getOpenRouterClient() {
       // OpenAI v6 SDK 用 defaultHeaders 传自定义头（extra_headers 不是合法选项，会被丢弃）
       defaultHeaders: {
         'HTTP-Referer': 'https://www.zkwatcher.top',
-        'X-Title': '极客观察 SEO 文章生成',
+        'X-Title': 'AI观察 SEO 文章生成',
       },
     })
   }
@@ -268,7 +268,7 @@ export async function extractMetadata(content, keyword, userContent) {
 
   // 如果失败，使用原始标题但稍微优化一下
   return {
-    title: originalTitle.includes(' - ') ? originalTitle : `${originalTitle} - 极客观察`,
+    title: originalTitle.includes(' - ') ? originalTitle : `${originalTitle} - AI观察`,
     description: originalDesc,
     keyword,
     generatedAt: new Date().toISOString()

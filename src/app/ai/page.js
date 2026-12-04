@@ -5,6 +5,7 @@ export const metadata = {
 }
 
 import Link from 'next/link'
+import AffiliateLink from '../../components/AffiliateLink'
 
 export default function AINavPage() {
   const categories = [
@@ -111,6 +112,17 @@ export default function AINavPage() {
             </div>
           </section>
         ))}
+
+        {/* AI 学习资源（联盟返佣位） */}
+        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
+          <h2 className="text-white font-bold mb-3 text-center">📚 AI 学习资源</h2>
+          <p className="text-white/50 text-sm mb-4 text-center">想系统入门人工智能？这些书值得一读</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <AffiliateLink offer="ai-book" />
+            <AffiliateLink offer="llm-book" />
+            <AffiliateLink offer="prompt-book" />
+          </div>
+        </div>
 
         {/* 提示 */}
         <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 mb-8">

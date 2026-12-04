@@ -49,7 +49,7 @@ export function QAPageSchema({ questions }) {
         dateCreated: q.date,
         author: {
           '@type': 'Person',
-          name: q.author || '极客观察'
+          name: q.author || 'AI观察'
         }
       },
       ...(q.answers && { suggestedAnswer: q.answers.map(a => ({
@@ -57,7 +57,7 @@ export function QAPageSchema({ questions }) {
         text: a.text,
         author: {
           '@type': 'Person',
-          name: a.author || '极客观察'
+          name: a.author || 'AI观察'
         }
       }))})
     }))
@@ -152,7 +152,7 @@ export function FortuneTellingSchema({ name, description, url, provider }) {
     },
     provider: {
       '@type': 'Organization',
-      name: provider || '极客观察'
+      name: provider || 'AI观察'
     }
   }
 

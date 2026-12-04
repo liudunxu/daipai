@@ -6,7 +6,7 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/alibaba',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: '阿里巴巴组织架构调整',
     description: '阿里巴巴2025-2026年组织架构调整汇总',
   },

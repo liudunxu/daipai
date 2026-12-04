@@ -10,33 +10,21 @@ export default function StockPage() {
   const [isRolling, setIsRolling] = useState(false)
   const [history, setHistory] = useState([])
 
-  // 涨的图片
-  const upImages = [
-    'https://img2.baidu.com/it/u=2731139033,2856721123&fm=253&fmt=auto&app=120&f=JPEG?w=801&h=500',
-    'https://img1.baidu.com/it/u=1405662506,388031220&fm=253&fmt=auto&app=120&f=JPEG?w=800&h=500',
-  ]
-
-  // 跌的图片
-  const downImages = [
-    'https://img2.baidu.com/it/u=4089263971,3127396884&fm=253&fmt=auto&app=138&f=JPEG?w=516&h=500',
-    'https://img0.baidu.com/it/u=2209049682,3316918132&fm=253&fmt=auto&app=120&f=JPEG?w=605&h=500',
-  ]
-
-  // 预测文案
+  // 涨/跌用 emoji 呈现，不热链外部图片（避免版权风险）
   const upMessages = [
-    '🚀 涨涨涨！今天梭哈！',
-    '💰 红包行情来了！冲！',
-    '📈 绿油油的一片，赚麻了！',
-    '🎉 大涨的日子，必须庆祝！',
-    '💎 钻石底出现，梭哈入！',
+    '🚀 行情向好，保持关注',
+    '💰 红包行情，理性看待',
+    '📈 走势偏强，仅供娱乐',
+    '🎉 看起来不错，别太当真',
+    '💎 情绪乐观，谨慎参考',
   ]
 
   const downMessages = [
-    '📉 跌跌跌，快跑！',
-    '😭 绿油油，心凉凉...',
-    '⏳ 抄底？再等等！',
-    '📊 调整来了，别冲动！',
-    '🔻 跌妈不认，休息！',
+    '📉 走势偏弱，仅供参考',
+    '😅 有点绿，先别慌',
+    '⏳ 或许观望更稳妥',
+    '📊 调整阶段，理性看待',
+    '🔻 情绪偏冷，仅供娱乐',
   ]
 
   const predict = () => {
@@ -62,9 +50,6 @@ export default function StockPage() {
 
         const finalResult = {
           willRise,
-          image: willRise
-            ? upImages[Math.floor(Math.random() * upImages.length)]
-            : downImages[Math.floor(Math.random() * downImages.length)],
           message: willRise
             ? upMessages[Math.floor(Math.random() * upMessages.length)]
             : downMessages[Math.floor(Math.random() * downMessages.length)],
@@ -104,10 +89,10 @@ export default function StockPage() {
       <div className="relative z-10 text-center w-full max-w-md mx-auto mt-8">
         {/* 标题 */}
         <h1 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight drop-shadow-lg">
-          📊 今天会涨吗？
+          📊 AI 股今天会涨吗？
         </h1>
         <p className="text-white/60 mb-8 text-lg">
-          {isRolling ? '算命中...' : '点击按钮 / 空格键 预测今日行情'}
+          {isRolling ? '预测中...' : '点击按钮 / 空格键，娱乐预测 AI 概念股行情'}
         </p>
 
         {/* 结果区域 */}
@@ -142,15 +127,10 @@ export default function StockPage() {
           )}
         </div>
 
-        {/* 图片展示 - 只在动画结束后显示 */}
+        {/* 涨跌 emoji 展示 - 只在动画结束后显示（不使用外部图片） */}
         {result && !isRolling && (
           <div className="mb-8" style={{ animation: 'fadeIn 0.5s ease-out forwards' }}>
-            <img
-              src={result.image}
-              alt={result.willRise ? '上涨' : '下跌'}
-              className="w-full rounded-2xl shadow-2xl border-4 border-white/20"
-              loading="lazy"
-            />
+            <div className="text-8xl">{result.willRise ? '📈' : '📉'}</div>
           </div>
         )}
 

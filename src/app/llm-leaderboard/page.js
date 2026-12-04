@@ -1,7 +1,7 @@
 import RelatedTools from '../../components/RelatedTools'
 
 export const metadata = {
-  title: '编程模型排行榜 2026 - AI大模型编程能力对比 | 极客观察',
+  title: '编程模型排行榜 2026 - AI大模型编程能力对比 | AI观察',
   description: '2026年最新编程模型排行榜，涵盖Claude、GPT-5、 Gemini、Qwen、GLM等AI模型的编程能力评分。国产模型智谱GLM、阿里通义Qwen、月之暗面Kimi、MiniMax表现亮眼。',
   keywords: [
     '编程模型排行榜',
@@ -26,9 +26,9 @@ export const metadata = {
     'LMArena',
     'MiniMax编程',
   ],
-  authors: [{ name: '极客观察' }],
-  creator: '极客观察',
-  publisher: '极客观察',
+  authors: [{ name: 'AI观察' }],
+  creator: 'AI观察',
+  publisher: 'AI观察',
   metadataBase: new URL('https://www.zkwatcher.top'),
   alternates: {
     canonical: 'https://www.zkwatcher.top/llm-leaderboard',
@@ -42,7 +42,7 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/llm-leaderboard',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: '编程模型排行榜 2026 - AI大模型编程能力对比',
     description: '2026年最新编程模型排行榜，国产模型智谱GLM、阿里通义Qwen、月之暗面Kimi表现亮眼。',
     images: [{
@@ -90,7 +90,7 @@ const jsonLd = {
   inLanguage: 'zh-CN',
   isPartOf: {
     '@type': 'WebSite',
-    name: '极客观察',
+    name: 'AI观察',
     url: 'https://www.zkwatcher.top',
   },
   about: {

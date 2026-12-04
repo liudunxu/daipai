@@ -6,7 +6,7 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/prompt',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: 'AI提示词 - ChatGPT提示词大全',
     description: '各类AI提示词模板，一键复制使用',
   },

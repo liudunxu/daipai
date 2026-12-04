@@ -67,14 +67,14 @@ const maicFAQs = [
 ]
 
 export const metadata = {
-  title: 'OpenMAIC - 开源AI互动课堂平台 | 极客观察',
+  title: 'OpenMAIC - 开源AI互动课堂平台 | AI观察',
   description: 'OpenMAIC开源AI互动课堂平台介绍，将任何文档或主题转化为多智能体沉浸式学习体验，支持PPT生成、测验、项目制学习。清华大学出品！',
   keywords: ['OpenMAIC', 'AI课堂', '多智能体', '开源', '清华大学', 'AI教学', 'PPT生成', '智能体'],
   openGraph: {
     type: 'article',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/maic',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: 'OpenMAIC - 开源AI互动课堂平台',
     description: '清华大学出品的开源AI互动课堂，一键生成多智能体沉浸式学习体验',
   },

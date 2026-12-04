@@ -17,7 +17,7 @@ export default function StockPredictPage() {
 
   // 设置页面标题
   useEffect(() => {
-    document.title = 'A股预测 - 极客观察'
+    document.title = 'A股预测 - AI观察'
   }, [])
 
   // 获取股票列表

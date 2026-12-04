@@ -4,7 +4,7 @@ import Head from 'next/head'
 import { useState, useEffect } from 'react'
 
 const seoData = {
-  title: 'SEO文章管理 - 极客观察',
+  title: 'SEO文章管理 - AI观察',
   description: '每日SEO文章自动生成系统，文章主题规划、自动生成高质量SEO文章',
   keywords: 'SEO,文章生成,文章主题规划',
   url: 'https://www.zkwatcher.top/seo'

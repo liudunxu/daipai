@@ -6,7 +6,7 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/nvidia',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: '黄仁勋GTC 2026演讲总结',
     description: '英伟达CEO黄仁勋GTC 2026主题演讲核心要点总结',
   },

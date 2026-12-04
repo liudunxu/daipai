@@ -8,7 +8,7 @@ export const metadata = {
     type: 'article',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/harness',
-    siteName: '极客观察',
+    siteName: 'AI观察',
     title: '大模型Harness是什么？AI Agent的"缰绳与马鞍"',
     description: '用通俗比喻解释大模型Harness概念，让你彻底理解为什么AI Agent需要Harness。',
     images: [
