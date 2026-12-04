@@ -19,6 +19,7 @@ function SiteHeader() {
         { name: isZh ? 'AI工具导航' : 'AI Tools', url: '/ai' },
         { name: isZh ? '提示词库' : 'Prompts', url: '/prompt' },
         { name: isZh ? '提示词生成器' : 'Prompt Gen', url: '/prompt-generator' },
+        { name: isZh ? 'AI大模型对比' : 'AI Compare', url: '/ai-compare' },
         { name: isZh ? 'AI课堂' : 'AI Classroom', url: '/maic' },
         { name: 'Claude', url: '/ai/claude' },
         { name: 'DeepSeek', url: '/ai/deepseek' },
