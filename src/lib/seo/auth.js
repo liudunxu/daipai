@@ -14,7 +14,7 @@ export async function generateToken(username) {
   await redis.set(tokenKey, JSON.stringify({
     username,
     createdAt: Date.now()
-  }), { EX: TOKEN_EXPIRY })
+  }), { ex: TOKEN_EXPIRY })
 
   return token
 }

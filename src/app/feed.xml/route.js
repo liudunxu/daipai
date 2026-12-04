@@ -1,7 +1,6 @@
 import { supabase } from '../../lib/supabase'
 
 export const dynamic = 'force-dynamic'
-export const revalidate = 3600
 
 export async function GET() {
   const baseUrl = 'https://www.zkwatcher.top'
@@ -23,17 +22,19 @@ export async function GET() {
   try {
     const { data: articles } = await supabase
       .from('seo_articles')
-      .select('keyword, description, generated_at')
+      .select('article_id, keyword, title, description, generated_at, page_path')
       .order('generated_at', { ascending: false })
       .limit(50)
 
     if (articles && articles.length > 0) {
-      articleItems = articles.map(a => ({
-        title: a.keyword,
-        url: `/article/${encodeURIComponent(a.keyword)}`,
-        desc: a.description || `关于${a.keyword}的专业解读`,
-        pubDate: a.generated_at ? new Date(a.generated_at).toUTCString() : new Date().toUTCString(),
-      }))
+      articleItems = articles
+        .filter(a => a.page_path || a.article_id)
+        .map(a => ({
+          title: a.title || a.keyword,
+          url: a.page_path || `/article/${a.article_id}`,
+          desc: a.description || `关于${a.keyword}的专业解读`,
+          pubDate: a.generated_at ? new Date(a.generated_at).toUTCString() : new Date().toUTCString(),
+        }))
     }
   } catch (e) {
     // ignore

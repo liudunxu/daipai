@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import AffiliateLink from '../../components/AffiliateLink'
 import FAQSchema, { stockFAQs } from '../../components/FAQSchema'
 import RelatedTools from '../../components/RelatedTools'
 
@@ -196,31 +195,6 @@ export default function StockPage() {
             </div>
           </div>
         )}
-      </div>
-
-      {/* 联盟推广 */}
-      <div className="mt-8 bg-white/5 border border-white/10 rounded-2xl p-6 max-w-md mx-auto">
-        <h3 className="text-white font-bold mb-3 text-center">📈 股票开户推荐</h3>
-        <p className="text-white/60 text-sm mb-4 text-center">
-          大券商低佣金开户，扫码享专属福利
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <AffiliateLink
-            url="https://www.eastmoney.com"
-            text="东方财富"
-            platform="jingdong"
-          />
-          <AffiliateLink
-            url="https://www.xueqiu.com"
-            text="雪球"
-            platform="app"
-          />
-          <AffiliateLink
-            url="https://www.10jqka.com.cn"
-            text="同花顺"
-            platform="app"
-          />
-        </div>
       </div>
 
       {/* 常见问题 - Google SEO 要求内容必须可见 */}

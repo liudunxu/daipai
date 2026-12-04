@@ -2,7 +2,6 @@ import FAQSchema from '../../components/FAQSchema'
 import { xingzuoFAQs } from '../../lib/faqData'
 import RelatedTools from '../../components/RelatedTools'
 import { FortuneTellingSchema, PageContentSummary } from '../../components/RAGTools'
-import AffiliateLink from '../../components/AffiliateLink'
 import XingzuoCalculator from '../../components/XingzuoCalculator'
 
 export const metadata = {
@@ -117,7 +116,12 @@ export default function XingzuoPage() {
           </section>
 
           <div className="mt-6 text-center">
-            <AffiliateLink url="https://www.zkwatcher.top/xingzuo" text="查看今日运势" platform="default" />
+            <a
+              href="/today"
+              className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              查看今日运势
+            </a>
           </div>
 
           <RelatedTools category="xingzuo" />

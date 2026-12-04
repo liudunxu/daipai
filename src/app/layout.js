@@ -1,7 +1,7 @@
 import './globals.css'
 import { cookies } from 'next/headers'
 import BaiduAnalytics from '../components/BaiduAnalytics'
-import BaiduAdScript from '../components/BaiduAd'
+import BaiduUnionScript from '../components/BaiduAd'
 import GoogleAdSense from '../components/GoogleAdSense'
 import GoogleAnalytics from '../components/GoogleAnalytics'
 import { OrganizationSchema, WebSiteSchema } from '../components/SchemaMarkup'
@@ -62,7 +62,7 @@ export default function RootLayout({ children }) {
         <GoogleAdSense />
         <GoogleAnalytics />
         {isZh && <BaiduAnalytics />}
-        {isZh && <BaiduAdScript />}
+        {isZh && <BaiduUnionScript />}
       </body>
     </html>
   )

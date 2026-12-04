@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import AffiliateLink from '../../../components/AffiliateLink'
-import DonateButton from '../../../components/DonateButton'
 
 const zodiacs = [
   { name: '鼠', emoji: '🐭', color: 'from-gray-400 to-gray-600' },
@@ -94,12 +93,6 @@ export default function LuckyPage() {
             <p className="text-white/50 text-sm">
               本测算仅供娱乐，仅供娱乐，仅供娱乐
             </p>
-
-            {/* 付费解锁提示 */}
-            <div className="mt-4 pt-4 border-t border-white/10">
-              <p className="text-white/60 text-sm mb-2">解锁完整版运势解读</p>
-              <DonateButton className="mx-auto" />
-            </div>
           </div>
         )}
 
@@ -107,8 +100,8 @@ export default function LuckyPage() {
           <h3 className="text-white font-bold mb-3 text-center">开运好物</h3>
           <p className="text-white/60 text-sm mb-4 text-center">新的一年，好运加持</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <AffiliateLink url="https://search.jd.com/Search?keyword=转运珠手链" text="转运珠手链" platform="jingdong" />
-            <AffiliateLink url="https://search.jd.com/Search?keyword=招财摆件" text="招财摆件" platform="jingdong" />
+            <AffiliateLink offer="lucky-bracelet" />
+            <AffiliateLink offer="lucky-ornament" />
           </div>
         </div>
       </div>

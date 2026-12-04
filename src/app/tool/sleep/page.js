@@ -148,8 +148,16 @@ export default function SleepPage() {
           <h3 className="text-white font-bold mb-3 text-center">优质睡眠好物</h3>
           <p className="text-white/60 text-sm mb-4 text-center">提升睡眠质量，从好物开始</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <AffiliateLink url="https://search.jd.com/Search?keyword=蒸汽眼罩" text="蒸汽眼罩" platform="jingdong" />
-            <AffiliateLink url="https://www.calm.com" text="助眠白噪音" platform="app" />
+            <AffiliateLink offer="sleep-eye-mask" />
+            <a
+              href="https://www.calm.com"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center gap-2 bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              <span>助眠白噪音</span>
+              <span className="text-xs opacity-80">(APP)</span>
+            </a>
           </div>
         </div>
 

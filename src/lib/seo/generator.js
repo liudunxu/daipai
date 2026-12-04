@@ -1,20 +1,39 @@
 import OpenAI from 'openai'
 
-// OpenRouter 配置（优先使用）
-const openrouterClient = process.env.OPENROUTER_API_KEY ? new OpenAI({
-  apiKey: process.env.OPENROUTER_API_KEY,
-  baseURL: 'https://openrouter.ai/api/v1',
-}) : null
-
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'anthropic/claude-3.5-sonnet'
+const LONGCAT_MODEL = 'LongCat-Flash-Chat'
 
-// MiniMax 配置（备用）
-const minimax = new OpenAI({
-  apiKey: process.env.MINIMAX_API_KEY,
-  baseURL: 'https://api.longcat.chat/openai/v1',
-})
+// 懒加载客户端：缺少 API key 时不在模块加载期 new OpenAI()，
+// 否则 build / serverless 冷启动会因 "Missing credentials" 直接崩溃。
+let openrouterClient
+let longcatClient
 
-const MINIMAX_MODEL = 'LongCat-Flash-Chat'
+function getOpenRouterClient() {
+  if (!process.env.OPENROUTER_API_KEY) return null
+  if (!openrouterClient) {
+    openrouterClient = new OpenAI({
+      apiKey: process.env.OPENROUTER_API_KEY,
+      baseURL: 'https://openrouter.ai/api/v1',
+      // OpenAI v6 SDK 用 defaultHeaders 传自定义头（extra_headers 不是合法选项，会被丢弃）
+      defaultHeaders: {
+        'HTTP-Referer': 'https://www.zkwatcher.top',
+        'X-Title': '极客观察 SEO 文章生成',
+      },
+    })
+  }
+  return openrouterClient
+}
+
+function getLongCatClient() {
+  if (!process.env.MINIMAX_API_KEY) return null
+  if (!longcatClient) {
+    longcatClient = new OpenAI({
+      apiKey: process.env.MINIMAX_API_KEY,
+      baseURL: 'https://api.longcat.chat/openai/v1',
+    })
+  }
+  return longcatClient
+}
 
 /**
  * 使用 OpenRouter 或 MiniMax 生成 SEO 文章
@@ -24,10 +43,11 @@ export async function generateSEOArticle(keyword, userContent) {
   const prompt = buildGeneratePrompt(keyword, userContent)
 
   // 优先使用 OpenRouter
-  if (openrouterClient) {
+  const openrouter = getOpenRouterClient()
+  if (openrouter) {
     try {
       console.log('[Generator] 尝试使用 OpenRouter:', OPENROUTER_MODEL)
-      const completion = await openrouterClient.chat.completions.create({
+      const completion = await openrouter.chat.completions.create({
         model: OPENROUTER_MODEL,
         messages: [
           {
@@ -36,24 +56,24 @@ export async function generateSEOArticle(keyword, userContent) {
           }
         ],
         max_tokens: 8192,
-        extra_headers: {
-          'HTTP-Referer': 'https://www.zkwatcher.top',
-          'X-Title': '极客观察 SEO 文章生成'
-        }
       })
 
       console.log('[Generator] OpenRouter 调用成功')
       return completion.choices[0].message.content
     } catch (error) {
       console.error('[Generator] OpenRouter 调用失败:', error.message)
-      console.log('[Generator] 回退到 MiniMax...')
+      console.log('[Generator] 回退到 LongCat...')
     }
   }
 
-  // 备用：使用 MiniMax
+  // 备用：使用 LongCat
+  const longcat = getLongCatClient()
+  if (!longcat) {
+    throw new Error('未配置文章生成 API（OPENROUTER_API_KEY 或 MINIMAX_API_KEY）')
+  }
   try {
-    const completion = await minimax.chat.completions.create({
-      model: MINIMAX_MODEL,
+    const completion = await longcat.chat.completions.create({
+      model: LONGCAT_MODEL,
       messages: [
         {
           role: 'user',
@@ -65,7 +85,7 @@ export async function generateSEOArticle(keyword, userContent) {
 
     return completion.choices[0].message.content
   } catch (error) {
-    console.error('MiniMax API 调用失败:', error)
+    console.error('LongCat API 调用失败:', error)
     throw new Error(`文章生成失败: ${error.message}`)
   }
 }
@@ -209,24 +229,24 @@ export async function extractMetadata(content, keyword, userContent) {
     const prompt = buildMetadataPrompt(originalTitle, originalDesc, keyword, userContent)
 
     let result
-    if (openrouterClient) {
-      const completion = await openrouterClient.chat.completions.create({
+    const openrouter = getOpenRouterClient()
+    const longcat = getLongCatClient()
+    if (openrouter) {
+      const completion = await openrouter.chat.completions.create({
         model: OPENROUTER_MODEL,
         messages: [{ role: 'user', content: prompt }],
         max_tokens: 512,
-        extra_headers: {
-          'HTTP-Referer': 'https://www.zkwatcher.top',
-          'X-Title': '极客观察 SEO 元数据生成'
-        }
       })
       result = completion.choices[0].message.content
-    } else {
-      const completion = await minimax.chat.completions.create({
-        model: MINIMAX_MODEL,
+    } else if (longcat) {
+      const completion = await longcat.chat.completions.create({
+        model: LONGCAT_MODEL,
         messages: [{ role: 'user', content: prompt }],
         max_tokens: 512
       })
       result = completion.choices[0].message.content
+    } else {
+      throw new Error('未配置文章生成 API')
     }
 
     // 解析 JSON 响应

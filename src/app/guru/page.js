@@ -129,8 +129,8 @@ const FAMOUS_INVESTORS = [
   },
 ]
 
-// 真实持仓数据（基于最新13F披露）
-const REAL_HOLDINGS = {
+// 示例持仓数据（功能演示用，非实时真实数据；真实 13F 数据接入见 ROADMAP）
+const SAMPLE_HOLDINGS = {
   'buffett': [
     { name: 'Apple Inc', ticker: 'AAPL', value: '$89.2B', shares: '3,008M', change: '+2.1%', weight: '42.5%' },
     { name: 'Bank of America', ticker: 'BAC', value: '$35.5B', shares: '1,032M', change: '-0.8%', weight: '16.9%' },
@@ -193,21 +193,14 @@ const DEMO_HOLDINGS = [
 
 export default function GuruPage() {
   const [selectedInvestor, setSelectedInvestor] = useState(null)
-  const [loading, setLoading] = useState(false)
 
-  const fetchHoldings = async (investor) => {
-    setLoading(true)
-    setSelectedInvestor({ ...investor, loading: true })
-
-    // 模拟加载延迟
-    await new Promise(resolve => setTimeout(resolve, 500))
-
-    setSelectedInvestor({ ...investor, loading: false })
-    setLoading(false)
+  const fetchHoldings = (investor) => {
+    // 本地示例数据，无需模拟网络加载
+    setSelectedInvestor(investor)
   }
 
   const getHoldings = (investorId) => {
-    return REAL_HOLDINGS[investorId] || DEMO_HOLDINGS
+    return SAMPLE_HOLDINGS[investorId] || DEMO_HOLDINGS
   }
 
   return (
@@ -222,7 +215,7 @@ export default function GuruPage() {
             追踪巴菲特、Cathie Wood、段永平等顶级投资人的美股持仓
           </p>
           <p className="text-white/40 text-sm mt-2">
-            数据来源于 SEC 13F 文件披露，仅供参考
+            以下为示例数据，用于功能演示，非实时真实持仓
           </p>
         </header>
 
@@ -242,11 +235,7 @@ export default function GuruPage() {
                 <span className={`px-2 py-1 rounded-full bg-gradient-to-r ${investor.color} text-white text-xs font-bold`}>
                   {investor.emoji}
                 </span>
-                {investor.hasRealData ? (
-                  <span className="text-green-400 text-xs">✅ 真实</span>
-                ) : (
-                  <span className="text-yellow-400 text-xs">📝 估算</span>
-                )}
+                <span className="text-yellow-400 text-xs">📝 示例</span>
               </div>
               <h3 className="text-white font-bold text-sm mb-1">{investor.name}</h3>
               <p className="text-white/60 text-xs mb-1">{investor.nameEn}</p>
@@ -260,14 +249,7 @@ export default function GuruPage() {
         </div>
 
         {/* 持仓详情 */}
-        {loading && (
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
-            <div className="text-4xl mb-4 animate-pulse">⏳</div>
-            <p className="text-white/60">正在加载持仓数据...</p>
-          </div>
-        )}
-
-        {selectedInvestor && !loading && (
+        {selectedInvestor && (
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
             <div className="flex items-center justify-between mb-6">
               <div>
@@ -295,17 +277,8 @@ export default function GuruPage() {
 
             {/* 数据状态 */}
             <div className="mb-4 p-3 bg-white/5 rounded-xl flex items-center gap-2">
-              {selectedInvestor.hasRealData ? (
-                <>
-                  <span className="text-green-400">✅</span>
-                  <span className="text-white/60 text-sm">基于最新13F文件披露数据</span>
-                </>
-              ) : (
-                <>
-                  <span className="text-yellow-400">📝</span>
-                  <span className="text-white/60 text-sm">根据公开信息估算，实际持仓可能有差异</span>
-                </>
-              )}
+              <span className="text-yellow-400">📝</span>
+              <span className="text-white/60 text-sm">示例数据，仅供功能演示，非实时真实持仓</span>
             </div>
 
             {/* 持仓表格 */}
@@ -352,7 +325,7 @@ export default function GuruPage() {
             {/* 提示 */}
             <div className="mt-6 p-4 bg-white/5 rounded-xl">
               <p className="text-white/50 text-xs">
-                💡 13F 文件每季度披露一次，数据可能存在延迟。苹果为段永平组合最大持仓，占比超过70%。
+                💡 真实 13F 文件每季度披露一次。本页面目前为示例数据，实时持仓数据接入中，请以 SEC 官方披露为准。
               </p>
             </div>
 

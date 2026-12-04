@@ -255,14 +255,14 @@ const relatedTools = {
   // ===== 资讯类 =====
   trending: [
     { href: '/todayinhistory', emoji: '📅', name: '历史上的今天' },
-    { href: '/nvidia', emoji: '🇳�vidia', name: '英伟达动态' },
+    { href: '/nvidia', emoji: '🎮', name: '英伟达动态' },
     { href: '/alibaba', emoji: '🐱', name: '阿里架构' },
     { href: '/github-rank', emoji: '⭐', name: 'GitHub热门' },
     { href: '/nav', emoji: '🧭', name: '更多' },
   ],
   todayinhistory: [
     { href: '/trending', emoji: '🔥', name: '今日热搜' },
-    { href: '/nvidia', emoji: '🇳�vidia', name: '英伟达动态' },
+    { href: '/nvidia', emoji: '🎮', name: '英伟达动态' },
     { href: '/alibaba', emoji: '🐱', name: '阿里架构' },
     { href: '/github-rank', emoji: '⭐', name: 'GitHub热门' },
   ],

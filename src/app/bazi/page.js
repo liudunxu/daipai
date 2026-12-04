@@ -99,8 +99,8 @@ export default function BaziPage() {
             <h3 className="text-white font-bold mb-3 text-center">命理学习资料</h3>
             <p className="text-white/60 text-sm mb-4 text-center">深入了解传统文化智慧</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <AffiliateLink url="https://search.jd.com/Search?keyword=易经入门" text="《易经》入门" platform="jingdong" />
-              <AffiliateLink url="https://search.jd.com/Search?keyword=风水摆件" text="风水摆件" platform="jingdong" />
+              <AffiliateLink offer="bazi-yijing" />
+              <AffiliateLink offer="bazi-fengshui" />
             </div>
           </div>
         </div>

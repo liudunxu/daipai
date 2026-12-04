@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server'
-import yahooFinance from 'yahoo-finance2'
+import YahooFinance from 'yahoo-finance2'
 import { STOCKS } from '../../../../lib'
+
+// yahoo-finance2 v3 默认导出是类，必须先实例化，否则 .chart() 会抛错
+const yahooFinance = new YahooFinance()
 
 // GET 获取股票历史数据
 export async function GET(request) {
   const { searchParams } = new URL(request.url)
   const code = searchParams.get('code')
-  const days = parseInt(searchParams.get('days')) || 7
+  const days = Math.min(Math.max(parseInt(searchParams.get('days')) || 7, 1), 365)
 
   if (!code || !STOCKS[code]) {
     return NextResponse.json({ error: '无效的股票代码' }, { status: 400 })

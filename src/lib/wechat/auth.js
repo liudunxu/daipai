@@ -137,7 +137,7 @@ export async function getAccessToken() {
   try {
     // 缓存到过期时间前 10 分钟
     const cacheExpiry = data.expires_in - 600
-    await redis.set(TOKEN_CACHE_KEY, JSON.stringify(tokenData), { EX: cacheExpiry > 0 ? cacheExpiry : 600 })
+    await redis.set(TOKEN_CACHE_KEY, JSON.stringify(tokenData), { ex: cacheExpiry > 0 ? cacheExpiry : 600 })
   } catch (error) {
     console.error('[Wechat Auth] Redis 缓存失败:', error)
   }

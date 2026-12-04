@@ -1,4 +1,3 @@
-import { MetadataRoute } from 'next'
 import { supabase } from '../lib/supabase'
 
 export default async function sitemap() {
@@ -82,15 +81,11 @@ export default async function sitemap() {
     { url: `${baseUrl}/lunar`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${baseUrl}/zhaori`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
 
-    // SEO 文章
-    { url: `${baseUrl}/seo`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.5 },
-
     // 专题内容
     { url: `${baseUrl}/claude-code-leak`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/harness`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.7 },
 
     // 其他页面
-    { url: `${baseUrl}/share`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/guoxue`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/pua`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/pua/chat`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.5 },
@@ -108,15 +103,16 @@ export default async function sitemap() {
   try {
     const { data: articles } = await supabase
       .from('seo_articles')
-      .select('keyword, generated_at, page_path')
+      .select('article_id, keyword, generated_at, page_path')
       .order('generated_at', { ascending: false })
       .limit(200)
 
     if (articles && articles.length > 0) {
       articlePages = articles
-        .filter(a => a.keyword)
+        .filter(a => a.page_path || a.article_id)
         .map(article => ({
-          url: `${baseUrl}/article/${encodeURIComponent(article.keyword)}`,
+          // 文章路由按 article_id 解析，URL 必须用 page_path（/article/<id>），不能用 keyword
+          url: `${baseUrl}${article.page_path || `/article/${article.article_id}`}`,
           lastModified: article.generated_at ? new Date(article.generated_at) : weekly,
           changeFrequency: 'weekly',
           priority: 0.6,

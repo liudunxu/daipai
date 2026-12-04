@@ -16,25 +16,8 @@ function isFromChina(request) {
   const acceptLang = request.headers.get('accept-language') || ''
   if (acceptLang.toLowerCase().includes('zh')) return true
 
-  // Check if IP starts with Chinese IP ranges (simplified)
-  const forwardedFor = request.headers.get('x-forwarded-for') || ''
-  const ip = forwardedFor.split(',')[0].trim()
-  
-  // Common China IP ranges
-  const chinaRanges = [
-    '1.', '14.', '27.', '36.', '39.', '42.', '43.', '45.', '49.',
-    '54.', '58.', '59.', '60.', '61.', '101.', '103.', '106.',
-    '110.', '111.', '112.', '113.', '114.', '115.', '116.', '117.',
-    '118.', '119.', '120.', '121.', '122.', '123.', '124.', '125.',
-    '126.', '139.', '140.', '144.', '150.', '153.', '157.', '159.',
-    '160.', '161.', '162.', '163.', '164.', '165.', '166.', '167.',
-    '168.', '169.', '170.', '171.', '175.', '180.', '182.', '183.',
-    '185.', '192.', '198.', '202.', '203.', '210.', '211.', '218.',
-    '219.', '220.', '221.', '222.', '223.'
-  ]
-  
-  if (chinaRanges.some(range => ip.startsWith(range))) return true
-
+  // 不再用 IP 首段前缀猜测中国：'54.' 是 AWS、'45.'/'103.'/'185.' 等是全球段，
+  // 会把大量非中国流量误判成中文。cf-ipcountry / x-vercel-ip-country 才是权威来源。
   return false
 }
 

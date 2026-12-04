@@ -1,13 +1,14 @@
 // 动态 metadata - 服务端渲染确保爬虫可见
 export async function generateMetadata({ params }) {
-  const keyword = decodeURIComponent(params?.keyword || '')
-  let title = keyword
-  let description = `关于${keyword}的专业解读`
-  let articleKeyword = keyword
+  // 路由参数其实是 article_id（生成时写入 page_path=/article/<id>），不是关键词
+  const articleId = params?.keyword || ''
+  let title = decodeURIComponent(articleId)
+  let description = '专业解读文章'
+  let articleKeyword = ''
 
   try {
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zkwatcher.top'
-    const res = await fetch(`${baseUrl}/api/seo/article?id=${encodeURIComponent(keyword)}`, { next: { revalidate: 3600 } })
+    const res = await fetch(`${baseUrl}/api/seo/article?id=${encodeURIComponent(articleId)}`, { next: { revalidate: 3600 } })
     if (res.ok) {
       const data = await res.json()
       if (data.title) title = data.title
@@ -18,6 +19,9 @@ export async function generateMetadata({ params }) {
     // fallback to defaults
   }
 
+  // canonical / og:url 必须用真实路由（article_id），否则指向 404
+  const canonicalUrl = `https://www.zkwatcher.top/article/${encodeURIComponent(articleId)}`
+
   return {
     title: `${title} - 极客观察`,
     description,
@@ -25,7 +29,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: `${title} - 极客观察`,
       description,
-      url: `https://www.zkwatcher.top/article/${encodeURIComponent(articleKeyword)}`,
+      url: canonicalUrl,
       type: 'article',
       siteName: '极客观察',
     },
@@ -35,7 +39,7 @@ export async function generateMetadata({ params }) {
       description,
     },
     alternates: {
-      canonical: `https://www.zkwatcher.top/article/${encodeURIComponent(articleKeyword)}`,
+      canonical: canonicalUrl,
     },
   }
 }

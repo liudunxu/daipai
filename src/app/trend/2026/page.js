@@ -144,7 +144,7 @@ export default function TrendPage() {
         {/* 快速入口 */}
         <div className="grid grid-cols-3 gap-3">
           <a href="https://weibo.com" target="_blank" rel="noopener" className="p-4 bg-red-500/20 rounded-xl text-center">
-            <span className="text-2xl block mb-1">�</span>
+            <span className="text-2xl block mb-1">微</span>
             <span className="text-white text-sm">微博热搜</span>
           </a>
           <a href="https://www.zhihu.com" target="_blank" rel="noopener" className="p-4 bg-blue-500/20 rounded-xl text-center">

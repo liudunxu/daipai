@@ -2,6 +2,7 @@ import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { AdBanner } from '../../components/Ads'
 import WechatGroup from '../../components/WechatGroup'
+import { LEADS } from '../../lib/lead'
 import { t } from '../../lib/i18n'
 
 export async function generateMetadata() {
@@ -186,19 +187,14 @@ export default function NavPage() {
           <AdBanner className="mx-auto max-w-2xl" />
         </div>
 
-        {/* 社群入口 - 仅中文显示 */}
-        {isZh && (
+        {/* 社群入口 - 仅中文且已配置二维码时显示（见 src/lib/lead.js） */}
+        {isZh && LEADS.length > 0 && (
           <section className="mt-10">
             <h2 className="text-xl font-bold text-white mb-4 text-center">{t('navPage.joinUs', locale)}</h2>
             <div className="flex flex-wrap justify-center gap-3">
-              <WechatGroup
-                title={t('navPage.wechatGroup', locale)}
-                description={t('navPage.wechatDesc', locale)}
-              />
-              <WechatGroup
-                title={t('navPage.knowledgePlanet', locale)}
-                description={t('navPage.planetDesc', locale)}
-              />
+              {LEADS.map((lead) => (
+                <WechatGroup key={lead.id} {...lead} />
+              ))}
             </div>
           </section>
         )}

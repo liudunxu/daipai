@@ -1,0 +1,4 @@
+# ads.txt —— 授权数字卖方声明（IAB 规范）
+# AdSense 发布商 ID 来自 NEXT_PUBLIC_GOOGLE_ADSENSE_ID（ca-pub-3026287523849223）
+# 换账号时同步改这里和 Vercel 环境变量。
+google.com, pub-3026287523849223, DIRECT, f08c47fec0942fa0

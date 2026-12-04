@@ -2,7 +2,6 @@
 
 import Head from 'next/head'
 import { useState } from 'react'
-import AffiliateLink from '../../components/AffiliateLink'
 
 const seoData = {
   title: '在线开发工具 - JSON校验/时间戳转换/Base64/MD5',
@@ -553,9 +552,33 @@ export default function DevToolsPage() {
             这些工具贼拉好用，程序员老铁都在用！
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <AffiliateLink url="https://vscode.dev" text="VS Code 在线版" platform="web" />
-            <AffiliateLink url="https://github.com" text="GitHub" platform="web" />
-            <AffiliateLink url="https://regexr.com" text="正则表达式测试" platform="web" />
+            <a
+              href="https://vscode.dev"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center gap-2 bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              <span>VS Code 在线版</span>
+              <span className="text-xs opacity-80">(官网)</span>
+            </a>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center gap-2 bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              <span>GitHub</span>
+              <span className="text-xs opacity-80">(官网)</span>
+            </a>
+            <a
+              href="https://regexr.com"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center gap-2 bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              <span>正则表达式测试</span>
+              <span className="text-xs opacity-80">(官网)</span>
+            </a>
           </div>
         </div>
 

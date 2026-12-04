@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import RelatedTools from '../../../components/RelatedTools'
-import AffiliateLink from '../../../components/AffiliateLink'
 
 export default function StockPredictPage() {
   const [stocks, setStocks] = useState([])
@@ -351,8 +350,24 @@ export default function StockPredictPage() {
           <h3 className="text-white font-bold mb-3 text-center">投资学习工具</h3>
           <p className="text-white/60 text-sm mb-4 text-center">专业工具，助力投资决策</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <AffiliateLink url="https://www.10jqka.com.cn" text="同花顺" platform="app" />
-            <AffiliateLink url="https://xueqiu.com" text="雪球" platform="app" />
+            <a
+              href="https://www.10jqka.com.cn"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center gap-2 bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              <span>同花顺</span>
+              <span className="text-xs opacity-80">(APP)</span>
+            </a>
+            <a
+              href="https://xueqiu.com"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center gap-2 bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              <span>雪球</span>
+              <span className="text-xs opacity-80">(APP)</span>
+            </a>
           </div>
         </div>
 
