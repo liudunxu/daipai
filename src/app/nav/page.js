@@ -73,6 +73,7 @@ export default function NavPage() {
         { name: 'Phone Fortune', url: '/phone', desc: isZh ? '号码吉凶查询' : 'Phone number luck' },
         { name: 'Psych Test', url: '/mind', desc: isZh ? '5道题了解真实的你' : '5-question psychology test' },
         { name: t('nav.mbti', locale), url: '/personality', desc: isZh ? '16型人格测试' : '16 personality types' },
+        { name: isZh ? '姓名大全' : 'Names', url: '/names', desc: isZh ? '100个常见人名参考' : '100 common Chinese names' },
       ],
     },
     {
@@ -86,6 +87,7 @@ export default function NavPage() {
         { name: 'Face Match', url: '/face', desc: isZh ? '看你像哪个明星' : 'Celebrity face match' },
         { name: 'Dice', url: '/dice', desc: isZh ? '在线摇骰子，趣味随机' : 'Online dice roller' },
         { name: 'Blessings', url: '/blessing', desc: isZh ? '节日祝福语生成' : 'Greeting generator' },
+        { name: isZh ? '职场黑话' : 'Workplace Lingo', url: '/pua', desc: isZh ? '互联网大厂PUA话术图鉴' : 'Big-tech workplace jargon' },
       ],
     },
     {
@@ -121,6 +123,7 @@ export default function NavPage() {
         { name: 'Sleep', url: '/tool/sleep', desc: isZh ? '各年龄段睡眠时长' : 'Sleep recommendations' },
         { name: t('nav.lucky', locale), url: '/tool/lucky', desc: isZh ? '2026年运势测算' : '2026 fortune calculation' },
         { name: t('nav.mars', locale), url: '/tool/huoxing', desc: isZh ? '火星文转换器' : 'Mars text converter' },
+        { name: isZh ? '开发工具' : 'Dev Tools', url: '/tool', desc: isZh ? 'JSON/时间戳/Base64/MD5' : 'JSON/timestamp/Base64/MD5' },
       ],
     },
     {
@@ -129,6 +132,17 @@ export default function NavPage() {
         { name: t('nav.trending', locale), url: '/trending', desc: isZh ? '微博、知乎、百度热搜' : 'Trending topics' },
         { name: t('nav.github', locale), url: '/github-rank', desc: isZh ? '每周热门开源项目' : 'Weekly trending open source' },
         { name: t('nav.history', locale), url: '/todayinhistory', desc: isZh ? '回顾历史重大事件' : 'Today in history' },
+        { name: isZh ? '2026热门话题' : '2026 Trends', url: '/trend/2026', desc: isZh ? '年度热门话题聚合' : 'Yearly trending topics' },
+      ],
+    },
+    {
+      title: isZh ? '科技专题' : 'Tech Features',
+      items: [
+        { name: isZh ? '腾讯QClaw' : 'Tencent QClaw', url: '/news/openclaw', desc: isZh ? '微信一句话操控电脑' : 'WeChat AI agent' },
+        { name: isZh ? 'Claude Code解析' : 'Claude Code', url: '/claude-code-leak', desc: isZh ? '源码泄漏事件解读' : 'Source leak analysis' },
+        { name: isZh ? '大模型Harness' : 'AI Harness', url: '/harness', desc: isZh ? 'AI Agent的缰绳与马鞍' : 'AI agent harness explained' },
+        { name: isZh ? '英伟达动态' : 'Nvidia', url: '/nvidia', desc: isZh ? '推理时代到来' : 'The inference era' },
+        { name: isZh ? '阿里架构' : 'Alibaba', url: '/alibaba', desc: isZh ? 'ATH事业群成立' : 'ATH business group' },
       ],
     },
     {
