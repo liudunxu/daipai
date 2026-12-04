@@ -4,6 +4,13 @@ export const metadata = {
   title: 'AI替代指数测试 - 你的工作会被AI取代吗？| AI观察',
   description: '8 道题测出你的工作被 AI 取代的概率（AI替代指数）。了解哪些能力更难被自动化，提前规划 AI 时代的职业方向。免费测试，结果可分享。',
   keywords: ['AI替代指数', '工作会被AI取代吗', 'AI职业测试', '人工智能取代工作', 'AI时代职业'],
+  openGraph: {
+    title: 'AI替代指数测试 - 你的工作会被AI取代吗？',
+    description: '8道题测出你的工作被AI取代的概率',
+    url: 'https://www.zkwatcher.top/ai-quiz',
+    siteName: 'AI观察',
+    images: [{ url: `https://www.zkwatcher.top/api/og-image?title=${encodeURIComponent('AI替代指数测试')}&desc=${encodeURIComponent('你的工作会被AI取代吗')}`, width: 1200, height: 630 }],
+  },
   alternates: { canonical: 'https://www.zkwatcher.top/ai-quiz' },
 }
 

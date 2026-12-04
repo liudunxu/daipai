@@ -4,6 +4,13 @@ export const metadata = {
   title: 'AI提示词生成器 - 一键生成高质量Prompt | AI观察',
   description: '免费在线 AI 提示词生成器：选择写作/编程/营销/学习/AI绘画等场景，输入任务，一键生成结构化高质量 Prompt，可直接粘贴到 ChatGPT、Claude、DeepSeek 使用。',
   keywords: ['提示词生成器', 'prompt生成器', 'AI提示词', 'ChatGPT提示词', 'Prompt工具', 'AI写作提示词'],
+  openGraph: {
+    title: 'AI提示词生成器 - 一键生成高质量Prompt',
+    description: '选场景+填任务，生成结构化Prompt',
+    url: 'https://www.zkwatcher.top/prompt-generator',
+    siteName: 'AI观察',
+    images: [{ url: `https://www.zkwatcher.top/api/og-image?title=${encodeURIComponent('AI提示词生成器')}&desc=${encodeURIComponent('一键生成高质量Prompt')}`, width: 1200, height: 630 }],
+  },
   alternates: { canonical: 'https://www.zkwatcher.top/prompt-generator' },
 }
 

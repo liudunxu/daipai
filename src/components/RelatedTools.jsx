@@ -64,6 +64,18 @@ const relatedTools = {
     { href: '/prompt-generator', emoji: '⚡', name: '提示词生成器' },
     { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
   ],
+  'draw-prompts': [
+    { href: '/prompt-generator', emoji: '⚡', name: '提示词生成器' },
+    { href: '/prompt', emoji: '💬', name: '提示词库' },
+    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
+    { href: '/ai-compare', emoji: '⚖️', name: 'AI大模型对比' },
+  ],
+  'weekly-report': [
+    { href: '/prompt-generator', emoji: '⚡', name: '提示词生成器' },
+    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
+    { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' },
+    { href: '/nav', emoji: '🧭', name: '更多工具' },
+  ],
   maic: [...AI_TOOLS.filter(t => t.href !== '/maic'), { href: '/turing-test', emoji: '🕵️', name: '图灵测试挑战' }],
   'llm-leaderboard': [
     { href: '/ai', emoji: '🤖', name: 'AI工具导航' },

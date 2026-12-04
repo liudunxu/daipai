@@ -4,6 +4,13 @@ export const metadata = {
   title: '图灵测试挑战 - 你能分辨AI和人类吗？| AI观察',
   description: '趣味图灵测试小游戏：每轮两段文字，一段是 AI 风格、一段是人类写的，你能分辨出来吗？测测你对 AI 味道的敏感度。免费、可分享。',
   keywords: ['图灵测试', 'AI还是人类', '分辨AI', 'AI写作', '图灵测试游戏'],
+  openGraph: {
+    title: '图灵测试挑战 - 你能分辨AI和人类吗？',
+    description: '趣味图灵测试，测测你对AI味道的敏感度',
+    url: 'https://www.zkwatcher.top/turing-test',
+    siteName: 'AI观察',
+    images: [{ url: `https://www.zkwatcher.top/api/og-image?title=${encodeURIComponent('图灵测试挑战')}&desc=${encodeURIComponent('你能分辨AI和人类吗')}`, width: 1200, height: 630 }],
+  },
   alternates: { canonical: 'https://www.zkwatcher.top/turing-test' },
 }
 

@@ -23,6 +23,8 @@ export default async function sitemap() {
     { url: `${baseUrl}/prompt`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/prompt-generator`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/ai-compare`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/draw-prompts`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/weekly-report`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/maic`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/llm-leaderboard`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.6 },
 

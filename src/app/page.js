@@ -51,6 +51,8 @@ export default function Home() {
         { href: '/prompt', emoji: '💬', name: isZh ? '提示词库' : 'Prompt Library', desc: isZh ? '高质量 ChatGPT 提示词' : 'High-quality ChatGPT prompts' },
         { href: '/prompt-generator', emoji: '⚡', name: isZh ? '提示词生成器' : 'Prompt Generator', desc: isZh ? '一键生成高质量 Prompt' : 'Generate quality prompts' },
         { href: '/ai-compare', emoji: '⚖️', name: isZh ? 'AI大模型对比' : 'AI Compare', desc: isZh ? '选对适合你的 AI' : 'Pick the right AI' },
+        { href: '/draw-prompts', emoji: '🎨', name: isZh ? 'AI绘画提示词库' : 'Draw Prompts', desc: isZh ? 'Midjourney/SD 提示词' : 'Midjourney/SD prompts' },
+        { href: '/weekly-report', emoji: '📝', name: isZh ? 'AI周报生成器' : 'Weekly Report', desc: isZh ? '一键生成工作周报' : 'Generate work reports' },
         { href: '/maic', emoji: '🎓', name: isZh ? 'AI课堂' : 'AI Classroom', desc: isZh ? 'AI 一键生成互动课堂' : 'AI-generated interactive lessons' },
         { href: '/llm-leaderboard', emoji: '🏆', name: isZh ? '大模型排行榜' : 'LLM Leaderboard', desc: isZh ? 'AI 编程能力排行' : 'AI coding capability ranking' },
         { href: '/ai/claude', emoji: '🧠', name: 'Claude', desc: isZh ? 'Claude 使用教程' : 'Claude guide' },

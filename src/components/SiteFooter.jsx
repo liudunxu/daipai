@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useTranslation } from './I18nProvider'
+import SubscribeForm from './SubscribeForm'
 
 function SiteFooter() {
   const { t, locale } = useTranslation()
@@ -15,6 +16,8 @@ function SiteFooter() {
         { name: isZh ? '提示词库' : 'Prompts', url: '/prompt' },
         { name: isZh ? '提示词生成器' : 'Prompt Gen', url: '/prompt-generator' },
         { name: isZh ? 'AI大模型对比' : 'AI Compare', url: '/ai-compare' },
+        { name: isZh ? 'AI绘画提示词库' : 'Draw Prompts', url: '/draw-prompts' },
+        { name: isZh ? 'AI周报生成器' : 'Weekly Report', url: '/weekly-report' },
         { name: isZh ? 'AI课堂' : 'AI Classroom', url: '/maic' },
         { name: 'Claude', url: '/ai/claude' },
         { name: 'DeepSeek', url: '/ai/deepseek' },
@@ -74,7 +77,11 @@ function SiteFooter() {
           ))}
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-6 text-center">
+        <div className="border-t border-gray-800 mt-8 pt-6">
+          <SubscribeForm />
+        </div>
+
+        <div className="border-t border-gray-800 mt-6 pt-6 text-center">
           <p className="text-gray-500 text-xs">
             {t('footer.copyright')}
           </p>
