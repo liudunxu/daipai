@@ -26,7 +26,6 @@ export default async function sitemap() {
     { url: `${baseUrl}/tarot`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/jiemeng`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/personality`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/guoxue/shouqianshou`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.6 },
 
     // 爱情配对
     { url: `${baseUrl}/match`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
@@ -89,7 +88,6 @@ export default async function sitemap() {
     { url: `${baseUrl}/harness`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.7 },
 
     // 其他页面
-    { url: `${baseUrl}/guoxue`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/pua`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/pua/chat`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.5 },
 

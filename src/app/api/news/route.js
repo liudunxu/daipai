@@ -237,7 +237,14 @@ async function fetchAllNews() {
   return interleaveNews(allNews)
 }
 
-export async function POST() {
+export async function POST(request) {
+  // 刷新缓存会触发 9 次外部抓取，需鉴权防止被匿名刷（复用 CRON_SECRET）
+  const secret = process.env.CRON_SECRET
+  const auth = request.headers.get('authorization')
+  if (!secret || auth !== `Bearer ${secret}`) {
+    return NextResponse.json({ success: false, error: 'unauthorized' }, { status: 401 })
+  }
+
   try {
     // 强制刷新缓存：先删除缓存，再重新获取
     await redis.del(CACHE_KEY)
