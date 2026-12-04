@@ -5,6 +5,7 @@ export const metadata = {
 }
 
 import Link from 'next/link'
+import AffiliateLink from '../../../components/AffiliateLink'
 import { AdBanner } from '../../../components/Ads'
 
 export default function ClaudePage() {
@@ -129,6 +130,14 @@ export default function ClaudePage() {
             </ul>
           </div>
         </section>
+
+        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 my-6">
+          <h2 className="text-white font-bold mb-3 text-center">📚 想系统学 AI？</h2>
+          <div className="flex flex-wrap justify-center gap-3">
+            <AffiliateLink offer="ai-book" />
+            <AffiliateLink offer="llm-book" />
+          </div>
+        </div>
 
         <AdBanner className="my-6" />
         <div className="text-center">
