@@ -25,6 +25,8 @@ export const AD_SLOTS = {
 }
 
 /** 各广告位的版式。minHeight 用来预留高度，避免广告加载时页面跳动（CLS）。 */
+// 全部使用「展示广告」单元（最稳妥，后台建 4 个展示广告单元即可）。
+// 之后想提收益，可把 feed/article 换成信息流/文章内广告单元并改这里的 format。
 export const AD_FORMATS = {
   banner: {
     format: 'auto',
@@ -33,18 +35,20 @@ export const AD_FORMATS = {
     style: { display: 'block', textAlign: 'center' },
   },
   sidebar: {
+    format: 'auto',
+    responsive: true,
     minHeight: 250,
     style: { display: 'inline-block', width: '300px', height: '250px' },
   },
   feed: {
-    format: 'fluid',
-    layoutKey: '-fb+5w+4e-db+86',
+    format: 'auto',
+    responsive: true,
     minHeight: 100,
     style: { display: 'block', textAlign: 'center' },
   },
   article: {
-    format: 'fluid',
-    layoutKey: '-fb+5w+4e-db+86',
+    format: 'auto',
+    responsive: true,
     minHeight: 100,
     style: { display: 'block', textAlign: 'center' },
   },
