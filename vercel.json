@@ -1,4 +1,10 @@
 {
+  "crons": [
+    {
+      "path": "/api/health",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "functions": {
     "src/app/api/stock/predict/route.js": {
       "maxDuration": 300
