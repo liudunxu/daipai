@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { AdBanner } from '../../components/Ads'
 import Link from 'next/link'
 
 // 著名投资人数据 - 带真实持仓数据
@@ -360,6 +361,7 @@ export default function GuruPage() {
         )}
 
         {/* 返回 */}
+        <AdBanner className="my-6" />
         <footer className="mt-8 text-center">
           <div className="flex justify-center gap-4 mb-2">
             <Link href="/nav" className="text-white/30 hover:text-white/60 text-sm transition-colors">

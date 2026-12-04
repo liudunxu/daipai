@@ -5,6 +5,7 @@ export const metadata = {
 }
 
 import Link from 'next/link'
+import { AdBanner } from '../../../components/Ads'
 
 export default function PerplexityPage() {
   const alternatives = [
@@ -114,6 +115,7 @@ export default function PerplexityPage() {
         </section>
 
         {/* 导航 */}
+        <AdBanner className="my-6" />
         <div className="text-center">
           <Link href="/nav" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
             ← 更多工具

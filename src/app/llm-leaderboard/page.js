@@ -1,4 +1,5 @@
 import RelatedTools from '../../components/RelatedTools'
+import { AdBanner } from '../../components/Ads'
 
 export const metadata = {
   title: '编程模型排行榜 2026 - AI大模型编程能力对比 | AI观察',
@@ -705,6 +706,7 @@ export default function LLMLeaderboardPage() {
         <RelatedTools category="llm-leaderboard" />
 
         {/* 底部 */}
+        <AdBanner className="my-6" />
         <footer className="mt-12 text-center">
           <div className="flex justify-center gap-4 mb-2">
             <a href="/nav" className="text-white/30 hover:text-white/60 text-sm transition-colors">

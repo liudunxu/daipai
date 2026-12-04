@@ -1,3 +1,4 @@
+import { AdBanner } from '../../../components/Ads'
 export const metadata = {
   title: '腾讯QClaw内测上线！微信一句话操控电脑 - 2026年AI黑科技',
   description: '腾讯推出QClaw本地AI助手！基于OpenClaw构建，微信一句话就能远程操控电脑自动干活。2026年最炸裂的AI工具来了！',
@@ -267,7 +268,8 @@ export default function OpenclawNewsPage() {
       </section>
 
       {/* 底部 */}
-      <footer className="py-8 px-5 text-center border-t border-white/10">
+      <AdBanner className="my-6" />
+        <footer className="py-8 px-5 text-center border-t border-white/10">
         <p className="text-white/40 text-sm">
           OpenClaw 中文资讯站 · 关注2026 AI Agent发展
         </p>

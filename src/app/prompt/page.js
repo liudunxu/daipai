@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { AdBanner } from '../../components/Ads'
 
 const promptCategories = [
   {
@@ -139,6 +140,7 @@ export default function PromptPage() {
           </ol>
         </div>
 
+        <AdBanner className="my-6" />
         <footer className="text-center py-6 border-t border-white/10 mt-8">
           <p className="text-white/30 text-sm">
             AI提示词大全 · 持续更新 · 欢迎贡献

@@ -5,6 +5,7 @@ export const metadata = {
 }
 
 import Link from 'next/link'
+import { AdBanner } from '../../components/Ads'
 import AffiliateLink from '../../components/AffiliateLink'
 
 export default function AINavPage() {
@@ -131,6 +132,7 @@ export default function AINavPage() {
           </p>
         </div>
 
+        <AdBanner className="my-6" />
         <div className="text-center">
           <Link href="/nav" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
             ← 更多工具

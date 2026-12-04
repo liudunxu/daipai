@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { AdBanner } from '../../../components/Ads'
 import RelatedTools from '../../../components/RelatedTools'
 
 export default function StockPredictPage() {
@@ -372,6 +373,7 @@ export default function StockPredictPage() {
         </div>
 
         {/* 底部导航 */}
+        <AdBanner className="my-6" />
         <footer className="mt-8 text-center">
           <div className="flex justify-center gap-4">
             <a href="/nav" className="text-white/30 hover:text-white/60 text-sm">导航页</a>

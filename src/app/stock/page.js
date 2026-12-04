@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { AdBanner } from '../../components/Ads'
 import Link from 'next/link'
 import FAQSchema, { stockFAQs } from '../../components/FAQSchema'
 import RelatedTools from '../../components/RelatedTools'
@@ -193,7 +194,8 @@ export default function StockPage() {
       {/* 底部 */}
       <RelatedTools category="stock" />
 
-      <footer className="absolute bottom-4 w-full text-center">
+      <AdBanner className="my-6" />
+        <footer className="absolute bottom-4 w-full text-center">
         <div className="flex justify-center gap-4 mb-2">
           <Link href="/nav" className="text-white/30 hover:text-white/60 text-sm transition-colors">
             ← 导航页
