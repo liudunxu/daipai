@@ -18,6 +18,8 @@ function getOpenRouterClient() {
     openrouterClient = new OpenAI({
       apiKey: process.env.OPENROUTER_API_KEY,
       baseURL: 'https://openrouter.ai/api/v1',
+      timeout: 25000,   // 单请求 25s 超时，避免慢模型拖垮整个函数
+      maxRetries: 0,    // 关 SDK 自动重试，交由下方多模型兜底
       defaultHeaders: {
         'HTTP-Referer': 'https://www.zkwatcher.top',
         // HTTP 头只能是 ASCII，不能含中文（否则 ByteString 报错）
@@ -33,7 +35,7 @@ async function callOpenRouter(prompt, maxTokens) {
   const client = getOpenRouterClient()
   if (!client) return null
   const preferred = process.env.OPENROUTER_MODEL
-  const models = preferred ? [preferred, ...FREE_MODELS.filter(m => m !== preferred)] : FREE_MODELS
+  const models = (preferred ? [preferred, ...FREE_MODELS.filter(m => m !== preferred)] : FREE_MODELS).slice(0, 2)
   let lastErr
   for (const model of models) {
     try {
@@ -194,63 +196,16 @@ function buildGeneratePrompt(keyword, userContent) {
  * 提取文章元数据（生成吸引人的标题和摘要）
  */
 export async function extractMetadata(content, keyword, userContent) {
+  // 直接从正文解析标题/摘要（不再额外调 LLM，省时且稳定；正文已含 # 标题）
   const titleMatch = content.match(/^#\s+(.+)$/m)
   const firstParagraph = content.match(/^[^#\n]+$/m)
-  const originalTitle = titleMatch?.[1] || keyword
-  const originalDesc = firstParagraph?.[0]?.slice(0, 120) || `${keyword}专业解读`
-
-  // 使用 LLM 生成更吸引人的标题和摘要
-  try {
-    const prompt = buildMetadataPrompt(originalTitle, originalDesc, keyword, userContent)
-
-    const result = await callOpenRouter(prompt, 512)
-    if (!result) throw new Error('未配置 OPENROUTER_API_KEY')
-
-    // 解析 JSON 响应
-    const jsonMatch = result.match(/\{[\s\S]*?\}/)
-    if (jsonMatch) {
-      const parsed = JSON.parse(jsonMatch[0])
-      return {
-        title: parsed.title || originalTitle,
-        description: parsed.description || originalDesc,
-        keyword,
-        generatedAt: new Date().toISOString()
-      }
-    }
-  } catch (err) {
-    console.error('生成吸引人标题失败，使用原始标题:', err.message)
-  }
-
-  // 如果失败，使用原始标题但稍微优化一下
+  const title = (titleMatch?.[1] || keyword).trim()
+  const description = (firstParagraph?.[0] || `${keyword}专业解读`).replace(/[#*`]/g, '').trim().slice(0, 120)
   return {
-    title: originalTitle.includes(' - ') ? originalTitle : `${originalTitle} - AI观察`,
-    description: originalDesc,
+    title,
+    description,
     keyword,
     generatedAt: new Date().toISOString()
   }
-}
-
-function buildMetadataPrompt(originalTitle, originalDesc, keyword, userContent) {
-  const materialContext = userContent ? `\n\n用户素材参考：\n${userContent}` : ''
-
-  return `你是一个公众号运营专家，为文章生成吸引人的标题和摘要。
-
-原始标题：${originalTitle}
-原始摘要：${originalDesc}${materialContext}
-
-要求：
-1. 标题要博人眼球、吸引点击，有悬念或好奇心
-2. 可以用数字、疑问、对比等方式吸引眼球
-3. 标题长度 15-30 字，不要太长
-4. 摘要 80-120 字，要有吸引力，让人想点进去
-5. 结合用户素材中的核心信息（如果有）
-
-直接返回 JSON 格式：
-{
-  "title": "新标题",
-  "description": "新摘要"
-}
-
-不要有任何解释，直接返回 JSON。`
 }
 

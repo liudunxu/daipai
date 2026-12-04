@@ -1,6 +1,5 @@
 import { generateSEOArticle, extractMetadata } from './generator'
 import { supabase } from '../supabase'
-import { proxyFetch } from './proxy'
 
 const TABLE_KEYWORDS = 'seo_keywords'
 const TABLE_ARTICLES = 'seo_articles'
@@ -11,15 +10,10 @@ export function generateShortId() {
 }
 
 async function checkImageAccessible(url) {
+  // 仅直连 HEAD、短超时；不走慢代理，避免拖垮函数时长
   try {
-    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(5000) })
-    if (response.ok) return true
-  } catch {
-    // 直接访问失败，尝试代理
-  }
-  try {
-    const proxyResponse = await proxyFetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8000) })
-    return proxyResponse.ok
+    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(3000) })
+    return response.ok
   } catch {
     return false
   }
@@ -39,14 +33,15 @@ async function validateAndFixImages(content, keyword) {
   }
   if (images.length === 0) return content
 
+  // 并行校验，最多取前 6 张，控制总耗时
+  const subset = images.slice(0, 6)
+  const results = await Promise.all(subset.map(img => checkImageAccessible(img.url)))
   let fixedContent = content
-  for (let i = 0; i < images.length; i++) {
-    const img = images[i]
-    const ok = await checkImageAccessible(img.url)
-    if (!ok) {
+  subset.forEach((img, i) => {
+    if (!results[i]) {
       fixedContent = fixedContent.replace(img.fullMatch, `![${img.alt}](${getFallbackImageUrl(keyword, i)})`)
     }
-  }
+  })
   return fixedContent
 }
 

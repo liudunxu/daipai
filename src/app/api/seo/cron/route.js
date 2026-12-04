@@ -4,7 +4,7 @@ import { generateAndSaveArticle } from '../../../../lib/seo/pipeline'
 import { fetchTrendingTopics } from '../../../../lib/seo/trends'
 
 export const dynamic = 'force-dynamic'
-export const maxDuration = 60
+export const maxDuration = 300
 
 /**
  * 每日 SEO 文章自动生成（由 vercel.json 的 cron 触发）。
