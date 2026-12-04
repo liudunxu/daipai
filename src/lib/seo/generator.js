@@ -1,14 +1,16 @@
 import OpenAI from 'openai'
 
-// 默认用 OpenRouter 的免费模型路由（自动挑选当前可用的合适免费模型，免写死、抗轮换）。
-// 想要更稳的中文写作质量，可设 OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free
-const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'openrouter/free'
-const LONGCAT_MODEL = 'LongCat-Flash-Chat'
+// 免费模型兜底列表：依次尝试，抗单模型失效/轮换/限流。可用 OPENROUTER_MODEL 指定首选。
+const FREE_MODELS = [
+  'openrouter/free',
+  'baidu/ernie-5.5-flash-preview:free',
+  'google/gemma-4-31b-it:free',
+  'nvidia/nemotron-3.5-lightning:free',
+]
 
 // 懒加载客户端：缺少 API key 时不在模块加载期 new OpenAI()，
 // 否则 build / serverless 冷启动会因 "Missing credentials" 直接崩溃。
 let openrouterClient
-let longcatClient
 
 function getOpenRouterClient() {
   if (!process.env.OPENROUTER_API_KEY) return null
@@ -16,7 +18,6 @@ function getOpenRouterClient() {
     openrouterClient = new OpenAI({
       apiKey: process.env.OPENROUTER_API_KEY,
       baseURL: 'https://openrouter.ai/api/v1',
-      // OpenAI v6 SDK 用 defaultHeaders 传自定义头（extra_headers 不是合法选项，会被丢弃）
       defaultHeaders: {
         'HTTP-Referer': 'https://www.zkwatcher.top',
         'X-Title': 'AI观察 SEO 文章生成',
@@ -26,70 +27,41 @@ function getOpenRouterClient() {
   return openrouterClient
 }
 
-function getLongCatClient() {
-  if (!process.env.MINIMAX_API_KEY) return null
-  if (!longcatClient) {
-    longcatClient = new OpenAI({
-      apiKey: process.env.MINIMAX_API_KEY,
-      baseURL: 'https://api.longcat.chat/openai/v1',
-    })
+// 依次尝试免费模型，返回首个成功结果；全部失败则抛出真实错误。
+async function callOpenRouter(prompt, maxTokens) {
+  const client = getOpenRouterClient()
+  if (!client) return null
+  const preferred = process.env.OPENROUTER_MODEL
+  const models = preferred ? [preferred, ...FREE_MODELS.filter(m => m !== preferred)] : FREE_MODELS
+  let lastErr
+  for (const model of models) {
+    try {
+      const completion = await client.chat.completions.create({
+        model,
+        messages: [{ role: 'user', content: prompt }],
+        max_tokens: maxTokens,
+      })
+      const text = completion.choices?.[0]?.message?.content
+      if (text) {
+        console.log('[Generator] OpenRouter 成功:', model)
+        return text
+      }
+    } catch (e) {
+      lastErr = e
+      console.warn('[Generator] 模型失败:', model, e?.message)
+    }
   }
-  return longcatClient
+  throw new Error(`OpenRouter 免费模型均失败: ${lastErr?.message || 'unknown'}`)
 }
 
 /**
- * 使用 OpenRouter 或 MiniMax 生成 SEO 文章
- * 优先级：OpenRouter > MiniMax
+ * 生成 SEO 文章：OpenRouter 免费模型依次兜底。
  */
 export async function generateSEOArticle(keyword, userContent) {
   const prompt = buildGeneratePrompt(keyword, userContent)
-
-  // 优先使用 OpenRouter
-  const openrouter = getOpenRouterClient()
-  if (openrouter) {
-    try {
-      console.log('[Generator] 尝试使用 OpenRouter:', OPENROUTER_MODEL)
-      const completion = await openrouter.chat.completions.create({
-        model: OPENROUTER_MODEL,
-        messages: [
-          {
-            role: 'user',
-            content: prompt
-          }
-        ],
-        max_tokens: 8192,
-      })
-
-      console.log('[Generator] OpenRouter 调用成功')
-      return completion.choices[0].message.content
-    } catch (error) {
-      console.error('[Generator] OpenRouter 调用失败:', error.message)
-      console.log('[Generator] 回退到 LongCat...')
-    }
-  }
-
-  // 备用：使用 LongCat
-  const longcat = getLongCatClient()
-  if (!longcat) {
-    throw new Error('未配置文章生成 API（OPENROUTER_API_KEY 或 MINIMAX_API_KEY）')
-  }
-  try {
-    const completion = await longcat.chat.completions.create({
-      model: LONGCAT_MODEL,
-      messages: [
-        {
-          role: 'user',
-          content: prompt
-        }
-      ],
-      max_tokens: 8192,
-    })
-
-    return completion.choices[0].message.content
-  } catch (error) {
-    console.error('LongCat API 调用失败:', error)
-    throw new Error(`文章生成失败: ${error.message}`)
-  }
+  const text = await callOpenRouter(prompt, 8192)
+  if (text) return text
+  throw new Error('未配置 OPENROUTER_API_KEY，无法生成文章')
 }
 
 /**
@@ -230,26 +202,8 @@ export async function extractMetadata(content, keyword, userContent) {
   try {
     const prompt = buildMetadataPrompt(originalTitle, originalDesc, keyword, userContent)
 
-    let result
-    const openrouter = getOpenRouterClient()
-    const longcat = getLongCatClient()
-    if (openrouter) {
-      const completion = await openrouter.chat.completions.create({
-        model: OPENROUTER_MODEL,
-        messages: [{ role: 'user', content: prompt }],
-        max_tokens: 512,
-      })
-      result = completion.choices[0].message.content
-    } else if (longcat) {
-      const completion = await longcat.chat.completions.create({
-        model: LONGCAT_MODEL,
-        messages: [{ role: 'user', content: prompt }],
-        max_tokens: 512
-      })
-      result = completion.choices[0].message.content
-    } else {
-      throw new Error('未配置文章生成 API')
-    }
+    const result = await callOpenRouter(prompt, 512)
+    if (!result) throw new Error('未配置 OPENROUTER_API_KEY')
 
     // 解析 JSON 响应
     const jsonMatch = result.match(/\{[\s\S]*?\}/)

@@ -22,8 +22,8 @@ export async function GET(request) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 
-  if (!process.env.OPENROUTER_API_KEY && !process.env.MINIMAX_API_KEY) {
-    return NextResponse.json({ success: true, skipped: 'no LLM API key configured' })
+  if (!process.env.OPENROUTER_API_KEY) {
+    return NextResponse.json({ success: true, skipped: 'no OPENROUTER_API_KEY configured' })
   }
 
   const now = new Date().toISOString()
