@@ -20,7 +20,8 @@ function getOpenRouterClient() {
       baseURL: 'https://openrouter.ai/api/v1',
       defaultHeaders: {
         'HTTP-Referer': 'https://www.zkwatcher.top',
-        'X-Title': 'AI观察 SEO 文章生成',
+        // HTTP 头只能是 ASCII，不能含中文（否则 ByteString 报错）
+        'X-Title': 'AIWatcher SEO Article Generator',
       },
     })
   }
