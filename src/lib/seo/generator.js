@@ -1,6 +1,8 @@
 import OpenAI from 'openai'
 
-const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'anthropic/claude-3.5-sonnet'
+// 默认用 OpenRouter 的免费模型路由（自动挑选当前可用的合适免费模型，免写死、抗轮换）。
+// 想要更稳的中文写作质量，可设 OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'openrouter/free'
 const LONGCAT_MODEL = 'LongCat-Flash-Chat'
 
 // 懒加载客户端：缺少 API key 时不在模块加载期 new OpenAI()，

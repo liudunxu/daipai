@@ -1,167 +1,101 @@
-// 相关工具推荐组件 - 用于 SEO 内部链接优化
+// 相关推荐组件 - AI 主题内部链接优化（所有链接均指向站内保留页面）
+
+const AI_TOOLS = [
+  { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
+  { href: '/prompt', emoji: '💬', name: '提示词库' },
+  { href: '/maic', emoji: '🎓', name: 'AI课堂' },
+  { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
+]
+const AI_NEWS = [
+  { href: '/news/openclaw', emoji: '🦞', name: '腾讯QClaw' },
+  { href: '/claude-code-leak', emoji: '📦', name: 'Claude Code解析' },
+  { href: '/harness', emoji: '🐴', name: '大模型Harness' },
+  { href: '/nvidia', emoji: '🟩', name: '英伟达动态' },
+  { href: '/alibaba', emoji: '🐱', name: '阿里AI架构' },
+]
+const AI_GAMES = [
+  { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' },
+  { href: '/turing-test', emoji: '🕵️', name: '图灵测试挑战' },
+  { href: '/ai-tictactoe', emoji: '⭕', name: 'AI井字棋' },
+]
+const AI_FINANCE = [
+  { href: '/stock', emoji: '📈', name: 'AI财经' },
+  { href: '/stock/predict', emoji: '💹', name: 'AI概念股预测' },
+  { href: '/guru', emoji: '🎯', name: 'AI投资持仓' },
+]
 
 const relatedTools = {
-  // 玄学命理类
-  xingzuo: [
-    { href: '/shengxiao', emoji: '🐭', name: '十二生肖' },
-    { href: '/tarot', emoji: '🔮', name: '塔罗牌' },
-    { href: '/chouqian', emoji: '🙏', name: '在线抽签' },
-    { href: '/bazi', emoji: '📖', name: '八字算命' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
+  // AI 工具
+  ai: [...AI_TOOLS.slice(1), { href: '/github-rank', emoji: '⭐', name: 'GitHub热榜' }],
+  'ai/claude': [
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
+    { href: '/ai/coze', emoji: '🧩', name: 'Coze教程' },
+    { href: '/prompt', emoji: '💬', name: '提示词库' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
   ],
-  shengxiao: [
-    { href: '/xingzuo', emoji: '✨', name: '星座运势' },
-    { href: '/tarot', emoji: '🔮', name: '塔罗牌' },
-    { href: '/chouqian', emoji: '🙏', name: '在线抽签' },
-    { href: '/bazi', emoji: '📖', name: '八字算命' },
-    { href: '/huangli', emoji: '📅', name: '老黄历' },
+  'ai/deepseek': [
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
+    { href: '/ai/coze', emoji: '🧩', name: 'Coze教程' },
+    { href: '/prompt', emoji: '💬', name: '提示词库' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
   ],
-  tarot: [
-    { href: '/xingzuo', emoji: '✨', name: '星座运势' },
-    { href: '/shengxiao', emoji: '🐭', name: '十二生肖' },
-    { href: '/chouqian', emoji: '🙏', name: '在线抽签' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-    { href: '/fate', emoji: '🔮', name: '算命' },
+  'ai/coze': [
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
+    { href: '/maic', emoji: '🎓', name: 'AI课堂' },
+    { href: '/prompt', emoji: '💬', name: '提示词库' },
   ],
-  chouqian: [
-    { href: '/tarot', emoji: '🔮', name: '塔罗牌' },
-    { href: '/xingzuo', emoji: '✨', name: '星座运势' },
-    { href: '/shengxiao', emoji: '🐭', name: '十二生肖' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-    { href: '/fate', emoji: '🔮', name: '算命' },
+  'ai/perplexity': [
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
+    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
+    { href: '/prompt', emoji: '💬', name: '提示词库' },
   ],
-  bazi: [
-    { href: '/xingzuo', emoji: '✨', name: '星座运势' },
-    { href: '/huangli', emoji: '📅', name: '老黄历' },
-    { href: '/names', emoji: '📛', name: '起名' },
-    { href: '/fate', emoji: '🔮', name: '算命' },
-    { href: '/shengxiao', emoji: '🐭', name: '十二生肖' },
+  prompt: [...AI_TOOLS.filter(t => t.href !== '/prompt'), { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' }],
+  maic: [...AI_TOOLS.filter(t => t.href !== '/maic'), { href: '/turing-test', emoji: '🕵️', name: '图灵测试挑战' }],
+  'llm-leaderboard': [
+    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
+    { href: '/github-rank', emoji: '⭐', name: 'GitHub热榜' },
   ],
-  huangli: [
-    { href: '/bazi', emoji: '📖', name: '八字算命' },
-    { href: '/names', emoji: '📛', name: '起名' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-    { href: '/chouqian', emoji: '🙏', name: '在线抽签' },
-    { href: '/fate', emoji: '🔮', name: '算命' },
+  'github-rank': [
+    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
+    { href: '/claude-code-leak', emoji: '📦', name: 'Claude Code解析' },
+    { href: '/harness', emoji: '🐴', name: '大模型Harness' },
+    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
   ],
-  fate: [
-    { href: '/tarot', emoji: '🔮', name: '塔罗牌' },
-    { href: '/chouqian', emoji: '🙏', name: '在线抽签' },
-    { href: '/bazi', emoji: '📖', name: '八字算命' },
-    { href: '/xingzuo', emoji: '✨', name: '星座运势' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-  ],
-  names: [
-    { href: '/bazi', emoji: '📖', name: '八字算命' },
-    { href: '/huangli', emoji: '📅', name: '老黄历' },
-    { href: '/shengxiao', emoji: '🐭', name: '十二生肖' },
-    { href: '/xingzuo', emoji: '✨', name: '星座运势' },
-  ],
-  today: [
-    { href: '/xingzuo', emoji: '✨', name: '星座运势' },
-    { href: '/shengxiao', emoji: '🐭', name: '十二生肖' },
-    { href: '/tarot', emoji: '🔮', name: '塔罗牌' },
-    { href: '/huangli', emoji: '📅', name: '老黄历' },
-    { href: '/chouqian', emoji: '🙏', name: '在线抽签' },
-  ],
-  // 生活娱乐类
-  dice: [
-    { href: '/avatar', emoji: '👤', name: '头像生成' },
-    { href: '/cake', emoji: '🎂', name: '蛋糕祝福' },
-    { href: '/wedding', emoji: '💒', name: '婚礼请帖' },
-    { href: '/blessing', emoji: '🎊', name: '祝福语' },
-    { href: '/match', emoji: '💕', name: '配对' },
-  ],
-  avatar: [
-    { href: '/dice', emoji: '🎲', name: '摇骰子' },
-    { href: '/cake', emoji: '🎂', name: '蛋糕祝福' },
-    { href: '/wedding', emoji: '💒', name: '婚礼请帖' },
-    { href: '/face', emoji: '😊', name: '头像匹配' },
-    { href: '/match', emoji: '💕', name: '配对' },
-  ],
-  cake: [
-    { href: '/wedding', emoji: '💒', name: '婚礼请帖' },
-    { href: '/blessing', emoji: '🎊', name: '祝福语' },
-    { href: '/dice', emoji: '🎲', name: '摇骰子' },
-    { href: '/avatar', emoji: '👤', name: '头像生成' },
-  ],
-  wedding: [
-    { href: '/cake', emoji: '🎂', name: '蛋糕祝福' },
-    { href: '/blessing', emoji: '🎊', name: '祝福语' },
-    { href: '/share', emoji: '📤', name: '分享卡片' },
-    { href: '/dice', emoji: '🎲', name: '摇骰子' },
-  ],
-  blessing: [
-    { href: '/cake', emoji: '🎂', name: '蛋糕祝福' },
-    { href: '/wedding', emoji: '💒', name: '婚礼请帖' },
-    { href: '/share', emoji: '📤', name: '分享卡片' },
-    { href: '/birthday', emoji: '🎂', name: '生日祝福' },
-  ],
-  match: [
-    { href: '/couple', emoji: '💑', name: '情侣头像' },
-    { href: '/face', emoji: '😊', name: '头像匹配' },
-    { href: '/avatar', emoji: '👤', name: '头像生成' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-  ],
-  couple: [
-    { href: '/match', emoji: '💕', name: '配对' },
-    { href: '/face', emoji: '😊', name: '头像匹配' },
-    { href: '/avatar', emoji: '👤', name: '头像生成' },
-    { href: '/wedding', emoji: '💒', name: '婚礼请帖' },
-  ],
-  face: [
-    { href: '/couple', emoji: '💑', name: '情侣头像' },
-    { href: '/match', emoji: '💕', name: '配对' },
-    { href: '/avatar', emoji: '👤', name: '头像生成' },
-    { href: '/dice', emoji: '🎲', name: '摇骰子' },
-  ],
-  // 工具类
-  'tool/lucky': [
-    { href: '/tool/password', emoji: '🔑', name: '密码生成' },
-    { href: '/tool/huoxing', emoji: '🔥', name: '火星文' },
-    { href: '/phone', emoji: '📱', name: '手机号' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-    { href: '/nav', emoji: '🧭', name: '更多工具' },
-  ],
-  'tool/password': [
-    { href: '/tool/lucky', emoji: '🍀', name: '幸运数字' },
-    { href: '/tool/huoxing', emoji: '🔥', name: '火星文' },
-    { href: '/phone', emoji: '📱', name: '手机号' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-  ],
-  'tool/huoxing': [
-    { href: '/tool/password', emoji: '🔑', name: '密码生成' },
-    { href: '/tool/lucky', emoji: '🍀', name: '幸运数字' },
-    { href: '/share', emoji: '📤', name: '分享卡片' },
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-  ],
-  'tool/bmi': [
-    { href: '/tool/height', emoji: '📏', name: '身高评估' },
-    { href: '/tool/sleep', emoji: '😴', name: '睡眠推荐' },
-    { href: '/tool/countdown', emoji: '⏳', name: '倒计时' },
-    { href: '/nav', emoji: '🧭', name: '更多工具' },
-  ],
-  'tool/unit': [
-    { href: '/tool/bmi', emoji: '⚖️', name: 'BMI计算' },
-    { href: '/tool/password', emoji: '🔑', name: '密码生成' },
-    { href: '/tool/countdown', emoji: '⏳', name: '倒计时' },
-    { href: '/nav', emoji: '🧭', name: '更多工具' },
-  ],
-  phone: [
-    { href: '/tool/password', emoji: '🔑', name: '密码生成' },
-    { href: '/tool/lucky', emoji: '🍀', name: '幸运数字' },
-    { href: '/nav', emoji: '🧭', name: '更多工具' },
-  ],
-  // 股票类
-  stock: [
-    { href: '/today', emoji: '🎯', name: '今日运势' },
-    { href: '/tool/lucky', emoji: '🍀', name: '幸运数字' },
-    { href: '/nav', emoji: '🧭', name: '更多工具' },
+
+  // AI 资讯
+  nvidia: [...AI_NEWS.filter(t => t.href !== '/nvidia'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
+  alibaba: [...AI_NEWS.filter(t => t.href !== '/alibaba'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
+  'claude-code-leak': [...AI_NEWS.filter(t => t.href !== '/claude-code-leak'), { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' }],
+  harness: [...AI_NEWS.filter(t => t.href !== '/harness'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
+  'news/openclaw': [...AI_NEWS.filter(t => t.href !== '/news/openclaw'), { href: '/maic', emoji: '🎓', name: 'AI课堂' }],
+
+  // AI 财经
+  stock: [...AI_FINANCE.filter(t => t.href !== '/stock'), { href: '/nvidia', emoji: '🟩', name: '英伟达动态' }],
+  'stock/predict': [...AI_FINANCE.filter(t => t.href !== '/stock/predict'), { href: '/nvidia', emoji: '🟩', name: '英伟达动态' }],
+  'stock/hk-predict': [...AI_FINANCE.filter(t => t.href !== '/stock/hk-predict'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
+  'stock/us-predict': [...AI_FINANCE.filter(t => t.href !== '/stock/us-predict'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
+  guru: [...AI_FINANCE.filter(t => t.href !== '/guru'), { href: '/nvidia', emoji: '🟩', name: '英伟达动态' }],
+
+  // AI 互动
+  'ai-quiz': [...AI_GAMES.filter(t => t.href !== '/ai-quiz'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
+  'turing-test': [...AI_GAMES.filter(t => t.href !== '/turing-test'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
+  'ai-tictactoe': [...AI_GAMES.filter(t => t.href !== '/ai-tictactoe'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
+
+  // 默认
+  default: [
+    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
+    { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' },
+    { href: '/stock', emoji: '📈', name: 'AI财经' },
+    { href: '/nav', emoji: '🧭', name: '导航页' },
   ],
 }
 
 export default function RelatedTools({ category }) {
-  const tools = relatedTools[category] || relatedTools['today']
+  const tools = relatedTools[category] || relatedTools['default']
 
   return (
     <div className="mt-8 bg-white/5 border border-white/10 rounded-2xl p-6">
