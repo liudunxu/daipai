@@ -1,8 +1,7 @@
 import { AdBanner } from '../../components/Ads'
 import RelatedTools from '../../components/RelatedTools'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 1800 // 每30分钟重新验证更新
+export const revalidate = 1800 // 内容按日期生成，ISR 缓存即可（force-dynamic 与之矛盾，已移除）
 
 export const metadata = {
   title: '今日热搜榜 - 微博、知乎、百度热搜合集',
@@ -110,7 +109,7 @@ function HotListSection({ title, emoji, badgeColor, items, showHot = false }) {
         <span className="text-2xl">{emoji}</span>
         <h2 className="text-xl font-bold text-white">{title}</h2>
         {title === '微博热搜' && (
-          <span className="text-xs text-red-400 bg-red-400/20 px-2 py-1 rounded-full">实时</span>
+          <span className="text-xs text-yellow-400 bg-yellow-400/20 px-2 py-1 rounded-full">示例</span>
         )}
       </div>
       <div className="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden">
@@ -154,8 +153,8 @@ export default function TrendingPage() {
 
         {/* 更新时间 */}
         <div className="text-center mb-8">
-          <span className="inline-block px-4 py-2 bg-white/10 rounded-full text-green-400 text-sm">
-            📅 更新时间：{updateTime}（每30分钟自动更新）
+          <span className="inline-block px-4 py-2 bg-white/10 rounded-full text-white/50 text-sm">
+            📅 {updateTime} · 示例数据，实时热搜请访问各平台官网
           </span>
         </div>
 

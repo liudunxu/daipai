@@ -139,7 +139,7 @@ export default function BMIPage() {
         </div>
 
         <ShareButtons title="BMI计算器 - 极客观察" url="/tool/bmi" />
-        <RelatedTools category="tool/password" />
+        <RelatedTools category="tool/bmi" />
         <FAQSchema faqs={bmiFAQs} />
 
         <footer className="mt-8 text-center">

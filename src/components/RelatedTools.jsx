@@ -135,6 +135,18 @@ const relatedTools = {
     { href: '/share', emoji: '📤', name: '分享卡片' },
     { href: '/today', emoji: '🎯', name: '今日运势' },
   ],
+  'tool/bmi': [
+    { href: '/tool/height', emoji: '📏', name: '身高评估' },
+    { href: '/tool/sleep', emoji: '😴', name: '睡眠推荐' },
+    { href: '/tool/countdown', emoji: '⏳', name: '倒计时' },
+    { href: '/nav', emoji: '🧭', name: '更多工具' },
+  ],
+  'tool/unit': [
+    { href: '/tool/bmi', emoji: '⚖️', name: 'BMI计算' },
+    { href: '/tool/password', emoji: '🔑', name: '密码生成' },
+    { href: '/tool/countdown', emoji: '⏳', name: '倒计时' },
+    { href: '/nav', emoji: '🧭', name: '更多工具' },
+  ],
   phone: [
     { href: '/tool/password', emoji: '🔑', name: '密码生成' },
     { href: '/tool/lucky', emoji: '🍀', name: '幸运数字' },

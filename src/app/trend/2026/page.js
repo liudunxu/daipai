@@ -1,5 +1,4 @@
-export const dynamic = 'force-dynamic'
-export const revalidate = 1800 // 每30分钟重新验证更新
+export const revalidate = 1800 // 内容按日期生成，ISR 缓存即可（force-dynamic 与之矛盾，已移除）
 
 export const metadata = {
   title: '2026年热门话题 - 微博知乎热搜榜',
@@ -63,11 +62,13 @@ function generateTrends() {
   // 打乱顺序
   const shuffled = allTrends.sort((a, b) => ((dateNum + a.title.length) % 5) - ((dateNum + b.title.length) % 5))
 
+  const tagUrl = { '科技': '/ai', '生活': '/tool', '财经': '/stock' }
   const trends = shuffled.slice(0, 10).map((item, i) => ({
     rank: i + 1,
     title: item.title,
     hot: `${Math.floor(dateSeedRandom(dateNum + i))}万`,
     tag: item.tag,
+    url: tagUrl[item.tag] || '/nav',
   }))
 
   return { trends, topics, updateTime: today.toLocaleString('zh-CN', {
@@ -91,21 +92,21 @@ export default function TrendPage() {
           <p className="text-white/60">
             微博热搜 · 知乎热榜 · 抖音热门
           </p>
-          <p className="text-green-400 text-sm mt-2">
-            🕐 {updateTime} 更新
+          <p className="text-white/50 text-sm mt-2">
+            🕐 {updateTime} · 示例数据，实时热搜请访问各平台官网
           </p>
         </header>
 
         {/* 热搜榜 */}
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            📈 实时热搜榜
+            📈 热门话题榜（示例）
           </h2>
           <div className="space-y-3">
             {trends.map((item) => (
               <a
                 key={item.rank}
-                href="/"
+                href={item.url}
                 className="flex items-center gap-4 p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-colors"
               >
                 <span className={`w-8 h-8 flex items-center justify-center rounded-lg font-bold ${
@@ -143,15 +144,15 @@ export default function TrendPage() {
 
         {/* 快速入口 */}
         <div className="grid grid-cols-3 gap-3">
-          <a href="https://weibo.com" target="_blank" rel="noopener" className="p-4 bg-red-500/20 rounded-xl text-center">
+          <a href="https://weibo.com" target="_blank" rel="noopener noreferrer" className="p-4 bg-red-500/20 rounded-xl text-center">
             <span className="text-2xl block mb-1">微</span>
             <span className="text-white text-sm">微博热搜</span>
           </a>
-          <a href="https://www.zhihu.com" target="_blank" rel="noopener" className="p-4 bg-blue-500/20 rounded-xl text-center">
+          <a href="https://www.zhihu.com" target="_blank" rel="noopener noreferrer" className="p-4 bg-blue-500/20 rounded-xl text-center">
             <span className="text-2xl block mb-1">知</span>
             <span className="text-white text-sm">知乎热榜</span>
           </a>
-          <a href="https://www.douyin.com" target="_blank" rel="noopener" className="p-4 bg-cyan-500/20 rounded-xl text-center">
+          <a href="https://www.douyin.com" target="_blank" rel="noopener noreferrer" className="p-4 bg-cyan-500/20 rounded-xl text-center">
             <span className="text-2xl block mb-1">📱</span>
             <span className="text-white text-sm">抖音热门</span>
           </a>

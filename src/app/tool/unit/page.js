@@ -120,7 +120,7 @@ export default function UnitPage() {
         </div>
 
         <ShareButtons title="在线单位换算器 - 极客观察" url="/tool/unit" />
-        <RelatedTools category="tool/password" />
+        <RelatedTools category="tool/unit" />
         <FAQSchema faqs={unitFAQs} />
 
         <footer className="mt-8 text-center">
