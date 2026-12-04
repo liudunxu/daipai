@@ -1,42 +1,32 @@
-// 动态 metadata 必须放在 [keyword] 段内：父级 /article/layout.js 拿不到子段的 params。
-// 路由参数其实是 article_id（生成时写入 page_path=/article/<id>）。
+import { getArticleById, renderArticleHtml, firstImage } from '../../../lib/article'
+
+// metadata 放在 [keyword] 段内才能拿到 params；直连 Supabase，避免回环 fetch 多一次函数调用。
 export async function generateMetadata({ params }) {
   const articleId = params?.keyword || ''
-  let title = decodeURIComponent(articleId)
-  let description = '专业解读文章'
-  let articleKeyword = ''
+  const article = await getArticleById(articleId)
 
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zkwatcher.top'
-    const res = await fetch(`${baseUrl}/api/seo/article?id=${encodeURIComponent(articleId)}`, { next: { revalidate: 3600 } })
-    if (res.ok) {
-      const data = await res.json()
-      if (data.title) title = data.title
-      if (data.description) description = data.description
-      if (data.keyword) articleKeyword = data.keyword
-    }
-  } catch (e) {
-    // fallback to defaults
-  }
-
-  // canonical / og:url 用真实路由（article_id），否则指向 404
+  const title = article?.title || decodeURIComponent(articleId)
+  const description = article?.description || '专业解读文章'
   const canonicalUrl = `https://www.zkwatcher.top/article/${encodeURIComponent(articleId)}`
+  const image = article ? firstImage(renderArticleHtml(article.content)) : ''
 
   return {
     title: `${title} - 极客观察`,
     description,
-    keywords: articleKeyword,
+    keywords: article?.keyword || '',
     openGraph: {
       title: `${title} - 极客观察`,
       description,
       url: canonicalUrl,
       type: 'article',
       siteName: '极客观察',
+      ...(image ? { images: [{ url: image }] } : {}),
     },
     twitter: {
-      card: 'summary_large_image',
+      card: image ? 'summary_large_image' : 'summary',
       title: `${title} - 极客观察`,
       description,
+      ...(image ? { images: [image] } : {}),
     },
     alternates: {
       canonical: canonicalUrl,

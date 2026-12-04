@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { supabase } from '../../../../lib/supabase'
 import { marked } from 'marked'
 
+export const dynamic = 'force-dynamic'
+
 const TABLE_ARTICLES = 'seo_articles'
 
 // 配置 marked
