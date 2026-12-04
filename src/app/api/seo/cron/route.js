@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '../../../../lib/supabase'
 import { generateAndSaveArticle } from '../../../../lib/seo/pipeline'
+import { fetchTrendingTopics } from '../../../../lib/seo/trends'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -8,10 +9,11 @@ export const maxDuration = 60
 /**
  * 每日 SEO 文章自动生成（由 vercel.json 的 cron 触发）。
  *
+ * 流程：抓热搜 → 过滤 AI/科技/财经话题 → 去重补进关键词队列 → 生成 1 篇原创科普文。
  * 成本与安全护栏：
- * - 仅当配置了 CRON_SECRET 且请求携带正确 Bearer 时才执行（Vercel Cron 会自动带上）。
- * - 每次最多生成 1 篇；没有 pending 关键词或没配 LLM key 时直接跳过，不产生费用。
- * - 失败时关键词保持 pending，次日自动重试。
+ * - 仅当配置 CRON_SECRET 且请求携带正确 Bearer 才执行。
+ * - 每次最多生成 1 篇；没配 LLM key 直接跳过，不产生费用。
+ * - 热搜仅作为「话题灵感」，生成原创内容，不复制来源正文。
  */
 export async function GET(request) {
   const secret = process.env.CRON_SECRET
@@ -20,13 +22,41 @@ export async function GET(request) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 
-  // 没配 LLM key 就不跑，避免空转/报错
   if (!process.env.OPENROUTER_API_KEY && !process.env.MINIMAX_API_KEY) {
     return NextResponse.json({ success: true, skipped: 'no LLM API key configured' })
   }
 
+  const now = new Date().toISOString()
+  const today = now.split('T')[0]
+
   try {
-    // 取最早的一个 pending 关键词
+    // 1) 热搜发现：补充 AI 相关热点关键词（去重、每次最多 5 个，失败不阻塞）
+    let addedTrends = 0
+    try {
+      const trends = await fetchTrendingTopics({ limit: 20 })
+      if (trends.length) {
+        const { data: existing } = await supabase.from('seo_keywords').select('keyword')
+        const existingSet = new Set((existing || []).map(k => k.keyword))
+        const fresh = trends.filter(t => !existingSet.has(t.title)).slice(0, 5)
+        if (fresh.length) {
+          const { error: insErr } = await supabase.from('seo_keywords').insert(
+            fresh.map(t => ({
+              keyword: t.title,
+              category: 'AI热点',
+              status: 'pending',
+              scheduled_date: today,
+              created_at: now,
+              updated_at: now,
+            }))
+          )
+          if (!insErr) addedTrends = fresh.length
+        }
+      }
+    } catch (e) {
+      console.warn('[SEO Cron] 热搜发现失败(忽略):', e?.message)
+    }
+
+    // 2) 取最早的一个 pending 关键词生成
     const { data: pending, error } = await supabase
       .from('seo_keywords')
       .select('keyword')
@@ -38,7 +68,7 @@ export async function GET(request) {
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
     }
     if (!pending || pending.length === 0) {
-      return NextResponse.json({ success: true, skipped: 'no pending keywords' })
+      return NextResponse.json({ success: true, skipped: 'no pending keywords', addedTrends })
     }
 
     const keyword = pending[0].keyword
@@ -46,7 +76,7 @@ export async function GET(request) {
     const result = await generateAndSaveArticle({ keyword })
     console.log('[SEO Cron] 生成完成:', result.pagePath)
 
-    return NextResponse.json({ success: true, generated: 1, ...result })
+    return NextResponse.json({ success: true, generated: 1, addedTrends, ...result })
   } catch (error) {
     console.error('[SEO Cron] 生成失败:', error)
     return NextResponse.json({ success: false, error: error.message }, { status: 500 })
