@@ -11,11 +11,18 @@ export async function POST(request) {
       return NextResponse.json({ success: false, error: 'news数据为空' }, { status: 400 })
     }
 
-    // 只保留 title 和 source
-    const items = news.map(item => ({
-      title: item.title,
-      source: item.source
-    }))
+    // 上限 + 校验：防止未认证请求提交超大数组，拖垮 Supabase 查询/写入
+    const items = news
+      .slice(0, 50)
+      .filter(item => item && typeof item.title === 'string' && item.title.trim())
+      .map(item => ({
+        title: item.title.trim().slice(0, 200),
+        source: typeof item.source === 'string' ? item.source.slice(0, 100) : '',
+      }))
+
+    if (items.length === 0) {
+      return NextResponse.json({ success: false, error: 'news数据无效' }, { status: 400 })
+    }
 
     // 查询已有标题用于去重
     const { data: existing } = await supabase

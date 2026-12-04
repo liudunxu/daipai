@@ -89,7 +89,6 @@ export default async function sitemap() {
     { url: `${baseUrl}/guoxue`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/pua`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/pua/chat`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${baseUrl}/daipai`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.5 },
 
     // 静态页面
     { url: `${baseUrl}/features`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.4 },

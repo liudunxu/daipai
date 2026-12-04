@@ -12,6 +12,10 @@ export default function ContactPage() {
       alert('请填写所有字段')
       return
     }
+    // 通过邮件客户端真实送达，避免线索被静默丢弃
+    const subject = encodeURIComponent(`[极客观察留言] 来自 ${form.name}`)
+    const body = encodeURIComponent(`姓名：${form.name}\n邮箱：${form.email}\n\n${form.message}`)
+    window.location.href = `mailto:contact@zkwatcher.top?subject=${subject}&body=${body}`
     setSubmitted(true)
   }
 
@@ -70,8 +74,8 @@ export default function ContactPage() {
         ) : (
           <div className="bg-white/5 border border-white/10 rounded-2xl p-8 text-center">
             <div className="text-5xl mb-4">✅</div>
-            <h2 className="text-2xl font-bold text-white mb-2">提交成功！</h2>
-            <p className="text-white/60 mb-6">感谢您的留言，我们会尽快回复您。</p>
+            <h2 className="text-2xl font-bold text-white mb-2">已为您打开邮件客户端</h2>
+            <p className="text-white/60 mb-6">请点击发送，我们收到邮件后会尽快回复您。</p>
             <button
               onClick={() => setSubmitted(false)}
               className="px-6 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors"
@@ -86,7 +90,7 @@ export default function ContactPage() {
           <h2 className="text-xl font-bold text-white mb-4 text-center">其他联系方式</h2>
           <div className="space-y-3 text-white/70">
             <p>📧 邮箱：contact@zkwatcher.top</p>
-            <p>💬 微信：扫码加入粉丝群</p>
+            <p>💬 微信群：<a href="/nav" className="text-purple-400 hover:text-purple-300 underline">见导航页「加入我们」</a></p>
           </div>
         </div>
 
