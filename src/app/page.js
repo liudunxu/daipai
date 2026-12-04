@@ -49,6 +49,7 @@ export default function Home() {
       tools: [
         { href: '/ai', emoji: '🤖', name: isZh ? 'AI工具导航' : 'AI Tools', desc: isZh ? '主流 AI 工具一站直达' : 'All major AI tools in one place' },
         { href: '/prompt', emoji: '💬', name: isZh ? '提示词库' : 'Prompt Library', desc: isZh ? '高质量 ChatGPT 提示词' : 'High-quality ChatGPT prompts' },
+        { href: '/prompt-generator', emoji: '⚡', name: isZh ? '提示词生成器' : 'Prompt Generator', desc: isZh ? '一键生成高质量 Prompt' : 'Generate quality prompts' },
         { href: '/maic', emoji: '🎓', name: isZh ? 'AI课堂' : 'AI Classroom', desc: isZh ? 'AI 一键生成互动课堂' : 'AI-generated interactive lessons' },
         { href: '/llm-leaderboard', emoji: '🏆', name: isZh ? '大模型排行榜' : 'LLM Leaderboard', desc: isZh ? 'AI 编程能力排行' : 'AI coding capability ranking' },
         { href: '/ai/claude', emoji: '🧠', name: 'Claude', desc: isZh ? 'Claude 使用教程' : 'Claude guide' },
