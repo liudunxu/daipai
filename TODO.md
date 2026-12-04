@@ -7,16 +7,13 @@
 
 ---
 
-## P0 · 立刻见钱：AdSense 广告位（已过审）
-- [ ] AdSense 后台建 4 个「展示广告」单元：`banner` / `sidebar`(300×250) / `feed`(信息流) / `article`(文章内)
-- [ ] Vercel 环境变量填入各单元数字 ID：
-  - [ ] `NEXT_PUBLIC_ADSENSE_SLOT_BANNER`
-  - [ ] `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR`
-  - [ ] `NEXT_PUBLIC_ADSENSE_SLOT_FEED`
-  - [ ] `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE`
-- [ ] 重新构建部署
-- [ ] 线上抽查页面确认广告正常出（不再有空位）
-- [ ] （图省事可改为开 Auto Ads，无需 slot，但收益通常更低）
+## P0 · 立刻见钱：AdSense 广告位（已过审）✅ 已完成
+- [x] AdSense 后台建 4 个「展示广告」单元：banner / sidebar / feed / article
+- [x] 广告位 ID 已写入代码默认值（`src/lib/monetization.js`），**无需环境变量**，部署即投放
+  - banner=7770070889 · sidebar=1214691819 · feed=8901610146 · article=4385273927
+- [x] 已部署并线上验证：`/today` banner、文章页 article 广告位正常请求，ads.txt 正确
+- [ ] 观察 1 小时内广告是否真正显示；若空白，查 AdSense「网站」状态是否「就绪」
+- [ ] （可选）想换单元时用同名 `NEXT_PUBLIC_ADSENSE_SLOT_*` 环境变量覆盖即可
 
 ## P1 · 流量自动增长：每日 SEO 文章
 - [ ] Vercel 设置 `CRON_SECRET=<强随机串>`（Cron 鉴权，防被刷 LLM 费用）
