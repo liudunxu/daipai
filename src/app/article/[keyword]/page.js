@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getArticleById, renderArticleHtml } from '../../../lib/article'
+import { AdBanner } from '../../../components/Ads'
 import ArticleAdminBar from './ArticleAdminBar'
 
 // ISR：正文服务端渲染，爬虫可直接读到内容（此前是 'use client' + useEffect，正文对爬虫为空）
@@ -69,6 +70,8 @@ export default async function ArticlePage({ params }) {
             </div>
           </div>
         </div>
+
+        <AdBanner placement="article" className="mt-6" />
 
         <ArticleAdminBar articleId={articleId} keyword={article.keyword} />
       </article>

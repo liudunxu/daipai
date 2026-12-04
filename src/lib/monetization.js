@@ -13,15 +13,14 @@ export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID || ''
 export const ADSENSE_PUB_ID = ADSENSE_CLIENT.replace(/^ca-/, '')
 
 /**
- * AdSense 广告单元 ID：在 AdSense 后台「广告 → 广告单元」创建，
- * 然后把单元 ID（纯数字）填进 Vercel 环境变量。
- * 留空 = 该位置不投放。
+ * AdSense 广告单元 ID（公开标识，非密钥）。默认值已在 AdSense 后台创建，
+ * 部署即投放；如需换单元，可用同名 Vercel 环境变量覆盖。留空 = 该位置不投放。
  */
 export const AD_SLOTS = {
-  banner: process.env.NEXT_PUBLIC_ADSENSE_SLOT_BANNER || '',
-  sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '',
-  feed: process.env.NEXT_PUBLIC_ADSENSE_SLOT_FEED || '',
-  article: process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE || '',
+  banner: process.env.NEXT_PUBLIC_ADSENSE_SLOT_BANNER || '7770070889',
+  sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '1214691819',
+  feed: process.env.NEXT_PUBLIC_ADSENSE_SLOT_FEED || '8901610146',
+  article: process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE || '4385273927',
 }
 
 /** 各广告位的版式。minHeight 用来预留高度，避免广告加载时页面跳动（CLS）。 */
