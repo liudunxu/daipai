@@ -1,133 +1,36 @@
-# 极客观察
+# AI观察 / AIWatcher
 
-> AI 科技经济资讯与实用工具平台
+> 聚焦人工智能的技术、工具与财经资讯平台。
 
-聚合 AI、科技、经济相关资讯的导航网站，同时提供多种实用在线工具。
+**线上**: https://www.zkwatcher.top
 
-[在线访问](https://jike観察.com) · [快速开始](#快速开始) · [功能导航](#功能导航)
-
----
-
-## 快速开始
-
-```bash
-# 克隆项目
-git clone https://github.com/dunxuan/claude-code.git
-cd claude-code
-
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
-
-# 构建生产版本
-npm run build
-```
-
-访问 http://localhost:3000
-
----
-
-## 功能导航
-
-### AI 工具
-| 页面 | 说明 |
-|------|------|
-| [/ai](src/app/ai/page.js) | AI 工具导航 |
-| [/ai/claude](src/app/ai/claude/page.js) | Claude 使用指南 |
-| [/ai/deepseek](src/app/ai/deepseek/page.js) | DeepSeek 教程 |
-| [/ai/coze](src/app/ai/coze/page.js) | Coze 使用教程 |
-
-### 玄学命理
-| 页面 | 说明 |
-|------|------|
-| [/bazi](src/app/bazi/page.js) | 八字算命 |
-| [/xingzuo](src/app/xingzuo/page.js) | 星座运势 |
-| [/shengxiao](src/app/shengxiao/page.js) | 十二生肖 |
-| [/tarot](src/app/tarot/page.js) | 塔罗牌测试 |
-| [/chouqian](src/app/chouqian/page.js) | 在线抽签 |
-
-### 实用工具
-| 页面 | 说明 |
-|------|------|
-| [/tool](src/app/tool/page.js) | 工具导航 |
-| [/tool/password](src/app/tool/password/page.js) | 密码生成器 |
-| [/tool/bmi](src/app/tool/bmi/page.js) | BMI 计算器 |
-| [/tool/height](src/app/tool/height/page.js) | 身高评估 |
-| [/tool/sleep](src/app/tool/sleep/page.js) | 睡眠推荐 |
-
-### 股票财经
-| 页面 | 说明 |
-|------|------|
-| [/stock](src/app/stock/page.js) | 今日涨跌 |
-| [/stock/backtest](src/app/stock/backtest/page.js) | 股票回测 |
-| [/guru](src/app/guru/page.js) | 投资大佬持仓 |
-
-### 生活娱乐
-| 页面 | 说明 |
-|------|------|
-| [/avatar](src/app/avatar/page.js) | 节日头像 |
-| [/cake](src/app/cake/page.js) | 生日蛋糕 |
-| [/wedding](src/app/wedding/page.js) | 结婚吉日 |
-| [/blessing](src/app/blessing/page.js) | 祝福语生成 |
-
-### 资讯热点
-| 页面 | 说明 |
-|------|------|
-| [/trending](src/app/trending/page.js) | 热搜榜 |
-| [/todayinhistory](src/app/todayinhistory/page.js) | 历史上的今天 |
-
----
+## 是什么
+- **AI 资讯**：大模型动态、AI 科技新闻（每日自动抓取热搜生成原创文章）
+- **AI 工具**：AI 工具导航、提示词库/生成器、大模型对比、绘画提示词库、周报生成器
+- **AI 财经**：AI 概念股动态与趣味预测
+- **AI 互动**：AI 替代指数测试、图灵测试、AI 井字棋
 
 ## 技术栈
+Next.js 14 (App Router) · Tailwind CSS · Supabase · Upstash Redis · OpenRouter（免费模型）· Vercel
 
-- **框架**: Next.js 14 (App Router)
-- **样式**: Tailwind CSS 3.4
-- **部署**: Vercel
-
-## 项目文档
-
-| 文档 | 说明 |
-|------|------|
-| [CLAUDE.md](CLAUDE.md) | Claude Code 开发规范 |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | 技术架构文档 |
-| [ROADMAP.md](ROADMAP.md) | 产品路线图 |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南 |
-| [DEPLOY.md](DEPLOY.md) | 部署指南 |
-
-## 目录结构
-
-```
-src/
-├── app/                    # Next.js App Router
-│   ├── page.js            # 首页
-│   ├── nav/               # 导航页
-│   ├── api/               # API 路由
-│   ├── ai/                # AI 工具
-│   ├── tool/              # 实用工具
-│   ├── bazi/              # 八字算命
-│   ├── xingzuo/           # 星座
-│   ├── stock/             # 股票
-│   └── ...
-├── components/             # React 组件
-└── lib/                    # 工具函数
-```
-
-## 部署
-
-推荐部署到 Vercel：
-
+## 快速开始
 ```bash
-# Vercel CLI
-npm i -g vercel
-vercel --prod
+npm install
+npm run dev      # 本地开发
+npm run build    # 生产构建
 ```
 
-详细部署说明请参考 [DEPLOY.md](DEPLOY.md)。
+## 自动化
+- **文章引擎**：每日 07:00 UTC Cron 抓热搜 → 生成 AI 原创文章（`/api/seo/cron`）
+- **云服务保活**：每日 06:00 UTC（`/api/health`）
+- **每日巡检**：07:30 UTC 检查文章/云服务/广告位
 
----
+## 关键文档
+- [MONETIZATION.md](MONETIZATION.md) — 变现接入清单（广告/返佣/订阅）
+- [TODO.md](TODO.md) — 待办与已完成
+- [CLAUDE.md](CLAUDE.md) — 开发规范
 
-## License
-
-MIT
+## 变现配置
+- 广告位：`src/lib/monetization.js`（AdSense）、`src/lib/baidu-slots.js`（百度联盟）
+- 返佣链接：`src/lib/offers.js`
+- 微信群/星球：`src/lib/lead.js`

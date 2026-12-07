@@ -1,3 +1,2 @@
 export { default as AdBanner } from './AdBanner'
-export { default as AdSidebar } from './AdSidebar'
-export { default as InFeedAd } from './InFeedAd'
+export { default as AdUnit } from './AdUnit'
