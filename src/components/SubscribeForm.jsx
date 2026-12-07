@@ -18,16 +18,16 @@ export default function SubscribeForm() {
         body: JSON.stringify({ email }),
       })
       const data = await res.json()
-      if (data.success) { setState('ok'); setMsg('订阅成功，感谢关注！'); setEmail('') }
-      else { setState('err'); setMsg(data.error || '订阅失败') }
+      if (data.success) { setState('ok'); setMsg('Subscribed — thanks for following!'); setEmail('') }
+      else { setState('err'); setMsg(data.error || 'Subscription failed') }
     } catch {
-      setState('err'); setMsg('网络错误，请稍后再试')
+      setState('err'); setMsg('Network error, please try again')
     }
   }
 
   return (
     <div className="max-w-md mx-auto text-center">
-      <p className="text-gray-400 text-sm mb-3">📬 订阅 AI 观察，获取最新 AI 资讯与工具</p>
+      <p className="text-gray-400 text-sm mb-3">📬 Subscribe to AIWatcher for the latest AI news & tools</p>
       {state === 'ok' ? (
         <p className="text-green-400 text-sm">{msg}</p>
       ) : (
@@ -39,7 +39,7 @@ export default function SubscribeForm() {
           />
           <button type="submit" disabled={state === 'loading'}
             className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm rounded-lg font-medium disabled:opacity-50">
-            {state === 'loading' ? '…' : '订阅'}
+            {state === 'loading' ? '…' : 'Subscribe'}
           </button>
         </form>
       )}
