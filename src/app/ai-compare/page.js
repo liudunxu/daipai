@@ -60,24 +60,24 @@ export default function AiCompare() {
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden mb-6">
-          <div className="grid grid-cols-3 bg-white/10 text-white font-bold text-center py-3">
+          <div className="grid grid-cols-[72px_1fr_1fr] sm:grid-cols-3 bg-white/10 text-white font-bold text-center py-3">
             <div className="text-white/50 text-sm self-center">Category</div>
             <div>{ma.name}</div>
             <div>{mb.name}</div>
           </div>
           {ROWS.map(r => (
-            <div key={r.key} className="grid grid-cols-3 border-t border-white/5 text-center py-3 text-sm">
+            <div key={r.key} className="grid grid-cols-[72px_1fr_1fr] sm:grid-cols-3 border-t border-white/5 text-center py-3 text-sm">
               <div className="text-white/40">{r.label}</div>
               <div className="text-white/80">{ma[r.key]}</div>
               <div className="text-white/80">{mb[r.key]}</div>
             </div>
           ))}
-          <div className="grid grid-cols-3 border-t border-white/5 py-3 text-sm">
+          <div className="grid grid-cols-[72px_1fr_1fr] sm:grid-cols-3 border-t border-white/5 py-3 text-sm">
             <div className="text-white/40 text-center">Strengths</div>
             <div className="text-white/80 px-2 text-center">{ma.strengths.join(', ')}</div>
             <div className="text-white/80 px-2 text-center">{mb.strengths.join(', ')}</div>
           </div>
-          <div className="grid grid-cols-3 border-t border-white/5 py-3 text-sm">
+          <div className="grid grid-cols-[72px_1fr_1fr] sm:grid-cols-3 border-t border-white/5 py-3 text-sm">
             <div className="text-white/40 text-center">Best For</div>
             <div className="text-cyan-300 px-2 text-center">{ma.best.join(', ')}</div>
             <div className="text-cyan-300 px-2 text-center">{mb.best.join(', ')}</div>
