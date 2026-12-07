@@ -32,6 +32,7 @@ export async function GET(request) {
   try {
     // 1) 热搜发现：补充 AI 相关热点关键词（去重、每次最多 5 个，失败不阻塞）
     let addedTrends = 0
+    let trendDiag = ''
     try {
       const trends = await fetchTrendingTopics({ limit: 20 })
       if (trends.length) {
@@ -50,10 +51,16 @@ export async function GET(request) {
             }))
           )
           if (!insErr) addedTrends = fresh.length
+          else trendDiag = `insert失败: ${insErr.message}`
+        } else {
+          trendDiag = `抓到${trends.length}个热搜但全部已存在`
         }
+      } else {
+        trendDiag = '未抓到相关热搜'
       }
     } catch (e) {
       console.warn('[SEO Cron] 热搜发现失败(忽略):', e?.message)
+      trendDiag = `异常: ${e?.message}`
     }
 
     // 2) 取最早的一个 pending 关键词生成
@@ -76,7 +83,7 @@ export async function GET(request) {
     const result = await generateAndSaveArticle({ keyword })
     console.log('[SEO Cron] 生成完成:', result.pagePath)
 
-    return NextResponse.json({ success: true, generated: 1, addedTrends, ...result })
+    return NextResponse.json({ success: true, generated: 1, addedTrends, trendDiag, ...result })
   } catch (error) {
     console.error('[SEO Cron] 生成失败:', error)
     return NextResponse.json({ success: false, error: error.message }, { status: 500 })
