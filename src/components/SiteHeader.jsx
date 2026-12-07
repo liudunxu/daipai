@@ -20,6 +20,7 @@ function SiteHeader() {
         { name: isZh ? '提示词库' : 'Prompts', url: '/prompt' },
         { name: isZh ? '提示词生成器' : 'Prompt Gen', url: '/prompt-generator' },
         { name: isZh ? 'AI大模型对比' : 'AI Compare', url: '/ai-compare' },
+        { name: isZh ? '中国开源AI国际站' : 'Chinese AI', url: '/chinese-ai' },
         { name: isZh ? 'AI绘画提示词库' : 'Draw Prompts', url: '/draw-prompts' },
         { name: isZh ? 'AI周报生成器' : 'Weekly Report', url: '/weekly-report' },
         { name: isZh ? 'AI课堂' : 'AI Classroom', url: '/maic' },

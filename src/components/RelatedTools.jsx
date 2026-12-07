@@ -60,8 +60,14 @@ const relatedTools = {
   'ai-compare': [
     { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
     { href: '/ai', emoji: '🤖', name: 'AI Tools' },
-    { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' },
+    { href: '/chinese-ai', emoji: '🇨🇳', name: 'Chinese Open-Source AI' },
     { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
+  ],
+  'chinese-ai': [
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/ai-compare', emoji: '⚖️', name: 'AI Model Comparison' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
   ],
   'draw-prompts': [
     { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' },

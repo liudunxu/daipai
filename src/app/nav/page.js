@@ -56,6 +56,7 @@ export default function NavPage() {
         { name: isZh ? '提示词库' : 'Prompts', url: '/prompt', desc: isZh ? '高质量 ChatGPT 提示词' : 'ChatGPT prompts' },
         { name: isZh ? '提示词生成器' : 'Prompt Generator', url: '/prompt-generator', desc: isZh ? '一键生成高质量 Prompt' : 'Generate quality prompts' },
         { name: isZh ? 'AI大模型对比' : 'AI Compare', url: '/ai-compare', desc: isZh ? 'ChatGPT/Claude/DeepSeek 对比' : 'Compare AI models' },
+        { name: isZh ? '中国开源AI国际站' : 'Chinese Open-Source AI', url: '/chinese-ai', desc: isZh ? 'DeepSeek/Qwen/GLM 等国际站导航' : 'DeepSeek, Qwen, GLM & more' },
         { name: isZh ? 'AI绘画提示词库' : 'Draw Prompts', url: '/draw-prompts', desc: isZh ? 'Midjourney/SD 提示词大全' : 'Midjourney/SD prompts' },
         { name: isZh ? 'AI周报生成器' : 'Weekly Report', url: '/weekly-report', desc: isZh ? '一键生成工作周报' : 'Generate work reports' },
         { name: isZh ? 'AI课堂' : 'AI Classroom', url: '/maic', desc: isZh ? 'AI 一键生成互动课堂' : 'AI-generated lessons' },
