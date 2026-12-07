@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '../../../../lib/supabase'
+import { redis } from '../../../../lib/redis'
 import { generateAndSaveArticle } from '../../../../lib/seo/pipeline'
 import { fetchTrendingTopics } from '../../../../lib/seo/trends'
 
@@ -21,6 +22,9 @@ export async function GET(request) {
   if (!secret || auth !== `Bearer ${secret}`) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
+
+  // 记录本次运行时间，便于巡检确认定时任务是否真的在跑
+  try { await redis.set('seo:cron:lastrun', new Date().toISOString()) } catch (e) { /* 忽略 */ }
 
   if (!process.env.OPENROUTER_API_KEY) {
     return NextResponse.json({ success: true, skipped: 'no OPENROUTER_API_KEY configured' })

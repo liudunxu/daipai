@@ -42,6 +42,13 @@ export async function GET() {
     }
   }
 
+  // 定时任务最后运行时间（判断 SEO cron 是否真的在跑）
+  try {
+    result.lastCronRun = (await redis.get('seo:cron:lastrun')) || null
+  } catch (e) {
+    result.lastCronRun = null
+  }
+
   const healthy = result.supabase === 'ok' && result.redis === 'ok'
   return NextResponse.json(result, {
     status: healthy ? 200 : 503,
