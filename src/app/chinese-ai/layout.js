@@ -1,7 +1,7 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'Chinese Open-Source AI Tools - International Sites Directory | AIWatcher',
+  title: 'Chinese Open-Source AI Tools - International Sites Directory',
   description: 'A directory of Chinese open-source AI projects and their international (English) sites: DeepSeek, Qwen, GLM, Kimi, MiniMax, 01.AI, StepFun and more. Plain-English descriptions and direct links.',
   keywords: ['Chinese AI models', 'DeepSeek', 'Qwen', 'GLM', 'Zhipu AI', 'Kimi', 'MiniMax', 'open source LLM', 'Chinese AI tools', 'AI model directory'],
   alternates: { canonical: 'https://www.zkwatcher.top/chinese-ai' },
