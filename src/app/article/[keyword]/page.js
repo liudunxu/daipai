@@ -37,9 +37,9 @@ export default async function ArticlePage({ params }) {
       <div className="min-h-screen bg-[#f5f5f5] py-12 px-4">
         <article className="max-w-[680px] mx-auto">
           <div className="bg-white rounded-lg p-8 text-center shadow-sm">
-            <h1 className="text-2xl font-bold text-[#333] mb-4">文章不存在</h1>
-            <p className="text-[#999] mb-6">文章不存在或尚未生成</p>
-            <Link href="/seo" className="text-[#576b95] hover:underline">返回SEO管理页面 →</Link>
+            <h1 className="text-2xl font-bold text-[#333] mb-4">Article not found</h1>
+            <p className="text-[#999] mb-6">This article doesn’t exist or hasn’t been generated yet</p>
+            <Link href="/seo" className="text-[#576b95] hover:underline">Back to SEO admin →</Link>
           </div>
         </article>
       </div>
@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }) {
           </div>
           <div className="px-6 py-4 border-t border-[#eee]">
             <div className="flex justify-between items-center text-xs text-[#999]">
-              <span>AI观察 · 原创文章</span>
+              <span>AIWatcher · Original article</span>
               <span>{dateText}</span>
             </div>
           </div>

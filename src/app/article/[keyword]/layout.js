@@ -6,25 +6,25 @@ export async function generateMetadata({ params }) {
   const article = await getArticleById(articleId)
 
   const title = article?.title || decodeURIComponent(articleId)
-  const description = article?.description || '专业解读文章'
+  const description = article?.description || 'A plain-English guide'
   const canonicalUrl = `https://www.zkwatcher.top/article/${encodeURIComponent(articleId)}`
   const image = article ? firstImage(renderArticleHtml(article.content)) : ''
 
   return {
-    title: `${title} - AI观察`,
+    title: `${title}`,
     description,
     keywords: article?.keyword || '',
     openGraph: {
-      title: `${title} - AI观察`,
+      title: `${title}`,
       description,
       url: canonicalUrl,
       type: 'article',
-      siteName: 'AI观察',
+      siteName: 'AIWatcher',
       ...(image ? { images: [{ url: image }] } : {}),
     },
     twitter: {
       card: image ? 'summary_large_image' : 'summary',
-      title: `${title} - AI观察`,
+      title: `${title}`,
       description,
       ...(image ? { images: [image] } : {}),
     },
