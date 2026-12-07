@@ -131,7 +131,7 @@ export default function HomeNews() {
             ))}
             {news.length > 12 && (
               <div className="text-center pt-2">
-                <a href="/trending" className="text-white/50 hover:text-white/80 text-sm transition-colors">
+                <a href="/nav" className="text-white/50 hover:text-white/80 text-sm transition-colors">
                   {t('home.viewMore')}
                 </a>
               </div>
