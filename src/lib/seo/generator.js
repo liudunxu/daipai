@@ -1,12 +1,24 @@
 import OpenAI from 'openai'
 
-// 免费模型兜底列表：依次尝试，抗单模型失效/轮换/限流。可用 OPENROUTER_MODEL 指定首选。
-// 免费模型兜底列表：优先具体快模型（openrouter/free 路由易排队/慢），依次尝试。
-const FREE_MODELS = [
-  'nvidia/nemotron-3.5-lightning:free',
-  'google/gemma-4-31b-it:free',
-  'openrouter/free',
-]
+// 免费模型在 OpenRouter 上轮换频繁（会随时下线），不能写死：
+// 生成时动态拉取当前可用的免费模型，再按「中文能力强」优先排序尝试。
+// 排除图像/音频/视觉类，只保留文本模型。
+const NON_TEXT = /lyria|whisper|tts|audio|vision|-vl\b|omni|embed|image/i
+const PREFER_CN = /baidu|ernie|qwen|deepseek|glm|zhipu|moonshot|kimi|gemma|llama|nemotron|mistral|yi-/i
+
+async function getAvailableFreeModels() {
+  try {
+    const res = await fetch('https://openrouter.ai/api/v1/models', { signal: AbortSignal.timeout(8000) })
+    const json = await res.json()
+    return (json.data || [])
+      .filter(m => m.pricing && Number(m.pricing.prompt) === 0 && Number(m.pricing.completion) === 0)
+      .map(m => m.id)
+      .filter(id => !NON_TEXT.test(id))
+  } catch (e) {
+    console.warn('[Generator] 获取模型列表失败:', e?.message)
+    return []
+  }
+}
 
 // 懒加载客户端：缺少 API key 时不在模块加载期 new OpenAI()，
 // 否则 build / serverless 冷启动会因 "Missing credentials" 直接崩溃。
@@ -30,14 +42,18 @@ function getOpenRouterClient() {
   return openrouterClient
 }
 
-// 依次尝试免费模型，返回首个成功结果；全部失败则抛出真实错误。
+// 依次尝试当前可用的免费模型（中文强的优先），返回首个成功结果；全部失败则抛出真实错误。
 async function callOpenRouter(prompt, maxTokens) {
   const client = getOpenRouterClient()
   if (!client) return null
+  const available = await getAvailableFreeModels()
+  if (available.length === 0) throw new Error('OpenRouter 当前无可用免费模型')
+  // 排序：中文能力强的优先
+  let models = [...available].sort((a, b) => (PREFER_CN.test(b) ? 1 : 0) - (PREFER_CN.test(a) ? 1 : 0))
   const preferred = process.env.OPENROUTER_MODEL
-  const models = (preferred ? [preferred, ...FREE_MODELS.filter(m => m !== preferred)] : FREE_MODELS).slice(0, 2)
+  if (preferred && available.includes(preferred)) models = [preferred, ...models.filter(m => m !== preferred)]
   let lastErr
-  for (const model of models) {
+  for (const model of models.slice(0, 3)) {
     try {
       const completion = await client.chat.completions.create({
         model,
