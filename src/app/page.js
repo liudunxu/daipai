@@ -63,6 +63,17 @@ export default function Home() {
       ],
     },
     {
+      title: isZh ? '🧭 AI 工具目录' : '🧭 AI Tool Directories',
+      tools: [
+        { href: '/free-ai-tools', emoji: '🆓', name: isZh ? '免费AI工具' : 'Free AI Tools', desc: isZh ? '真正免费的 AI 工具精选' : 'Genuinely free AI tools' },
+        { href: '/ai-art-tools', emoji: '🎨', name: isZh ? 'AI绘画工具' : 'AI Art Tools', desc: isZh ? 'Midjourney/SD/Flux 等' : 'Midjourney, SD, Flux & more' },
+        { href: '/ai-coding-tools', emoji: '💻', name: isZh ? 'AI编程工具' : 'AI Coding Tools', desc: isZh ? 'Copilot/Cursor/Claude Code' : 'Copilot, Cursor, Claude Code' },
+        { href: '/ai-assistants', emoji: '🤖', name: isZh ? 'AI个人助理' : 'AI Assistants', desc: isZh ? 'ChatGPT/Claude/Gemini' : 'ChatGPT, Claude, Gemini' },
+        { href: '/ai-voice-tools', emoji: '🎙️', name: isZh ? 'AI配音工具' : 'AI Voice Tools', desc: isZh ? 'ElevenLabs/Murf 等' : 'ElevenLabs, Murf & more' },
+        { href: '/chinese-ai', emoji: '🇨🇳', name: isZh ? '中国开源AI国际站' : 'Chinese Open-Source AI', desc: isZh ? 'DeepSeek/Qwen/GLM 国际站' : 'DeepSeek, Qwen, GLM & more' },
+      ],
+    },
+    {
       title: t('nav.aiFinance', locale),
       tools: [
         { href: '/stock', emoji: '📈', name: isZh ? 'AI财经首页' : 'AI Finance', desc: isZh ? 'AI 概念股与投资动态' : 'AI stocks & investing' },

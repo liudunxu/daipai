@@ -27,6 +27,17 @@ function SiteFooter() {
       ],
     },
     {
+      title: isZh ? '工具目录' : 'Directories',
+      links: [
+        { name: isZh ? '免费AI工具' : 'Free AI Tools', url: '/free-ai-tools' },
+        { name: isZh ? 'AI绘画工具' : 'AI Art Tools', url: '/ai-art-tools' },
+        { name: isZh ? 'AI编程工具' : 'AI Coding Tools', url: '/ai-coding-tools' },
+        { name: isZh ? 'AI个人助理' : 'AI Assistants', url: '/ai-assistants' },
+        { name: isZh ? 'AI配音工具' : 'AI Voice Tools', url: '/ai-voice-tools' },
+        { name: isZh ? '中国开源AI国际站' : 'Chinese AI', url: '/chinese-ai' },
+      ],
+    },
+    {
       title: t('footer.aiFinance'),
       links: [
         { name: isZh ? 'AI财经首页' : 'AI Finance', url: '/stock' },
@@ -58,7 +69,7 @@ function SiteFooter() {
   return (
     <footer className="bg-gray-900 border-t border-gray-800 mt-auto">
       <div className="max-w-6xl mx-auto px-4 py-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
           {footerSections.map((section) => (
             <div key={section.title}>
               <h3 className="text-white font-semibold text-sm mb-3">{section.title}</h3>

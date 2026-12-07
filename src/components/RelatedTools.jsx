@@ -69,6 +69,36 @@ const relatedTools = {
     { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
     { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
   ],
+  'free-ai-tools': [
+    { href: '/ai-assistants', emoji: '🤖', name: 'AI Assistants' },
+    { href: '/ai-art-tools', emoji: '🎨', name: 'AI Art Tools' },
+    { href: '/ai-coding-tools', emoji: '💻', name: 'AI Coding Tools' },
+    { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+  ],
+  'ai-art-tools': [
+    { href: '/draw-prompts', emoji: '✍️', name: 'AI Art Prompts' },
+    { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
+    { href: '/ai-voice-tools', emoji: '🎙️', name: 'AI Voice Tools' },
+    { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+  ],
+  'ai-coding-tools': [
+    { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+    { href: '/ai-compare', emoji: '⚖️', name: 'AI Model Comparison' },
+    { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
+  ],
+  'ai-assistants': [
+    { href: '/ai-compare', emoji: '⚖️', name: 'AI Model Comparison' },
+    { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+    { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
+    { href: '/chinese-ai', emoji: '🇨🇳', name: 'Chinese Open-Source AI' },
+  ],
+  'ai-voice-tools': [
+    { href: '/ai-art-tools', emoji: '🎨', name: 'AI Art Tools' },
+    { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
+    { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+    { href: '/ai-assistants', emoji: '🤖', name: 'AI Assistants' },
+  ],
   'draw-prompts': [
     { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' },
     { href: '/prompt', emoji: '💬', name: 'Prompt Library' },

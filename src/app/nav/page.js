@@ -68,6 +68,17 @@ export default function NavPage() {
       ],
     },
     {
+      title: isZh ? '🧭 AI 工具目录' : '🧭 AI Tool Directories',
+      items: [
+        { name: isZh ? '免费AI工具' : 'Free AI Tools', url: '/free-ai-tools', desc: isZh ? '真正免费的 AI 工具精选' : 'Genuinely free AI tools' },
+        { name: isZh ? 'AI绘画工具' : 'AI Art Tools', url: '/ai-art-tools', desc: isZh ? 'Midjourney/SD/Flux 等' : 'Midjourney, SD, Flux & more' },
+        { name: isZh ? 'AI编程工具' : 'AI Coding Tools', url: '/ai-coding-tools', desc: isZh ? 'Copilot/Cursor/Claude Code' : 'Copilot, Cursor, Claude Code' },
+        { name: isZh ? 'AI个人助理' : 'AI Assistants', url: '/ai-assistants', desc: isZh ? 'ChatGPT/Claude/Gemini' : 'ChatGPT, Claude, Gemini' },
+        { name: isZh ? 'AI配音工具' : 'AI Voice Tools', url: '/ai-voice-tools', desc: isZh ? 'ElevenLabs/Murf 等' : 'ElevenLabs, Murf & more' },
+        { name: isZh ? '中国开源AI国际站' : 'Chinese Open-Source AI', url: '/chinese-ai', desc: isZh ? 'DeepSeek/Qwen/GLM 国际站' : 'DeepSeek, Qwen, GLM & more' },
+      ],
+    },
+    {
       title: t('navPage.aiFinance', locale),
       items: [
         { name: isZh ? 'AI财经首页' : 'AI Finance', url: '/stock', desc: isZh ? 'AI 概念股与投资动态' : 'AI stocks & investing' },
