@@ -18,7 +18,7 @@ function winner(b) {
   return b.every(Boolean) ? 'draw' : null
 }
 
-// 极小极大：AI = O，玩家 = X，AI 不可战胜
+// Minimax: AI = O, player = X, AI is unbeatable
 function minimax(b, isAI) {
   const w = winner(b)
   if (w === 'O') return { score: 1 }
@@ -74,17 +74,17 @@ export default function AiTictactoe() {
 
   const reset = () => setBoard(Array(9).fill(null))
 
-  const status = result === 'X' ? '🎉 你赢了？！不可能…'
-    : result === 'O' ? '🤖 AI 获胜'
-    : result === 'draw' ? '🤝 平局！你已是最优'
-    : thinking ? '🤖 AI 思考中…' : '轮到你（X）'
+  const status = result === 'X' ? '🎉 You won?! Impossible…'
+    : result === 'O' ? '🤖 AI wins'
+    : result === 'draw' ? '🤝 Draw! You played perfectly'
+    : thinking ? '🤖 AI is thinking…' : 'Your turn (X)'
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 py-8 px-5">
       <div className="max-w-xl mx-auto">
         <header className="text-center mb-8">
-          <h1 className="text-3xl font-black text-white mb-2">⭕ AI 井字棋</h1>
-          <p className="text-white/60">对手是极小极大算法 AI，理论上不可战胜——你能逼平它吗？</p>
+          <h1 className="text-3xl font-black text-white mb-2">⭕ AI Tic-Tac-Toe</h1>
+          <p className="text-white/60">Your opponent is a minimax AI — theoretically unbeatable. Can you force a draw?</p>
         </header>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">
@@ -102,21 +102,21 @@ export default function AiTictactoe() {
             ))}
           </div>
           <div className="flex justify-center gap-6 mt-5 text-sm text-white/60">
-            <span>胜 {record.win}</span><span>负 {record.lose}</span><span>平 {record.draw}</span>
+            <span>Wins {record.win}</span><span>Losses {record.lose}</span><span>Draws {record.draw}</span>
           </div>
           <button onClick={reset} className="mt-4 w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl hover:opacity-90">
-            重新开始
+            Restart
           </button>
         </div>
 
         <AdBanner className="mb-6" />
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6 text-white/60 text-sm leading-relaxed">
-          <h2 className="text-white font-bold mb-2">为什么 AI 不可战胜？</h2>
-          <p>AI 使用<strong className="text-white/80">极小极大（Minimax）算法</strong>，递归遍历所有可能的走法，并假设你也走最优步，从而选择对自己最有利的落子。井字棋状态空间很小，AI 能算尽一切变化——双方都不犯错时，结局必然是平局。这正是博弈论与早期人工智能的经典案例。</p>
+          <h2 className="text-white font-bold mb-2">Why is the AI unbeatable?</h2>
+          <p>The AI uses the <strong className="text-white/80">minimax algorithm</strong>, recursively exploring every possible move while assuming you also play optimally, then picking the move that is best for itself. Tic-tac-toe has a tiny state space, so the AI can compute every outcome — when neither side makes a mistake, the game must end in a draw. It is a classic example of game theory and early artificial intelligence.</p>
         </div>
 
-        <ShareButtons title="AI井字棋 - 挑战不可战胜的AI" url="/ai-tictactoe" />
+        <ShareButtons title="AI Tic-Tac-Toe - Beat the Unbeatable AI" url="/ai-tictactoe" />
         <RelatedTools category="ai-tictactoe" />
       </div>
     </div>

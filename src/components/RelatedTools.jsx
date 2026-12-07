@@ -1,120 +1,115 @@
-// 相关推荐组件 - AI 主题内部链接优化（所有链接均指向站内保留页面）
+// Related-tools component - internal linking for the AI site (all links point to kept pages)
 
 const AI_TOOLS = [
-  { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-  { href: '/prompt', emoji: '💬', name: '提示词库' },
-  { href: '/maic', emoji: '🎓', name: 'AI课堂' },
-  { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
+  { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+  { href: '/prompt', emoji: '💬', name: 'Prompt Library' },
+  { href: '/maic', emoji: '🎓', name: 'AI Classroom' },
+  { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
 ]
 const AI_NEWS = [
-  { href: '/news/openclaw', emoji: '🦞', name: '腾讯QClaw' },
-  { href: '/claude-code-leak', emoji: '📦', name: 'Claude Code解析' },
-  { href: '/harness', emoji: '🐴', name: '大模型Harness' },
-  { href: '/nvidia', emoji: '🟩', name: '英伟达动态' },
-  { href: '/alibaba', emoji: '🐱', name: '阿里AI架构' },
+  { href: '/news/openclaw', emoji: '🦞', name: 'Tencent QClaw' },
+  { href: '/claude-code-leak', emoji: '📦', name: 'Claude Code Leak' },
+  { href: '/harness', emoji: '🐴', name: 'AI Harness' },
+  { href: '/nvidia', emoji: '🟩', name: 'Nvidia AI' },
+  { href: '/alibaba', emoji: '🐱', name: 'Alibaba AI' },
 ]
 const AI_GAMES = [
-  { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' },
-  { href: '/turing-test', emoji: '🕵️', name: '图灵测试挑战' },
-  { href: '/ai-tictactoe', emoji: '⭕', name: 'AI井字棋' },
+  { href: '/ai-quiz', emoji: '🧪', name: 'AI Replacement Quiz' },
+  { href: '/turing-test', emoji: '🕵️', name: 'Turing Test' },
+  { href: '/ai-tictactoe', emoji: '⭕', name: 'AI Tic-Tac-Toe' },
 ]
 const AI_FINANCE = [
-  { href: '/stock', emoji: '📈', name: 'AI财经' },
-  { href: '/stock/predict', emoji: '💹', name: 'AI概念股预测' },
-  { href: '/guru', emoji: '🎯', name: 'AI投资持仓' },
+  { href: '/stock', emoji: '📈', name: 'AI Finance' },
+  { href: '/stock/predict', emoji: '💹', name: 'AI Stock Prediction' },
+  { href: '/guru', emoji: '🎯', name: 'AI Investor Holdings' },
 ]
 
 const relatedTools = {
-  // AI 工具
-  ai: [...AI_TOOLS.slice(1), { href: '/github-rank', emoji: '⭐', name: 'GitHub热榜' }],
+  ai: [...AI_TOOLS.slice(1), { href: '/github-rank', emoji: '⭐', name: 'GitHub Trending' }],
   'ai/claude': [
-    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
-    { href: '/ai/coze', emoji: '🧩', name: 'Coze教程' },
-    { href: '/prompt', emoji: '💬', name: '提示词库' },
-    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
+    { href: '/ai/coze', emoji: '🧩', name: 'Coze Guide' },
+    { href: '/prompt', emoji: '💬', name: 'Prompt Library' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
   ],
   'ai/deepseek': [
-    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
-    { href: '/ai/coze', emoji: '🧩', name: 'Coze教程' },
-    { href: '/prompt', emoji: '💬', name: '提示词库' },
-    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude Guide' },
+    { href: '/ai/coze', emoji: '🧩', name: 'Coze Guide' },
+    { href: '/prompt', emoji: '💬', name: 'Prompt Library' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
   ],
   'ai/coze': [
-    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
-    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
-    { href: '/maic', emoji: '🎓', name: 'AI课堂' },
-    { href: '/prompt', emoji: '💬', name: '提示词库' },
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude Guide' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
+    { href: '/maic', emoji: '🎓', name: 'AI Classroom' },
+    { href: '/prompt', emoji: '💬', name: 'Prompt Library' },
   ],
   'ai/perplexity': [
-    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
-    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-    { href: '/prompt', emoji: '💬', name: '提示词库' },
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude Guide' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/prompt', emoji: '💬', name: 'Prompt Library' },
   ],
-  prompt: [...AI_TOOLS.filter(t => t.href !== '/prompt'), { href: '/prompt-generator', emoji: '⚡', name: '提示词生成器' }],
+  prompt: [...AI_TOOLS.filter(t => t.href !== '/prompt'), { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' }],
   'prompt-generator': [
-    { href: '/prompt', emoji: '💬', name: '提示词库' },
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-    { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' },
-    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
+    { href: '/prompt', emoji: '💬', name: 'Prompt Library' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/ai-quiz', emoji: '🧪', name: 'AI Replacement Quiz' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
   ],
   'ai-compare': [
-    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-    { href: '/prompt-generator', emoji: '⚡', name: '提示词生成器' },
-    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
   ],
   'draw-prompts': [
-    { href: '/prompt-generator', emoji: '⚡', name: '提示词生成器' },
-    { href: '/prompt', emoji: '💬', name: '提示词库' },
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-    { href: '/ai-compare', emoji: '⚖️', name: 'AI大模型对比' },
+    { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' },
+    { href: '/prompt', emoji: '💬', name: 'Prompt Library' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/ai-compare', emoji: '⚖️', name: 'AI Model Comparison' },
   ],
   'weekly-report': [
-    { href: '/prompt-generator', emoji: '⚡', name: '提示词生成器' },
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-    { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' },
-    { href: '/nav', emoji: '🧭', name: '更多工具' },
+    { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/ai-quiz', emoji: '🧪', name: 'AI Replacement Quiz' },
+    { href: '/nav', emoji: '🧭', name: 'More Tools' },
   ],
-  maic: [...AI_TOOLS.filter(t => t.href !== '/maic'), { href: '/turing-test', emoji: '🕵️', name: '图灵测试挑战' }],
+  maic: [...AI_TOOLS.filter(t => t.href !== '/maic'), { href: '/turing-test', emoji: '🕵️', name: 'Turing Test' }],
   'llm-leaderboard': [
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-    { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' },
-    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek教程' },
-    { href: '/github-rank', emoji: '⭐', name: 'GitHub热榜' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/ai/claude', emoji: '🧠', name: 'Claude Guide' },
+    { href: '/ai/deepseek', emoji: '🔍', name: 'DeepSeek Guide' },
+    { href: '/github-rank', emoji: '⭐', name: 'GitHub Trending' },
   ],
   'github-rank': [
-    { href: '/llm-leaderboard', emoji: '🏆', name: '大模型排行榜' },
-    { href: '/claude-code-leak', emoji: '📦', name: 'Claude Code解析' },
-    { href: '/harness', emoji: '🐴', name: '大模型Harness' },
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
+    { href: '/llm-leaderboard', emoji: '🏆', name: 'LLM Leaderboard' },
+    { href: '/claude-code-leak', emoji: '📦', name: 'Claude Code Leak' },
+    { href: '/harness', emoji: '🐴', name: 'AI Harness' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
   ],
 
-  // AI 资讯
-  nvidia: [...AI_NEWS.filter(t => t.href !== '/nvidia'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
-  alibaba: [...AI_NEWS.filter(t => t.href !== '/alibaba'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
-  'claude-code-leak': [...AI_NEWS.filter(t => t.href !== '/claude-code-leak'), { href: '/ai/claude', emoji: '🧠', name: 'Claude教程' }],
-  harness: [...AI_NEWS.filter(t => t.href !== '/harness'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
-  'news/openclaw': [...AI_NEWS.filter(t => t.href !== '/news/openclaw'), { href: '/maic', emoji: '🎓', name: 'AI课堂' }],
+  nvidia: [...AI_NEWS.filter(t => t.href !== '/nvidia'), { href: '/stock', emoji: '📈', name: 'AI Finance' }],
+  alibaba: [...AI_NEWS.filter(t => t.href !== '/alibaba'), { href: '/stock', emoji: '📈', name: 'AI Finance' }],
+  'claude-code-leak': [...AI_NEWS.filter(t => t.href !== '/claude-code-leak'), { href: '/ai/claude', emoji: '🧠', name: 'Claude Guide' }],
+  harness: [...AI_NEWS.filter(t => t.href !== '/harness'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
+  'news/openclaw': [...AI_NEWS.filter(t => t.href !== '/news/openclaw'), { href: '/maic', emoji: '🎓', name: 'AI Classroom' }],
 
-  // AI 财经
-  stock: [...AI_FINANCE.filter(t => t.href !== '/stock'), { href: '/nvidia', emoji: '🟩', name: '英伟达动态' }],
-  'stock/predict': [...AI_FINANCE.filter(t => t.href !== '/stock/predict'), { href: '/nvidia', emoji: '🟩', name: '英伟达动态' }],
-  'stock/hk-predict': [...AI_FINANCE.filter(t => t.href !== '/stock/hk-predict'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
-  'stock/us-predict': [...AI_FINANCE.filter(t => t.href !== '/stock/us-predict'), { href: '/stock', emoji: '📈', name: 'AI财经' }],
-  guru: [...AI_FINANCE.filter(t => t.href !== '/guru'), { href: '/nvidia', emoji: '🟩', name: '英伟达动态' }],
+  stock: [...AI_FINANCE.filter(t => t.href !== '/stock'), { href: '/nvidia', emoji: '🟩', name: 'Nvidia AI' }],
+  'stock/predict': [...AI_FINANCE.filter(t => t.href !== '/stock/predict'), { href: '/nvidia', emoji: '🟩', name: 'Nvidia AI' }],
+  'stock/hk-predict': [...AI_FINANCE.filter(t => t.href !== '/stock/hk-predict'), { href: '/stock', emoji: '📈', name: 'AI Finance' }],
+  'stock/us-predict': [...AI_FINANCE.filter(t => t.href !== '/stock/us-predict'), { href: '/stock', emoji: '📈', name: 'AI Finance' }],
+  guru: [...AI_FINANCE.filter(t => t.href !== '/guru'), { href: '/nvidia', emoji: '🟩', name: 'Nvidia AI' }],
 
-  // AI 互动
-  'ai-quiz': [...AI_GAMES.filter(t => t.href !== '/ai-quiz'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
-  'turing-test': [...AI_GAMES.filter(t => t.href !== '/turing-test'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
-  'ai-tictactoe': [...AI_GAMES.filter(t => t.href !== '/ai-tictactoe'), { href: '/ai', emoji: '🤖', name: 'AI工具导航' }],
+  'ai-quiz': [...AI_GAMES.filter(t => t.href !== '/ai-quiz'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
+  'turing-test': [...AI_GAMES.filter(t => t.href !== '/turing-test'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
+  'ai-tictactoe': [...AI_GAMES.filter(t => t.href !== '/ai-tictactoe'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
 
-  // 默认
   default: [
-    { href: '/ai', emoji: '🤖', name: 'AI工具导航' },
-    { href: '/ai-quiz', emoji: '🧪', name: 'AI替代指数测试' },
-    { href: '/stock', emoji: '📈', name: 'AI财经' },
-    { href: '/nav', emoji: '🧭', name: '导航页' },
+    { href: '/ai', emoji: '🤖', name: 'AI Tools' },
+    { href: '/ai-quiz', emoji: '🧪', name: 'AI Replacement Quiz' },
+    { href: '/stock', emoji: '📈', name: 'AI Finance' },
+    { href: '/nav', emoji: '🧭', name: 'All Tools' },
   ],
 }
 
@@ -123,7 +118,7 @@ export default function RelatedTools({ category }) {
 
   return (
     <div className="mt-8 bg-white/5 border border-white/10 rounded-2xl p-6">
-      <h2 className="text-lg font-bold text-white mb-4 text-center">🔗 相关推荐</h2>
+      <h2 className="text-lg font-bold text-white mb-4 text-center">🔗 Related</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {tools.map((tool) => (
           <a

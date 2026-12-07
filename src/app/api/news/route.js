@@ -8,66 +8,16 @@ const RSS2JSON_API = 'https://api.rss2json.com/v1/api.json'
 // Redis缓存键名
 const CACHE_KEY = 'geekwatch:news'
 
-// 资讯源配置
+// English AI / tech news sources (native English, no translation needed)
 const NEWS_SOURCES = [
-  // 经济资讯 - 财联社
-  {
-    name: '财联社',
-    tag: '经济',
-    color: 'emerald',
-    feedUrl: 'https://newsnow.busiyi.world/api/s?id=cls-telegraph',
-    type: 'api'
-  },
-  // 经济资讯
-  {
-    name: '凤凰财经',
-    tag: '经济',
-    color: 'green',
-    feedUrl: 'https://finance.ifeng.com/rss/'
-  },
-  // 科技/AI资讯
-  {
-    name: '36氪',
-    tag: '科技',
-    color: 'orange',
-    feedUrl: 'https://36kr.com/feed'
-  },
-  {
-    name: '虎嗅',
-    tag: '科技',
-    color: 'red',
-    feedUrl: 'https://rss.huxiu.com/'
-  },
-  {
-    name: 'IT之家',
-    tag: '科技',
-    color: 'blue',
-    feedUrl: 'https://www.ithome.com/rss'
-  },
-  {
-    name: '爱范儿',
-    tag: '科技',
-    color: 'purple',
-    feedUrl: 'https://www.ifanr.com/feed'
-  },
-  {
-    name: '少数派',
-    tag: '科技',
-    color: 'cyan',
-    feedUrl: 'https://sspai.com/feed'
-  },
-  {
-    name: '腾讯科技',
-    tag: '科技',
-    color: 'indigo',
-    feedUrl: 'https://new.qq.com/omf/RSS/tech.xml'
-  },
-  {
-    name: '网易科技',
-    tag: '科技',
-    color: 'pink',
-    feedUrl: 'https://tech.163.com/special/cm_yaowen20200213/'
-  }
+  { name: 'TechCrunch AI', tag: 'AI', color: 'green', feedUrl: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
+  { name: 'The Verge AI', tag: 'AI', color: 'purple', feedUrl: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml' },
+  { name: 'VentureBeat AI', tag: 'AI', color: 'orange', feedUrl: 'https://venturebeat.com/category/ai/feed/' },
+  { name: 'MIT Tech Review', tag: 'AI', color: 'red', feedUrl: 'https://www.technologyreview.com/feed/' },
+  { name: 'Wired AI', tag: 'AI', color: 'cyan', feedUrl: 'https://www.wired.com/feed/tag/ai/latest/rss' },
+  { name: 'The Guardian AI', tag: 'AI', color: 'blue', feedUrl: 'https://www.theguardian.com/technology/artificialintelligenceai/rss' },
+  { name: 'Ars Technica', tag: 'Tech', color: 'indigo', feedUrl: 'https://feeds.arstechnica.com/arstechnica/technology-lab' },
+  { name: 'BBC Tech', tag: 'Tech', color: 'pink', feedUrl: 'https://feeds.bbci.co.uk/news/technology/rss.xml' },
 ]
 
 // 缓存时间（秒）- 10分钟
@@ -148,9 +98,9 @@ function interleaveNews(news) {
   // 按日期排序
   news.sort((a, b) => parseDate(b.date) - parseDate(a.date))
 
-  // 按标签分组
-  const economy = news.filter(n => n.tag === '经济')
-  const tech = news.filter(n => n.tag === '科技')
+  // Group by tag (English sources: Tech / AI)
+  const economy = news.filter(n => n.tag === 'Tech')
+  const tech = news.filter(n => n.tag === 'AI')
 
   // 按来源再细分，每个来源取最新的一条轮询
   const econBySource = {}

@@ -1,21 +1,21 @@
 export const metadata = {
-  title: '关于我们 - 实用工具箱',
-  description: '关于实用工具箱网站，我们致力于为您提供各种实用的在线工具和娱乐测试。',
+  title: 'About AIWatcher',
+  description: 'Learn about AIWatcher — your daily source for AI news, tools, and hands-on guides.',
 }
 
 export default function AboutPage() {
   // 统计数据
   const stats = [
-    { label: '在线工具', value: '43+', icon: '🛠️' },
-    { label: '功能分类', value: '5', icon: '📂' },
-    { label: '日均访问', value: '1000+', icon: '👥' },
-    { label: '服务覆盖', value: '全国', icon: '🌍' },
+    { label: 'Online Tools', value: '43+', icon: '🛠️' },
+    { label: 'Categories', value: '5', icon: '📂' },
+    { label: 'Daily Visits', value: '1000+', icon: '👥' },
+    { label: 'Global Reach', value: 'Worldwide', icon: '🌍' },
   ]
 
   // 联系方式
   const contactMethods = [
     {
-      name: '电子邮件',
+      name: 'Email',
       value: 'contact@zkwatcher.top',
       icon: '📧',
       href: 'mailto:contact@zkwatcher.top',
@@ -33,9 +33,9 @@ export default function AboutPage() {
       <div className="max-w-3xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            关于我们
+            About AIWatcher
           </h1>
-          <p className="text-white/60">了解我们背后的故事</p>
+          <p className="text-white/60">The story behind the site</p>
         </header>
 
         {/* 统计数据 */}
@@ -53,51 +53,51 @@ export default function AboutPage() {
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">🎯 我们的使命</h2>
+          <h2 className="text-xl font-bold text-white mb-4">🎯 Our Mission</h2>
           <p className="text-white/70 leading-relaxed mb-6">
-            我们致力于为用户提供各种实用的在线工具和有趣的娱乐测试，让科技服务于生活，让每一天都充满乐趣。
+            We&apos;re on a mission to make AI useful for everyone — tracking the latest AI news, curating the best tools, and turning cutting-edge technology into everyday wins.
           </p>
 
-          <h2 className="text-xl font-bold text-white mb-4">✨ 我们提供什么</h2>
+          <h2 className="text-xl font-bold text-white mb-4">✨ What We Offer</h2>
           <ul className="space-y-3 text-white/70 mb-6">
             <li className="flex items-start gap-2">
               <span className="text-green-400">✓</span>
-              <span>趣味运势测试：今日运势、星座、生肖、塔罗牌等</span>
+              <span>Daily AI news: fresh coverage of the latest AI breakthroughs, generated every day</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-green-400">✓</span>
-              <span>实用工具：密码生成、火星文转换、头像制作等</span>
+              <span>AI tool directory: guides and tutorials for all the mainstream AI tools</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-green-400">✓</span>
-              <span>AI工具导航：汇总主流AI工具使用教程</span>
+              <span>Prompts &amp; comparisons: prompt libraries, model comparisons, and one-click generators</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-green-400">✓</span>
-              <span>热门资讯：热搜榜、新闻资讯等</span>
+              <span>AI finance &amp; games: market insights and interactive AI challenges</span>
             </li>
           </ul>
 
-          <h2 className="text-xl font-bold text-white mb-4">📈 发展历程</h2>
+          <h2 className="text-xl font-bold text-white mb-4">📈 Our Journey</h2>
           <div className="space-y-4 text-white/70">
             <div className="flex gap-4">
               <span className="text-yellow-400 font-bold">2024</span>
-              <span>网站正式上线，开始提供基础工具服务</span>
+              <span>The site officially launched with our first set of online tools</span>
             </div>
             <div className="flex gap-4">
               <span className="text-yellow-400 font-bold">2025</span>
-              <span>新增多种运势测试和趣味工具</span>
+              <span>Expanded into daily AI news coverage and interactive tools</span>
             </div>
             <div className="flex gap-4">
               <span className="text-yellow-400 font-bold">2026</span>
-              <span>推出AI工具导航，持续优化用户体验</span>
+              <span>Launched the AI tool directory and kept refining the experience</span>
             </div>
           </div>
         </div>
 
         {/* 联系方式 */}
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">📮 联系我们</h2>
+          <h2 className="text-xl font-bold text-white mb-4">📮 Get in Touch</h2>
           <div className="space-y-4">
             {contactMethods.map((method, index) => (
               <a
@@ -118,7 +118,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="text-white/50 text-sm mt-4">
-            工作日我们将在24小时内回复您
+            We reply within 24 hours on business days
           </p>
         </div>
 
@@ -128,25 +128,25 @@ export default function AboutPage() {
             href="/nav"
             className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors"
           >
-            ← 返回导航
+            ← Back to Navigation
           </a>
           <a
             href="/privacy"
             className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white/70 hover:text-white rounded-xl transition-colors"
           >
-            隐私政策
+            Privacy Policy
           </a>
           <a
             href="/terms"
             className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white/70 hover:text-white rounded-xl transition-colors"
           >
-            用户协议
+            Terms of Service
           </a>
         </div>
 
         {/* 版权信息 */}
         <div className="text-center text-white/30 text-sm">
-          <p>© 2024-2026 实用工具箱. All rights reserved.</p>
+          <p>© 2024-2026 AIWatcher. All rights reserved.</p>
         </div>
       </div>
     </div>

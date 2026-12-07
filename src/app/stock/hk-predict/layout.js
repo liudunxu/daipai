@@ -1,10 +1,10 @@
 export const metadata = {
-  title: '港股智能预测 - 恒生指数走势分析 | AI观察',
-  description: '港股智能预测工具，分析恒生指数和港股个股走势，提供技术面分析和投资参考建议。',
-  keywords: ['港股预测', '恒生指数', '港股分析', '港股走势', '股票预测'],
+  title: 'HK Stock Prediction - Hang Seng Analysis | AIWatcher',
+  description: 'A HK-stock prediction tool analyzing the Hang Seng Index and HK stocks. For reference only, not investment advice.',
+  keywords: ['HK stock prediction','Hang Seng Index','HK stock analysis','HK stock forecast','stock prediction'],
   openGraph: {
-    title: '港股智能预测 - 恒生指数走势分析',
-    description: '港股智能预测工具，分析恒生指数和港股个股走势，提供技术面分析和投资参考建议。',
+    title: 'HK Stock Prediction - Hang Seng Analysis',
+    description: 'A HK-stock prediction tool analyzing the Hang Seng Index and HK stocks. For reference only, not investment advice.',
     url: 'https://www.zkwatcher.top/stock/hk-predict',
     type: 'website',
   },

@@ -5,23 +5,23 @@ import ShareButtons from '../../components/ShareButtons'
 import RelatedTools from '../../components/RelatedTools'
 import { AdBanner } from '../../components/Ads'
 
-// 每题选项分值越高 = 越容易被 AI 替代
+// Higher option score = more likely to be replaced by AI
 const QUESTIONS = [
-  { q: '你的工作重复性如何？', opts: [['很高，大量重复', 3], ['中等', 2], ['较低', 1], ['几乎没有重复', 0]] },
-  { q: '工作是否依赖固定规则和流程？', opts: [['完全是', 3], ['大部分是', 2], ['部分是', 1], ['很少', 0]] },
-  { q: '需要创造性 / 原创思维吗？', opts: [['几乎不需要', 3], ['偶尔需要', 2], ['经常需要', 1], ['核心就是创造', 0]] },
-  { q: '需要深度人际沟通 / 共情吗？', opts: [['几乎不需要', 3], ['偶尔', 2], ['经常', 1], ['这是核心', 0]] },
-  { q: '需要在复杂 / 不可预测的物理环境操作吗？', opts: [['不需要', 3], ['偶尔', 2], ['经常', 1], ['这是核心', 0]] },
-  { q: '工作内容能否被清晰写成标准流程？', opts: [['完全可以', 3], ['大部分可以', 2], ['部分可以', 1], ['很难', 0]] },
-  { q: '需要应对突发 / 未知情境并临场决策吗？', opts: [['几乎不需要', 3], ['偶尔', 2], ['经常', 1], ['这是核心', 0]] },
-  { q: '你的产出主要是信息处理（文字/数据/代码）吗？', opts: [['完全是', 3], ['大部分是', 2], ['部分是', 1], ['不是', 0]] },
+  { q: 'How repetitive is your work?', opts: [['Very — the same tasks over and over', 3], ['Somewhat repetitive', 2], ['Not very repetitive', 1], ['Almost no repetition', 0]] },
+  { q: 'Does your work follow fixed rules and procedures?', opts: [['Completely', 3], ['Mostly', 2], ['Partly', 1], ['Rarely', 0]] },
+  { q: 'Does your job require creativity or original thinking?', opts: [['Almost never', 3], ['Occasionally', 2], ['Often', 1], ['Creativity is the core', 0]] },
+  { q: 'Does it require deep communication or empathy with people?', opts: [['Almost never', 3], ['Occasionally', 2], ['Often', 1], ['The core of my job', 0]] },
+  { q: 'Do you work in complex or unpredictable physical environments?', opts: [['Never', 3], ['Occasionally', 2], ['Often', 1], ['The core of my job', 0]] },
+  { q: 'Can your work be written down as a clear, standard procedure?', opts: [['Completely', 3], ['Mostly', 2], ['Partly', 1], ['Hardly at all', 0]] },
+  { q: 'Do you handle unexpected situations and make decisions on the fly?', opts: [['Almost never', 3], ['Occasionally', 2], ['Often', 1], ['The core of my job', 0]] },
+  { q: 'Is your output mainly information processing (text, data, or code)?', opts: [['Entirely', 3], ['Mostly', 2], ['Partly', 1], ['Not at all', 0]] },
 ]
 
 function tier(pct) {
-  if (pct <= 30) return { label: '低风险', color: 'text-green-400', emoji: '🛡️', advice: 'AI 更像是你的工具而非替代者。善用 AI 放大你的创造力与人际优势，会更上一层楼。' }
-  if (pct <= 55) return { label: '中低风险', color: 'text-cyan-400', emoji: '🌤️', advice: '部分任务会被 AI 辅助或接管。主动把 AI 纳入工作流，聚焦更高价值的判断与创意环节。' }
-  if (pct <= 75) return { label: '中高风险', color: 'text-orange-400', emoji: '⚠️', advice: '较多任务可被自动化。建议尽早学习 AI 工具、向创意 / 决策 / 人际方向转型，抢占先机。' }
-  return { label: '高风险', color: 'text-red-400', emoji: '🔥', advice: '岗位高度可替代。别慌——现在就拥抱 AI、重塑技能，把「被替代」变成「驾驭 AI」的机会。' }
+  if (pct <= 30) return { label: 'Low Risk', color: 'text-green-400', emoji: '🛡️', advice: 'AI is more of a tool for you than a replacement. Use it to amplify your creativity and people skills, and you\'ll go even further.' }
+  if (pct <= 55) return { label: 'Low-Moderate Risk', color: 'text-cyan-400', emoji: '🌤️', advice: 'Some of your tasks will be assisted or taken over by AI. Bring AI into your workflow proactively and focus on higher-value judgment and creative work.' }
+  if (pct <= 75) return { label: 'Moderate-High Risk', color: 'text-orange-400', emoji: '⚠️', advice: 'A large share of your tasks can be automated. Learn AI tools early and shift toward creative, decision-making, or people-focused work to stay ahead.' }
+  return { label: 'High Risk', color: 'text-red-400', emoji: '🔥', advice: 'Your role is highly replaceable. Don\'t panic — embrace AI now, reskill, and turn "being replaced" into a chance to master AI.' }
 }
 
 export default function AiQuiz() {
@@ -50,14 +50,14 @@ export default function AiQuiz() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 py-8 px-5">
       <div className="max-w-xl mx-auto">
         <header className="text-center mb-8">
-          <h1 className="text-3xl font-black text-white mb-2">🧪 AI 替代指数测试</h1>
-          <p className="text-white/60">8 道题，测测你的工作被 AI 取代的概率</p>
+          <h1 className="text-3xl font-black text-white mb-2">🧪 AI Replacement Index Quiz</h1>
+          <p className="text-white/60">8 questions to find out how likely AI is to replace your job</p>
         </header>
 
         {!done ? (
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">
             <div className="flex justify-between text-white/40 text-xs mb-3">
-              <span>第 {step + 1} / {QUESTIONS.length} 题</span>
+              <span>Question {step + 1} of {QUESTIONS.length}</span>
               <span>{Math.round((step / QUESTIONS.length) * 100)}%</span>
             </div>
             <div className="h-1.5 bg-white/10 rounded-full mb-6 overflow-hidden">
@@ -78,14 +78,14 @@ export default function AiQuiz() {
           </div>
         ) : (
           <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-6 text-center">
-            <div className="text-white/60 text-sm mb-2">你的 AI 替代指数</div>
+            <div className="text-white/60 text-sm mb-2">Your AI Replacement Index</div>
             <div className={`text-6xl font-black mb-2 ${t.color}`}>{pct}%</div>
             <div className={`text-xl font-bold mb-4 ${t.color}`}>{t.emoji} {t.label}</div>
             <p className="text-white/70 text-sm leading-relaxed mb-6">{t.advice}</p>
             <button onClick={restart} className="px-6 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full text-sm">
-              再测一次
+              Take the Quiz Again
             </button>
-            <p className="text-white/30 text-xs mt-4">仅供娱乐与启发思考，不构成职业建议</p>
+            <p className="text-white/30 text-xs mt-4">For entertainment and reflection only — not career advice</p>
           </div>
         )}
 
@@ -93,13 +93,13 @@ export default function AiQuiz() {
 
         {done && (
           <div className="mb-6">
-            <ShareButtons title={`我的AI替代指数是 ${pct}%（${t.label}）！来测测你的`} url="/ai-quiz" />
+            <ShareButtons title={`My AI Replacement Index is ${pct}% (${t.label})! Take the quiz and find yours`} url="/ai-quiz" />
           </div>
         )}
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6 text-white/60 text-sm leading-relaxed">
-          <h2 className="text-white font-bold mb-2">AI 时代，什么能力更值钱？</h2>
-          <p>重复、规则化、可被清晰描述的工作最容易被 AI 自动化；而<strong className="text-white/80">创造力、深度共情、复杂物理操作、临场决策</strong>现阶段更难被替代。与其担心被取代，不如把 AI 当成杠杆，放大你不可替代的部分。</p>
+          <h2 className="text-white font-bold mb-2">Which skills are worth more in the AI era?</h2>
+          <p>Repetitive, rule-based work that can be clearly described is the easiest for AI to automate. <strong className="text-white/80">Creativity, deep empathy, complex physical work, and on-the-spot decisions</strong> are much harder to replace for now. Instead of worrying about being replaced, treat AI as leverage to amplify the parts of you that are irreplaceable.</p>
         </div>
 
         <RelatedTools category="ai-quiz" />

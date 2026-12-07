@@ -5,69 +5,69 @@ import { AdBanner } from '../../components/Ads'
 
 const promptCategories = [
   {
-    name: '📝 写作助手',
+    name: '📝 Writing Assistant',
     icon: '✍️',
     color: 'from-blue-500 to-cyan-500',
     prompts: [
-      { title: '文章润色', prompt: '请帮我润色以下文章，使其更加流畅、专业：\n\n[在这里粘贴你的文章]' },
-      { title: '标题生成', prompt: '请为以下内容生成5个吸引人的标题：\n\n[在这里描述你的内容]' },
-      { title: '内容续写', prompt: '请根据以下开头续写一段故事/文章：\n\n[在这里输入开头]' },
-      { title: '文案创作', prompt: '请帮我写一段[产品/活动]的推广文案，要求：[风格/字数要求]' },
+      { title: 'Article Polishing', prompt: 'Please polish the following article to make it more fluent and professional:\n\n[Paste your article here]' },
+      { title: 'Headline Generator', prompt: 'Please generate 5 catchy headlines for the following content:\n\n[Describe your content here]' },
+      { title: 'Continue Writing', prompt: 'Please continue the following story/article opening:\n\n[Enter your opening here]' },
+      { title: 'Copywriting', prompt: 'Please write promotional copy for [product/event]. Requirements: [style/word count]' },
     ]
   },
   {
-    name: '💻 编程开发',
+    name: '💻 Coding & Development',
     icon: '👨‍💻',
     color: 'from-green-500 to-emerald-500',
     prompts: [
-      { title: '代码解释', prompt: '请解释以下代码的功能和逻辑：\n\n```\n[在这里粘贴代码]\n```' },
-      { title: 'Bug修复', prompt: '请帮我找出并修复以下代码中的问题：\n\n```\n[在这里粘贴代码]\n```' },
-      { title: '代码优化', prompt: '请优化以下代码，提高性能和可读性：\n\n```\n[在这里粘贴代码]\n```' },
-      { title: '技术文档', prompt: '请为以下项目/功能生成技术文档：\n\n[描述你的项目]' },
+      { title: 'Code Explainer', prompt: 'Please explain what the following code does and how it works:\n\n```\n[Paste your code here]\n```' },
+      { title: 'Bug Fixer', prompt: 'Please find and fix the issues in the following code:\n\n```\n[Paste your code here]\n```' },
+      { title: 'Code Optimization', prompt: 'Please optimize the following code for better performance and readability:\n\n```\n[Paste your code here]\n```' },
+      { title: 'Technical Docs', prompt: 'Please generate technical documentation for the following project/feature:\n\n[Describe your project]' },
     ]
   },
   {
-    name: '📚 学习教育',
+    name: '📚 Learning & Education',
     icon: '📖',
     color: 'from-purple-500 to-pink-500',
     prompts: [
-      { title: '知识讲解', prompt: '请用通俗易懂的方式讲解以下概念：\n\n[输入概念]' },
-      { title: '学习计划', prompt: '请为我制定一个[学科/技能]的学习计划，要求：[时间/目标]' },
-      { title: '知识点总结', prompt: '请总结以下内容的核心知识点：\n\n[输入学习内容]' },
-      { title: '出题练习', prompt: '请根据以下知识点出5道练习题：\n\n[输入知识点]' },
+      { title: 'Concept Explainer', prompt: 'Please explain the following concept in plain, easy-to-understand language:\n\n[Enter a concept]' },
+      { title: 'Study Plan', prompt: 'Please create a study plan for [subject/skill]. Requirements: [timeframe/goals]' },
+      { title: 'Key Takeaways', prompt: 'Please summarize the key points of the following material:\n\n[Enter your study material]' },
+      { title: 'Practice Questions', prompt: 'Please create 5 practice questions based on the following topic:\n\n[Enter a topic]' },
     ]
   },
   {
-    name: '💼 工作办公',
+    name: '💼 Work & Office',
     icon: '📊',
     color: 'from-orange-500 to-red-500',
     prompts: [
-      { title: '周报生成', prompt: '请帮我生成一份工作周报，内容包括：\n- 本周工作：\n- 完成情况：\n- 下周计划：' },
-      { title: '邮件撰写', prompt: '请帮我写一封[类型]邮件，要求：\n- 收件人：\n- 主题：\n- 主要内容：' },
-      { title: '会议纪要', prompt: '请根据以下会议内容生成会议纪要：\n\n[输入会议记录]' },
-      { title: 'PPT大纲', prompt: '请为以下主题生成PPT大纲：\n\n[输入主题]' },
+      { title: 'Weekly Report', prompt: 'Please help me write a weekly work report covering:\n- This week\'s work:\n- Progress and results:\n- Next week\'s plan:' },
+      { title: 'Email Writer', prompt: 'Please help me write a [type] email. Details:\n- Recipient:\n- Subject:\n- Main points:' },
+      { title: 'Meeting Minutes', prompt: 'Please generate meeting minutes from the following notes:\n\n[Enter your meeting notes]' },
+      { title: 'Slide Outline', prompt: 'Please create a presentation outline for the following topic:\n\n[Enter a topic]' },
     ]
   },
   {
-    name: '🎨 创意设计',
+    name: '🎨 Creative Design',
     icon: '🎨',
     color: 'from-pink-500 to-rose-500',
     prompts: [
-      { title: '海报文案', prompt: '请为[活动/产品]生成吸引人的海报文案和slogan：\n\n[描述需求]' },
-      { title: '短视频脚本', prompt: '请为以下主题生成一个60秒短视频脚本：\n\n[输入主题]' },
-      { title: '产品描述', prompt: '请为以下产品生成一段吸引人的产品描述：\n\n[输入产品信息]' },
-      { title: '品牌故事', prompt: '请帮我构思一个品牌故事，要求：\n\n[输入品牌背景]' },
+      { title: 'Poster Copy', prompt: 'Please generate catchy poster copy and a slogan for [event/product]:\n\n[Describe your needs]' },
+      { title: 'Short Video Script', prompt: 'Please write a 60-second short video script on the following topic:\n\n[Enter a topic]' },
+      { title: 'Product Description', prompt: 'Please write an engaging product description for the following product:\n\n[Enter product details]' },
+      { title: 'Brand Story', prompt: 'Please help me craft a brand story. Background:\n\n[Enter your brand background]' },
     ]
   },
   {
-    name: '🧠 思维提升',
+    name: '🧠 Thinking Skills',
     icon: '💡',
     color: 'from-yellow-500 to-amber-500',
     prompts: [
-      { title: '思维导图', prompt: '请为以下主题生成思维导图结构：\n\n[输入主题]' },
-      { title: '问题分析', prompt: '请用5Why分析法分析以下问题：\n\n[输入问题]' },
-      { title: '决策建议', prompt: '请帮我分析以下决策的利弊：\n\n[描述决策]' },
-      { title: '创意头脑风暴', prompt: '请针对以下问题给出10个创意解决方案：\n\n[输入问题]' },
+      { title: 'Mind Map', prompt: 'Please generate a mind map structure for the following topic:\n\n[Enter a topic]' },
+      { title: 'Problem Analysis', prompt: 'Please analyze the following problem using the 5 Whys method:\n\n[Enter a problem]' },
+      { title: 'Decision Advice', prompt: 'Please help me weigh the pros and cons of the following decision:\n\n[Describe the decision]' },
+      { title: 'Brainstorming', prompt: 'Please come up with 10 creative solutions to the following problem:\n\n[Enter a problem]' },
     ]
   },
 ]
@@ -76,9 +76,9 @@ function PromptCard({ category }) {
   const copyPrompt = async (text) => {
     try {
       await navigator.clipboard.writeText(text)
-      alert('✅ 提示词已复制到剪贴板！')
+      alert('✅ Prompt copied to clipboard!')
     } catch {
-      alert('复制失败，请重试')
+      alert('Copy failed. Please try again.')
     }
   }
 
@@ -114,13 +114,13 @@ export default function PromptPage() {
         <header className="text-center mb-10">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
             <span className="text-2xl">🤖</span>
-            <span className="text-white font-medium">AI 工具</span>
+            <span className="text-white font-medium">AI Tools</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            AI <span className="bg-gradient-to-r from-green-400 to-cyan-500 bg-clip-text text-transparent">提示词</span> 大全
+            AI <span className="bg-gradient-to-r from-green-400 to-cyan-500 bg-clip-text text-transparent">Prompt</span> Library
           </h1>
           <p className="text-white/60">
-            收集各类AI提示词模板，让ChatGPT、Claude更强
+            A collection of AI prompt templates to get more out of ChatGPT, Claude, and more
           </p>
         </header>
 
@@ -131,19 +131,19 @@ export default function PromptPage() {
         </div>
 
         <div className="mt-8 bg-green-500/20 border border-green-500/50 rounded-2xl p-6">
-          <h3 className="text-green-300 font-bold mb-3">💡 使用方法</h3>
+          <h3 className="text-green-300 font-bold mb-3">💡 How to Use</h3>
           <ol className="text-white/70 text-sm space-y-2">
-            <li>1. 点击任意提示词卡片复制内容</li>
-            <li>2. 打开 ChatGPT、Claude 等AI工具</li>
-            <li>3. 粘贴提示词并根据提示修改内容</li>
-            <li>4. 获取AI生成的优质回答</li>
+            <li>1. Click any prompt card to copy it</li>
+            <li>2. Open ChatGPT, Claude, or your favorite AI tool</li>
+            <li>3. Paste the prompt and fill in the placeholders</li>
+            <li>4. Get a high-quality AI response</li>
           </ol>
         </div>
 
         <AdBanner className="my-6" />
         <footer className="text-center py-6 border-t border-white/10 mt-8">
           <p className="text-white/30 text-sm">
-            AI提示词大全 · 持续更新 · 欢迎贡献
+            AI Prompt Library · Updated regularly · Contributions welcome
           </p>
         </footer>
       </div>

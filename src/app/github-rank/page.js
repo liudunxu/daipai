@@ -2,21 +2,21 @@ import Link from 'next/link'
 import { AdBanner } from '../../components/Ads'
 
 export const metadata = {
-  title: 'GitHub每周热门项目 - 追踪开源项目趋势',
-  description: '追踪GitHub每周最受欢迎的开源项目，查看bytedance/deer-flow、Claude编程学习等热门项目的star数量和增长趋势。数据来源于OpenGithubs.github-weekly-rank。',
-  keywords: ['GitHub热门', '开源项目', 'GitHub Trending', 'deer-flow', 'Claude', 'AI项目', '开源软件'],
+  title: 'GitHub Trending - Weekly Top Open Source Projects',
+  description: 'Track the most popular open-source projects on GitHub every week, including bytedance/deer-flow, Claude coding guides, and more — with star counts and growth trends. Data from OpenGithubs/github-weekly-rank.',
+  keywords: ['GitHub trending', 'open source projects', 'GitHub weekly ranking', 'deer-flow', 'Claude', 'AI projects', 'open source software'],
   openGraph: {
     type: 'website',
-    locale: 'zh_CN',
+    locale: 'en_US',
     url: 'https://www.zkwatcher.top/github-rank',
-    siteName: 'AI观察',
-    title: 'GitHub每周热门项目 Top 20',
-    description: '追踪GitHub每周最受欢迎的开源项目，包含AI、编程工具、Agent框架等热门项目排行。',
+    siteName: 'AIWatcher',
+    title: 'GitHub Weekly Trending Top 20',
+    description: 'Track the most popular open-source projects on GitHub every week — AI, dev tools, agent frameworks, and more.',
   },
   twitter: {
     card: 'summary',
-    title: 'GitHub每周热门项目 Top 20',
-    description: 'GitHub开源项目周榜，了解本周最火爆的开源项目。',
+    title: 'GitHub Weekly Trending Top 20',
+    description: 'The GitHub open-source weekly ranking — discover this week\'s hottest projects.',
   },
 }
 
@@ -50,7 +50,7 @@ const RANKING_DATA = {
       repo: 'learn-claude-code',
       stars: '42.6k',
       weeklyGrowth: 5621,
-      description: 'Learn Claude Code 是一个教学型项目，系统整理了 Claude 在代码生成、理解和调试方面的实践方法。',
+      description: 'Learn Claude Code is an educational project that systematically covers Claude\'s practices in code generation, understanding, and debugging.',
       url: 'https://github.com/shareAI-lab/learn-claude-code',
     },
   ],
@@ -88,10 +88,10 @@ export default function GitHubRankPage() {
         {/* 标题 */}
         <header className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            🏆 GitHub 每周热门项目
+            🏆 GitHub Weekly Trending
           </h1>
           <p className="text-white/60">
-            追踪 GitHub 每周最受欢迎的开源项目
+            Track the most popular open-source projects on GitHub each week
           </p>
           <p className="text-white/40 text-sm mt-2">
             📅 {data.period}
@@ -101,7 +101,7 @@ export default function GitHubRankPage() {
         {/* Top 3 展示 */}
         <div className="mb-8">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            🏅 Top 3 本周之星
+            🏅 Top 3 Stars of the Week
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {data.top3.map((project) => (
@@ -142,7 +142,7 @@ export default function GitHubRankPage() {
         <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 overflow-hidden">
           <div className="p-4 border-b border-white/10">
             <h2 className="text-lg font-bold text-white">
-              📊 Top 20 完整榜单
+              📊 Full Top 20 Rankings
             </h2>
           </div>
           <div className="divide-y divide-white/5">
@@ -189,7 +189,7 @@ export default function GitHubRankPage() {
         {/* 数据来源 */}
         <div className="mt-8 text-center">
           <p className="text-white/40 text-sm mb-2">
-            数据来源
+            Data Sources
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
@@ -214,10 +214,10 @@ export default function GitHubRankPage() {
         {/* 提示 */}
         <div className="mt-6 p-4 bg-white/5 rounded-xl text-center">
           <p className="text-white/50 text-xs">
-            💡 排名基于项目 star 数量和本周增长量综合计算
+            💡 Rankings combine total star counts and weekly star growth
           </p>
           <p className="text-white/30 text-xs mt-1">
-            每周一更新 · 更新日期: {data.lastUpdated}
+            Updated every Monday · Last updated: {data.lastUpdated}
           </p>
         </div>
 
@@ -226,10 +226,10 @@ export default function GitHubRankPage() {
         <footer className="mt-8 text-center">
           <div className="flex justify-center gap-4 mb-2">
             <Link href="/nav" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-              ← 导航页
+              ← Navigation
             </Link>
             <Link href="/" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-              ← 首页
+              ← Home
             </Link>
           </div>
         </footer>

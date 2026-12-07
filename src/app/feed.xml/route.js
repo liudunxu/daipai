@@ -6,16 +6,16 @@ export async function GET() {
   const baseUrl = 'https://www.zkwatcher.top'
 
   const staticItems = [
-    { title: '今日运势', url: '/today', desc: '查看今日运势查询' },
-    { title: '星座运势', url: '/xingzuo', desc: '十二星座今日运势详解' },
-    { title: '八字算命', url: '/bazi', desc: '生辰八字在线查询' },
-    { title: '塔罗牌测试', url: '/tarot', desc: '在线塔罗牌解读' },
-    { title: '老黄历', url: '/huangli', desc: '今日黄历吉凶宜忌' },
-    { title: 'A股预测', url: '/stock/predict', desc: '智能预测A股走势' },
-    { title: '密码生成器', url: '/tool/password', desc: '安全随机密码生成' },
-    { title: 'BMI计算器', url: '/tool/bmi', desc: '在线体质指数计算' },
-    { title: '单位换算', url: '/tool/unit', desc: '长度重量温度换算' },
-    { title: '运势测算', url: '/tool/lucky', desc: '2026年运势测算' },
+    { title: 'AI Tools Directory', url: '/ai', desc: 'Curated AI tools and guides' },
+    { title: 'AI Prompt Generator', url: '/prompt-generator', desc: 'Generate high-quality prompts in one click' },
+    { title: 'AI Model Comparison', url: '/ai-compare', desc: 'ChatGPT vs Claude vs DeepSeek vs Gemini' },
+    { title: 'AI Art Prompt Library', url: '/draw-prompts', desc: 'Midjourney & Stable Diffusion prompts' },
+    { title: 'LLM Coding Leaderboard', url: '/llm-leaderboard', desc: 'AI coding capability rankings' },
+    { title: 'AI Replacement Index Quiz', url: '/ai-quiz', desc: 'Will AI replace your job?' },
+    { title: 'Turing Test Challenge', url: '/turing-test', desc: 'Can you tell AI from human?' },
+    { title: 'AI Tic-Tac-Toe', url: '/ai-tictactoe', desc: 'Beat the unbeatable AI' },
+    { title: 'AI Weekly Report Generator', url: '/weekly-report', desc: 'Generate a work report in one click' },
+    { title: 'GitHub Trending', url: '/github-rank', desc: 'Trending open-source AI projects' },
   ]
 
   let articleItems = []
@@ -32,7 +32,7 @@ export async function GET() {
         .map(a => ({
           title: a.title || a.keyword,
           url: a.page_path || `/article/${a.article_id}`,
-          desc: a.description || `关于${a.keyword}的专业解读`,
+          desc: a.description || `A plain-English guide to ${a.keyword}`,
           pubDate: a.generated_at ? new Date(a.generated_at).toUTCString() : new Date().toUTCString(),
         }))
     }
@@ -41,25 +41,22 @@ export async function GET() {
   }
 
   const allItems = [
-    ...staticItems.map(item => ({
-      ...item,
-      pubDate: new Date().toUTCString(),
-    })),
+    ...staticItems.map(item => ({ ...item, pubDate: new Date().toUTCString() })),
     ...articleItems,
   ]
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>AI观察 - AI科技经济资讯</title>
+    <title>AIWatcher - AI Tech, Tools &amp; Finance</title>
     <link>${baseUrl}</link>
-    <description>AI观察 - 混排AI、科技、经济相关资讯，提供运势查询、实用工具等</description>
-    <language>zh-CN</language>
+    <description>AIWatcher - AI news, tools, prompts, finance and interactive experiences.</description>
+    <language>en-US</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml" />
-    <copyright>Copyright ${new Date().getFullYear()} AI观察</copyright>
-    <managingEditor>contact@zkwatcher.top (AI观察)</managingEditor>
-    <webMaster>contact@zkwatcher.top (AI观察)</webMaster>
+    <copyright>Copyright ${new Date().getFullYear()} AIWatcher</copyright>
+    <managingEditor>contact@zkwatcher.top (AIWatcher)</managingEditor>
+    <webMaster>contact@zkwatcher.top (AIWatcher)</webMaster>
     ${allItems.map(item => `
     <item>
       <title><![CDATA[${item.title}]]></title>

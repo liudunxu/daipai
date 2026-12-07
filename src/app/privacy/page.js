@@ -1,6 +1,6 @@
 export const metadata = {
-  title: '隐私政策 - 实用工具箱',
-  description: '实用工具箱隐私政策，保护您的个人信息安全。',
+  title: 'Privacy Policy - AIWatcher',
+  description: 'AIWatcher Privacy Policy — how we collect, use, and protect your personal information.',
 }
 
 export default function PrivacyPage() {
@@ -9,79 +9,79 @@ export default function PrivacyPage() {
       <div className="max-w-3xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            隐私政策
+            Privacy Policy
           </h1>
-          <p className="text-white/60">保护您的个人信息安全</p>
+          <p className="text-white/60">How we protect your personal information</p>
         </header>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
           <div className="prose prose-invert max-w-none text-white/70 space-y-6">
-            <p className="text-white/50 text-sm">更新时间：2024年1月1日</p>
+            <p className="text-white/50 text-sm">Last updated: January 1, 2024</p>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">一、收集的信息</h2>
-              <p>我们可能会收集以下类型的信息：</p>
+              <h2 className="text-xl font-bold text-white mb-3">1. Information We Collect</h2>
+              <p>We may collect the following types of information:</p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
-                <li>您主动提供的信息（如姓名、联系方式等）</li>
-                <li>使用服务时自动收集的信息（如浏览记录、IP地址等）</li>
-                <li>第三方平台分享的信息</li>
+                <li>Information you provide voluntarily (such as your name and contact details)</li>
+                <li>Information collected automatically when you use the service (such as browsing history and IP address)</li>
+                <li>Information shared by third-party platforms</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">二、信息使用</h2>
-              <p>我们收集的信息将用于：</p>
+              <h2 className="text-xl font-bold text-white mb-3">2. How We Use Information</h2>
+              <p>We use the information we collect to:</p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
-                <li>提供和维护我们的服务</li>
-                <li>改进和优化用户体验</li>
-                <li>向您推送相关信息和更新</li>
-                <li>遵守法律法规要求</li>
+                <li>Provide and maintain our services</li>
+                <li>Improve and optimize the user experience</li>
+                <li>Send you relevant information and updates</li>
+                <li>Comply with legal and regulatory requirements</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">三、信息保护</h2>
-              <p>我们采用多种安全措施保护您的个人信息，包括数据加密、安全存储等。但请注意，互联网传输并非100%安全，我们无法保证绝对安全。</p>
+              <h2 className="text-xl font-bold text-white mb-3">3. Information Security</h2>
+              <p>We use a range of security measures to protect your personal information, including data encryption and secure storage. However, please note that no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">四、信息共享</h2>
-              <p>我们不会出售您的个人信息。在以下情况下，我们可能会共享您的信息：</p>
+              <h2 className="text-xl font-bold text-white mb-3">4. Information Sharing</h2>
+              <p>We do not sell your personal information. We may share your information in the following circumstances:</p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
-                <li>获得您的明确同意</li>
-                <li>遵守法律法规</li>
-                <li>保护我们或用户的权利和财产安全</li>
+                <li>With your explicit consent</li>
+                <li>To comply with laws and regulations</li>
+                <li>To protect the rights, property, and safety of us or our users</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">五、Cookie</h2>
-              <p>我们使用Cookie来改善用户体验。您可以通过浏览器设置拒绝Cookie，但这可能影响部分功能的使用。</p>
+              <h2 className="text-xl font-bold text-white mb-3">5. Cookies</h2>
+              <p>We use cookies to improve your experience. You can refuse cookies through your browser settings, but this may affect the functionality of some features.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">六、未成年人隐私</h2>
-              <p>我们的服务不面向未满18岁的未成年人。如果我们发现收集了未成年人的个人信息，将予以删除。</p>
+              <h2 className="text-xl font-bold text-white mb-3">6. Children&apos;s Privacy</h2>
+              <p>Our services are not intended for minors under the age of 18. If we discover that we have collected personal information from a minor, we will delete it.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">七、变更通知</h2>
-              <p>我们可能会不时更新本隐私政策。变更后，我们将通过网站公告或电子邮件通知您。</p>
+              <h2 className="text-xl font-bold text-white mb-3">7. Changes to This Policy</h2>
+              <p>We may update this Privacy Policy from time to time. When we do, we will notify you through an announcement on the site or by email.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">八、联系我们</h2>
-              <p>如您对本隐私政策有任何疑问，请通过页面底部的联系方式与我们联系。</p>
+              <h2 className="text-xl font-bold text-white mb-3">8. Contact Us</h2>
+              <p>If you have any questions about this Privacy Policy, please contact us using the contact information at the bottom of the page.</p>
             </section>
           </div>
         </div>
 
         <div className="flex justify-center gap-4">
           <a href="/about" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            ← 返回关于我们
+            ← Back to About
           </a>
           <a href="/terms" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            用户协议 →
+            Terms of Service →
           </a>
         </div>
       </div>

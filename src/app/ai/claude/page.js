@@ -1,7 +1,7 @@
 export const metadata = {
-  title: 'Claude AI 教程 - Anthropic Claude使用指南',
-  description: 'Claude AI使用教程，Anthropic Claude注册使用，Claude 3.5/4版本对比，Claude Code终端工具使用。',
-  keywords: ['Claude', 'Claude AI', 'Anthropic', 'Claude教程', 'Claude注册', 'AI助手'],
+  title: 'Claude AI Guide - How to Use Anthropic Claude',
+  description: 'Learn how to use Claude AI by Anthropic: getting started, Claude 3.5/4 model comparison, and using the Claude Code terminal tool.',
+  keywords: ['Claude', 'Claude AI', 'Anthropic', 'Claude tutorial', 'Claude sign up', 'AI assistant'],
 }
 
 import Link from 'next/link'
@@ -10,24 +10,24 @@ import { AdBanner } from '../../../components/Ads'
 
 export default function ClaudePage() {
   const versions = [
-    { name: 'Claude 4 Opus', desc: '最新旗舰版，性能最强', status: '最新' },
-    { name: 'Claude 4 Sonnet', desc: '平衡性能和价格', status: '推荐' },
-    { name: 'Claude 3.5 Sonnet', desc: '性价比高，稳定可靠', status: '主流' },
-    { name: 'Claude 3 Haiku', desc: '响应最快，价格最低', status: '快速' },
+    { name: 'Claude 4 Opus', desc: 'Latest flagship model with top performance', status: 'New' },
+    { name: 'Claude 4 Sonnet', desc: 'Balances performance and price', status: 'Recommended' },
+    { name: 'Claude 3.5 Sonnet', desc: 'Great value, stable and reliable', status: 'Popular' },
+    { name: 'Claude 3 Haiku', desc: 'Fastest responses, lowest price', status: 'Fast' },
   ]
 
   const features = [
-    { title: '超长上下文', desc: '支持20万token上下文', icon: '📚' },
-    { title: '代码能力', desc: '编程、Debug、Code Review', icon: '💻' },
-    { title: '安全可靠', desc: '拒绝有害内容，更安全', icon: '🛡️' },
-    { title: '多语言', desc: '中文、英文等多语言支持', icon: '🌍' },
+    { title: 'Long Context', desc: '200K-token context window', icon: '📚' },
+    { title: 'Coding', desc: 'Coding, debugging, code review', icon: '💻' },
+    { title: 'Safe & Reliable', desc: 'Refuses harmful content for safer use', icon: '🛡️' },
+    { title: 'Multilingual', desc: 'Supports Chinese, English, and more', icon: '🌍' },
   ]
 
   const tips = [
-    '使用明确的提示词获得更好的结果',
-    '可以上传文件让Claude分析',
-    'Claude Code是命令行版本开发者工具',
-    '3.5版本性价比最高，适合大多数场景',
+    'Use clear, specific prompts for better results',
+    'Upload files and let Claude analyze them',
+    'Claude Code is a command-line tool for developers',
+    'Claude 3.5 offers the best value for most use cases',
   ]
 
   return (
@@ -35,14 +35,14 @@ export default function ClaudePage() {
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            🎭 Claude AI 教程
+            🎭 Claude AI Guide
           </h1>
-          <p className="text-white/60">Anthropic出品的AI助手</p>
+          <p className="text-white/60">The AI assistant built by Anthropic</p>
         </header>
 
         {/* 特点 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">✨ Claude特点</h2>
+          <h2 className="text-xl font-bold text-white mb-4">✨ Why Claude</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {features.map((f, i) => (
               <div key={i} className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
@@ -56,7 +56,7 @@ export default function ClaudePage() {
 
         {/* 版本对比 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">📊 版本对比</h2>
+          <h2 className="text-xl font-bold text-white mb-4">📊 Model Comparison</h2>
           <div className="space-y-3">
             {versions.map((v, i) => (
               <div key={i} className="bg-white/10 border border-white/10 rounded-xl p-4 flex items-center justify-between">
@@ -65,9 +65,9 @@ export default function ClaudePage() {
                   <p className="text-white/50 text-sm">{v.desc}</p>
                 </div>
                 <span className={`px-3 py-1 text-xs rounded-full ${
-                  v.status === '最新' ? 'bg-red-500/20 text-red-400' :
-                  v.status === '推荐' ? 'bg-green-500/20 text-green-400' :
-                  v.status === '主流' ? 'bg-blue-500/20 text-blue-400' :
+                  v.status === 'New' ? 'bg-red-500/20 text-red-400' :
+                  v.status === 'Recommended' ? 'bg-green-500/20 text-green-400' :
+                  v.status === 'Popular' ? 'bg-blue-500/20 text-blue-400' :
                   'bg-gray-500/20 text-gray-400'
                 }`}>
                   {v.status}
@@ -79,7 +79,7 @@ export default function ClaudePage() {
 
         {/* 使用技巧 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">💡 使用技巧</h2>
+          <h2 className="text-xl font-bold text-white mb-4">💡 Tips & Tricks</h2>
           <div className="bg-white/5 border border-white/10 rounded-xl p-5">
             <ul className="space-y-3">
               {tips.map((tip, i) => (
@@ -94,7 +94,7 @@ export default function ClaudePage() {
 
         {/* 官方链接 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">🔗 官方入口</h2>
+          <h2 className="text-xl font-bold text-white mb-4">🔗 Official Links</h2>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="https://claude.ai"
@@ -120,19 +120,19 @@ export default function ClaudePage() {
           <h2 className="text-xl font-bold text-white mb-4">🖥️ Claude Code</h2>
           <div className="bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl p-5 border border-gray-600">
             <p className="text-white/80 mb-3">
-              Claude Code 是Anthropic推出的命令行AI工具，集成到终端中，支持：
+              Claude Code is a command-line AI tool from Anthropic that lives in your terminal. It supports:
             </p>
             <ul className="text-white/60 text-sm space-y-2">
-              <li>• 终端内直接与Claude对话</li>
-              <li>• 代码审查和编写辅助</li>
-              <li>• 解释错误信息和日志</li>
-              <li>• 多模态文件分析</li>
+              <li>• Chat with Claude directly in your terminal</li>
+              <li>• Code review and writing assistance</li>
+              <li>• Explain error messages and logs</li>
+              <li>• Multimodal file analysis</li>
             </ul>
           </div>
         </section>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 my-6">
-          <h2 className="text-white font-bold mb-3 text-center">📚 想系统学 AI？</h2>
+          <h2 className="text-white font-bold mb-3 text-center">📚 Want to master AI?</h2>
           <div className="flex flex-wrap justify-center gap-3">
             <AffiliateLink offer="ai-book" />
             <AffiliateLink offer="llm-book" />
@@ -142,7 +142,7 @@ export default function ClaudePage() {
         <AdBanner className="my-6" />
         <div className="text-center">
           <Link href="/nav" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            ← 更多工具
+            ← More Tools
           </Link>
         </div>
       </div>

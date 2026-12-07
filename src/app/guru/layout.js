@@ -1,20 +1,20 @@
 export const metadata = {
-  title: '投资大佬持仓 - 巴菲特段永平美股持仓追踪',
-  description: '追踪巴菲特、凯瑟琳·伍德、段永平等顶级投资人的美股持仓，数据来源于SEC 13F文件披露。查看大佬持仓，学习投资思路。',
-  keywords: ['投资大佬持仓', '巴菲特持仓', '段永平持仓', 'ARK持仓', '13F文件', '美股持仓', '机构持仓'],
+  title: 'Superinvestor Holdings - Buffett & Cathie Wood',
+  description: 'Track the US-stock holdings of top investors like Buffett and Cathie Wood, based on SEC 13F filings. Sample data for reference.',
+  keywords: ['superinvestor holdings','Buffett holdings','13F filings','ARK holdings','institutional holdings','US stock holdings'],
   openGraph: {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/guru',
-    siteName: 'AI观察',
-    title: '投资大佬持仓 - 巴菲特段永平美股持仓追踪',
-    description: '追踪顶级投资人的美股持仓，学习价值投资',
+    siteName: 'AIWatcher',
+    title: 'Superinvestor Holdings - Buffett & Cathie Wood',
+    description: 'Track top investors’ US-stock holdings',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '投资大佬持仓 - 巴菲特段永平美股持仓',
-    description: '追踪顶级投资人持仓，学习价值投资思路',
+    title: 'Superinvestor Holdings - Buffett & Cathie Wood',
+    description: 'Track top investors’ holdings',
   },
   alternates: {
     canonical: 'https://www.zkwatcher.top/guru',

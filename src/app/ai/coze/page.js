@@ -1,7 +1,7 @@
 export const metadata = {
-  title: 'Coze扣子教程 - AI智能体搭建平台',
-  description: 'Coze扣子使用教程，如何创建AI智能体，工作流配置，插件使用。字节跳动推出的AI Agent平台。',
-  keywords: ['Coze', '扣子', 'AI智能体', 'Coze教程', '字节跳动', 'AI Agent', '工作流'],
+  title: 'Coze Guide - Build AI Agents Without Code',
+  description: 'Learn how to use Coze to build AI agents: workflow setup, plugins, and publishing. The AI agent platform from ByteDance.',
+  keywords: ['Coze', 'AI agent', 'Coze tutorial', 'ByteDance', 'AI agent builder', 'workflow'],
 }
 
 import Link from 'next/link'
@@ -9,27 +9,27 @@ import { AdBanner } from '../../../components/Ads'
 
 export default function CozePage() {
   const features = [
-    { name: '无需编程', desc: '可视化拖拽创建智能体', icon: '🎨' },
-    { name: '工作流', desc: '灵活配置AI处理流程', icon: '🔄' },
-    { name: '插件丰富', desc: '集成多种第三方服务', icon: '🔌' },
-    { name: '多平台发布', desc: '一键部署到各渠道', icon: '📱' },
+    { name: 'No Code Needed', desc: 'Build agents with visual drag-and-drop', icon: '🎨' },
+    { name: 'Workflows', desc: 'Flexibly configure AI processing pipelines', icon: '🔄' },
+    { name: 'Rich Plugins', desc: 'Integrate many third-party services', icon: '🔌' },
+    { name: 'Multi-Platform Publishing', desc: 'Deploy to multiple channels in one click', icon: '📱' },
   ]
 
   const steps = [
-    { step: '1', title: '注册账号', desc: '访问coze.com注册账号' },
-    { step: '2', title: '创建智能体', desc: '选择模板或从零创建' },
-    { step: '3', title: '配置prompt', desc: '编写智能体的角色设定' },
-    { step: '4', title: '添加插件', desc: '选择需要的技能插件' },
-    { step: '5', title: '发布使用', desc: '发布到需要的平台' },
+    { step: '1', title: 'Sign Up', desc: 'Create an account at coze.com' },
+    { step: '2', title: 'Create an Agent', desc: 'Pick a template or start from scratch' },
+    { step: '3', title: 'Configure the Prompt', desc: 'Write the persona and instructions for your agent' },
+    { step: '4', title: 'Add Plugins', desc: 'Choose the skill plugins you need' },
+    { step: '5', title: 'Publish', desc: 'Publish to the platforms you need' },
   ]
 
   const plugins = [
-    'GPT-4V / GPT-4o 视觉理解',
-    'DALL·E 3 图像生成',
-    'Google搜索',
-    '浏览器自动化',
-    '代码解释器',
-    '数据库操作',
+    'GPT-4V / GPT-4o vision understanding',
+    'DALL·E 3 image generation',
+    'Google Search',
+    'Browser automation',
+    'Code interpreter',
+    'Database operations',
   ]
 
   return (
@@ -37,14 +37,14 @@ export default function CozePage() {
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            ⚡ Coze 扣子 AI智能体
+            ⚡ Coze Guide
           </h1>
-          <p className="text-white/60">字节跳动推出的AI Agent平台</p>
+          <p className="text-white/60">The AI agent platform from ByteDance</p>
         </header>
 
         {/* 核心特点 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">✨ 核心特点</h2>
+          <h2 className="text-xl font-bold text-white mb-4">✨ Key Features</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {features.map((f, i) => (
               <div key={i} className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
@@ -58,7 +58,7 @@ export default function CozePage() {
 
         {/* 使用步骤 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">📝 使用步骤</h2>
+          <h2 className="text-xl font-bold text-white mb-4">📝 Getting Started</h2>
           <div className="space-y-3">
             {steps.map((s, i) => (
               <div key={i} className="flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-4">
@@ -76,7 +76,7 @@ export default function CozePage() {
 
         {/* 可用插件 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">🔌 可用插件</h2>
+          <h2 className="text-xl font-bold text-white mb-4">🔌 Available Plugins</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {plugins.map((p, i) => (
               <div key={i} className="bg-white/10 border border-white/10 rounded-xl p-3 flex items-center gap-2">
@@ -89,38 +89,38 @@ export default function CozePage() {
 
         {/* 适用场景 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">🎯 适用场景</h2>
+          <h2 className="text-xl font-bold text-white mb-4">🎯 Use Cases</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-2xl mb-2">🤖</div>
-              <h3 className="text-white font-bold text-sm">客服机器人</h3>
+              <h3 className="text-white font-bold text-sm">Customer Support Bots</h3>
             </div>
             <div className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-2xl mb-2">📝</div>
-              <h3 className="text-white font-bold text-sm">内容创作</h3>
+              <h3 className="text-white font-bold text-sm">Content Creation</h3>
             </div>
             <div className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-2xl mb-2">📊</div>
-              <h3 className="text-white font-bold text-sm">数据分析</h3>
+              <h3 className="text-white font-bold text-sm">Data Analysis</h3>
             </div>
             <div className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-2xl mb-2">🎓</div>
-              <h3 className="text-white font-bold text-sm">教育助手</h3>
+              <h3 className="text-white font-bold text-sm">Education Assistants</h3>
             </div>
             <div className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-2xl mb-2">💼</div>
-              <h3 className="text-white font-bold text-sm">办公自动化</h3>
+              <h3 className="text-white font-bold text-sm">Office Automation</h3>
             </div>
             <div className="bg-white/10 border border-white/10 rounded-xl p-4 text-center">
               <div className="text-2xl mb-2">🎮</div>
-              <h3 className="text-white font-bold text-sm">游戏NPC</h3>
+              <h3 className="text-white font-bold text-sm">Game NPCs</h3>
             </div>
           </div>
         </section>
 
         {/* 官方链接 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">🔗 官方入口</h2>
+          <h2 className="text-xl font-bold text-white mb-4">🔗 Official Links</h2>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="https://www.coze.com"
@@ -128,7 +128,7 @@ export default function CozePage() {
               rel="noopener noreferrer"
               className="px-5 py-3 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-bold rounded-xl transition-colors"
             >
-              🌐 Coze国际版
+              🌐 Coze (Global)
             </a>
             <a
               href="https://www.coze.cn"
@@ -136,7 +136,7 @@ export default function CozePage() {
               rel="noopener noreferrer"
               className="px-5 py-3 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold rounded-xl transition-colors"
             >
-              🌐 Coze国内版
+              🌐 Coze (China)
             </a>
           </div>
         </section>
@@ -144,7 +144,7 @@ export default function CozePage() {
         <AdBanner className="my-6" />
         <div className="text-center">
           <Link href="/nav" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            ← 更多工具
+            ← More Tools
           </Link>
         </div>
       </div>

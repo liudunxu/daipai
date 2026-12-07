@@ -1,7 +1,7 @@
 export const metadata = {
-  title: 'OpenClaw 适合性测试 - 你适合安装 OpenClaw 吗？',
-  description: '通过5道简单选择题，快速判断你是否适合安装使用 OpenClaw AI 助手。',
-  keywords: ['OpenClaw', '适合性测试', 'AI工具', '安装测试'],
+  title: 'OpenClaw Fit Quiz - Should You Install OpenClaw?',
+  description: 'Answer 5 quick multiple-choice questions to find out whether you are ready to install and use the OpenClaw AI assistant.',
+  keywords: ['OpenClaw', 'fit quiz', 'AI tools', 'installation quiz'],
 }
 
 export default function Layout({ children }) {

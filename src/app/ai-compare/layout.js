@@ -1,22 +1,22 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'AI大模型对比 - ChatGPT/Claude/DeepSeek/Gemini 哪个好 | AI观察',
-  description: '免费在线 AI 大模型对比工具：选择 ChatGPT、Claude、DeepSeek、Gemini、Kimi、通义千问等，侧边对比强项、适用场景、中文能力与开源情况，帮你选对 AI 工具。',
-  keywords: ['AI大模型对比', 'ChatGPT和Claude哪个好', 'DeepSeek对比', 'AI工具对比', '大模型选择', 'Gemini对比'],
+  title: 'AI Model Comparison - ChatGPT vs Claude vs DeepSeek vs Gemini | AIWatcher',
+  description: 'Free online AI model comparison tool: compare ChatGPT, Claude, DeepSeek, Gemini, Kimi, Qwen and more side by side — strengths, best use cases, Chinese support and open-source status — to pick the right AI for you.',
+  keywords: ['AI model comparison', 'ChatGPT vs Claude', 'ChatGPT vs DeepSeek', 'AI tools comparison', 'best AI model', 'Gemini vs ChatGPT'],
   openGraph: {
-    title: 'AI大模型对比 - ChatGPT/Claude/DeepSeek 哪个好',
-    description: '选两个模型侧边对比，帮你选对AI',
+    title: 'AI Model Comparison - ChatGPT vs Claude vs DeepSeek',
+    description: 'Compare two models side by side and pick the right AI',
     url: 'https://www.zkwatcher.top/ai-compare',
-    siteName: 'AI观察',
-    images: [{ url: `https://www.zkwatcher.top/api/og-image?title=${encodeURIComponent('AI大模型对比')}&desc=${encodeURIComponent('ChatGPT/Claude/DeepSeek哪个好')}`, width: 1200, height: 630 }],
+    siteName: 'AIWatcher',
+    images: [{ url: `https://www.zkwatcher.top/api/og-image?title=${encodeURIComponent('AI Model Comparison')}&desc=${encodeURIComponent('ChatGPT vs Claude vs DeepSeek')}`, width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.zkwatcher.top/ai-compare' },
 }
 
 const faqs = [
-  { question: '怎么选适合自己的 AI 大模型？', answer: '看你的核心场景：写作/长文可选 Claude，编程/推理可选 DeepSeek 或 ChatGPT，中文长文档可选 Kimi/通义，多模态可选 Gemini。没有绝对最好，只有最合适。' },
-  { question: '对比信息准确吗？', answer: '本页为一般性参考，模型能力与政策更新很快，具体请以各官方最新说明为准。' },
+  { question: 'How do I choose the right AI model?', answer: 'Start from your main use case: Claude for writing and long-form content, DeepSeek or ChatGPT for coding and reasoning, Kimi or Qwen for long Chinese documents, Gemini for multimodal tasks. There is no absolute best — only the best fit.' },
+  { question: 'Is the comparison accurate?', answer: 'This page is a general reference. Model capabilities and policies change quickly, so always check the latest official documentation.' },
 ]
 
 export default function Layout({ children }) {

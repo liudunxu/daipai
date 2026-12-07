@@ -1,58 +1,59 @@
 export const metadata = {
-  title: '功能介绍 - 实用工具箱',
-  description: '实用工具箱提供的各种功能介绍，包括运势测试、实用工具、AI导航等。',
+  title: 'Features - AIWatcher',
+  description: 'Explore everything AIWatcher offers: daily AI news, an AI tool directory, prompts, model comparisons, AI finance, and interactive games.',
 }
 
 export default function FeaturesPage() {
   const features = [
     {
-      category: '🔮 运势测试',
+      category: '🤖 AI Tools',
       items: [
-        { name: '今日运势', desc: '输入名字查询今日运势' },
-        { name: '星座运势', desc: '12星座今日运势查询' },
-        { name: '十二生肖', desc: '生肖运势详细解读' },
-        { name: '在线抽签', desc: '观音灵签、月老灵签' },
-        { name: '塔罗牌测试', desc: '3张牌解读你的问题' },
-        { name: '手机号测运势', desc: '号码吉凶分析' },
+        { name: 'AI Tools Directory', desc: 'All major AI tools in one place' },
+        { name: 'Prompt Library', desc: 'High-quality ChatGPT prompts' },
+        { name: 'Prompt Generator', desc: 'Generate quality prompts in one click' },
+        { name: 'AI Compare', desc: 'ChatGPT vs Claude vs DeepSeek' },
+        { name: 'Draw Prompts', desc: 'Midjourney & Stable Diffusion prompt library' },
+        { name: 'Weekly Report', desc: 'Generate work reports in one click' },
+        { name: 'AI Classroom', desc: 'AI-generated interactive lessons' },
+        { name: 'LLM Leaderboard', desc: 'AI coding capability rankings' },
       ]
     },
     {
-      category: '💕 趣味测试',
+      category: '📰 AI News',
       items: [
-        { name: '姓名配对', desc: '测试两人缘分配对指数' },
-        { name: '心理测试', desc: '5道题了解真实的你' },
-        { name: 'AI撞脸测试', desc: '看你像哪个明星' },
-        { name: '生日密语', desc: '生日专属秘密解读' },
-        { name: '情侣头像', desc: '生成专属情侣头像' },
+        { name: 'GitHub Trending', desc: 'Weekly top open-source AI projects' },
+        { name: 'Tencent QClaw', desc: 'Control your PC from WeChat' },
+        { name: 'Claude Code Analysis', desc: 'Inside the source leak' },
+        { name: 'AI Harness', desc: 'The reins and saddle of AI agents' },
+        { name: 'Nvidia Watch', desc: 'The inference era arrives' },
+        { name: 'Alibaba AI', desc: 'The ATH business group' },
       ]
     },
     {
-      category: '🛠️ 实用工具',
+      category: '💹 AI Finance',
       items: [
-        { name: '摇骰子', desc: '在线摇骰子工具' },
-        { name: '密码生成', desc: '安全强密码生成器' },
-        { name: '火星文转换', desc: '文字转换为火星文' },
-        { name: '节日头像', desc: '春节、中秋、生日头像' },
-        { name: '祝福语生成', desc: '节日祝福语一键生成' },
+        { name: 'AI Finance', desc: 'AI stocks & investing news' },
+        { name: 'AI Stock Predict', desc: 'AI concept stock forecasts' },
+        { name: 'HK AI Predict', desc: 'HK stock trend predictions' },
+        { name: 'US AI Predict', desc: 'US stock trend predictions' },
+        { name: 'AI Holdings', desc: 'Gurus’ AI portfolios' },
       ]
     },
     {
-      category: '🤖 AI工具',
+      category: '🎮 AI Games',
       items: [
-        { name: 'AI工具导航', desc: '主流AI工具使用教程' },
-        { name: 'DeepSeek教程', desc: '国产开源大模型使用指南' },
-        { name: 'Claude教程', desc: 'Anthropic AI使用教程' },
-        { name: 'Coze扣子', desc: '创建AI智能体平台' },
-        { name: 'Perplexity替代', desc: 'AI搜索引擎对比' },
+        { name: 'AI Replacement Quiz', desc: 'Will AI replace your job?' },
+        { name: 'Turing Test', desc: 'Can you tell AI from human?' },
+        { name: 'AI Tic-Tac-Toe', desc: 'Challenge the unbeatable AI' },
       ]
     },
     {
-      category: '📰 资讯热点',
+      category: '📚 Guides & Tutorials',
       items: [
-        { name: '热搜榜', desc: '微博、知乎、百度热搜' },
-        { name: '2026话题', desc: '热门话题聚合' },
-        { name: '股市预测', desc: '今天会涨吗（娱乐）' },
-        { name: '姓名大全', desc: '100个常用人名' },
+        { name: 'Claude Guide', desc: 'How to use Anthropic’s Claude' },
+        { name: 'DeepSeek Guide', desc: 'Guide to the open-source LLM' },
+        { name: 'Coze', desc: 'Build AI agents' },
+        { name: 'Perplexity', desc: 'AI search engine guide' },
       ]
     },
   ]
@@ -62,9 +63,9 @@ export default function FeaturesPage() {
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            功能介绍
+            Features
           </h1>
-          <p className="text-white/60">探索我们提供的所有功能</p>
+          <p className="text-white/60">Explore everything we offer</p>
         </header>
 
         {features.map((category, i) => (
@@ -83,7 +84,7 @@ export default function FeaturesPage() {
 
         <div className="text-center mt-10">
           <a href="/nav" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            ← 返回导航
+            ← Back to Navigation
           </a>
         </div>
       </div>

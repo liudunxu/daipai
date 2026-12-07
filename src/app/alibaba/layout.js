@@ -1,14 +1,14 @@
 export const metadata = {
-  title: '阿里巴巴组织架构调整 - 2025-2026最新变化',
-  description: '阿里巴巴2025-2026年组织架构调整汇总：ATH事业群成立、1+6+N框架调整、AI战略升级、人事变等。',
-  keywords: ['阿里巴巴', '阿里', '组织架构', '调整', '吴泳铭', '蔡崇信', '蒋凡', 'ATH'],
+  title: 'Alibaba AI Restructuring - Latest Organizational Changes 2025-2026',
+  description: 'A roundup of Alibaba\'s 2025-2026 organizational changes: the new ATH business group, adjustments to the 1+6+N structure, an upgraded AI strategy, leadership changes, and more.',
+  keywords: ['Alibaba', 'Alibaba restructuring', 'organizational changes', 'Eddie Wu', 'Joe Tsai', 'Jiang Fan', 'ATH', 'Alibaba Token Hub'],
   openGraph: {
     type: 'website',
-    locale: 'zh_CN',
+    locale: 'en_US',
     url: 'https://www.zkwatcher.top/alibaba',
-    siteName: 'AI观察',
-    title: '阿里巴巴组织架构调整',
-    description: '阿里巴巴2025-2026年组织架构调整汇总',
+    siteName: 'AIWatcher',
+    title: 'Alibaba AI Restructuring',
+    description: 'A roundup of Alibaba\'s 2025-2026 organizational changes.',
   },
 }
 

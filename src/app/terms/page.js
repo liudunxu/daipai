@@ -1,6 +1,6 @@
 export const metadata = {
-  title: '用户协议 - 实用工具箱',
-  description: '实用工具箱用户协议，使用本服务前请阅读并同意以下条款。',
+  title: 'Terms of Service - AIWatcher',
+  description: 'AIWatcher Terms of Service. Please read and agree to these terms before using the service.',
 }
 
 export default function TermsPage() {
@@ -9,93 +9,93 @@ export default function TermsPage() {
       <div className="max-w-3xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            用户协议
+            Terms of Service
           </h1>
-          <p className="text-white/60">使用本服务前请阅读并同意以下条款</p>
+          <p className="text-white/60">Please read and agree to these terms before using the service</p>
         </header>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8">
           <div className="prose prose-invert max-w-none text-white/70 space-y-6">
-            <p className="text-white/50 text-sm">更新时间：2024年1月1日</p>
+            <p className="text-white/50 text-sm">Last updated: January 1, 2024</p>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">一、服务条款的确认</h2>
-              <p>欢迎使用实用工具箱！请您在使用本服务前仔细阅读本用户协议。当您开始使用本服务时，即表示您已充分阅读、理解并同意接受本协议的所有条款。</p>
+              <h2 className="text-xl font-bold text-white mb-3">1. Acceptance of Terms</h2>
+              <p>Welcome to AIWatcher! Please read these Terms of Service carefully before using the service. By using the service, you confirm that you have fully read, understood, and agree to be bound by all of these terms.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">二、服务内容</h2>
-              <p>实用工具箱为您提供以下服务：</p>
+              <h2 className="text-xl font-bold text-white mb-3">2. Our Services</h2>
+              <p>AIWatcher provides the following services:</p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
-                <li>各种在线工具（密码生成、运势测试等）</li>
-                <li>趣味娱乐功能（塔罗牌、星座、生肖等）</li>
-                <li>AI工具导航和教程</li>
-                <li>热门资讯和热搜榜单</li>
+                <li>Daily AI news and trending-topic coverage</li>
+                <li>An AI tool directory, guides, and prompt libraries</li>
+                <li>AI model comparisons and productivity generators</li>
+                <li>AI finance insights and interactive AI games</li>
               </ul>
-              <p className="mt-3">我们保留随时修改、暂停或终止部分或全部服务的权利。</p>
+              <p className="mt-3">We reserve the right to modify, suspend, or discontinue some or all of the services at any time.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">三、用户行为规范</h2>
-              <p>您在使用本服务时不得：</p>
+              <h2 className="text-xl font-bold text-white mb-3">3. Acceptable Use</h2>
+              <p>When using the service, you must not:</p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
-                <li>违反法律法规或公序良俗</li>
-                <li>侵犯他人合法权益</li>
-                <li>传播恶意代码、病毒或其他有害程序</li>
-                <li>尝试未经授权访问本服务</li>
-                <li>从事任何可能影响服务正常运行的行为</li>
+                <li>Violate any laws, regulations, or public order and morals</li>
+                <li>Infringe on the legitimate rights and interests of others</li>
+                <li>Distribute malicious code, viruses, or other harmful programs</li>
+                <li>Attempt to gain unauthorized access to the service</li>
+                <li>Engage in any activity that could disrupt the normal operation of the service</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">四、知识产权</h2>
-              <p>本服务及其内容（包括但不限于文字、图片、图标、代码等）的知识产权归我们所有。未经授权，您不得复制、修改、传播或使用这些内容。</p>
+              <h2 className="text-xl font-bold text-white mb-3">4. Intellectual Property</h2>
+              <p>The intellectual property rights in the service and its content (including but not limited to text, images, icons, and code) belong to us. You may not copy, modify, distribute, or use this content without authorization.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">五、免责声明</h2>
-              <p>本服务按"现状"提供，我们不对以下事项做出任何明示或暗示的保证：</p>
+              <h2 className="text-xl font-bold text-white mb-3">5. Disclaimer</h2>
+              <p>The service is provided &quot;as is&quot;. We make no express or implied warranties regarding:</p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
-                <li>服务的持续性和可用性</li>
-                <li>结果的准确性和可靠性</li>
-                <li>服务无错误或病毒</li>
+                <li>The continuity or availability of the service</li>
+                <li>The accuracy or reliability of any results</li>
+                <li>The service being free of errors or viruses</li>
               </ul>
-              <p className="mt-3">在任何情况下，我们不对因使用本服务导致的任何间接、偶然、特殊或后果性损害负责。</p>
+              <p className="mt-3">In no event shall we be liable for any indirect, incidental, special, or consequential damages arising from your use of the service.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">六、娱乐性质声明</h2>
-              <p>本服务中的运势测试、塔罗牌、生肖算命等功能仅供娱乐目的，不构成任何形式的预测、建议或诊断。这些结果仅供参考，不应作为重大决策的依据。</p>
+              <h2 className="text-xl font-bold text-white mb-3">6. Entertainment &amp; Informational Purposes</h2>
+              <p>The interactive games and quizzes on this service (such as the AI Replacement Quiz and the Turing Test) are for entertainment purposes only and do not constitute any form of prediction, advice, or assessment. AI finance content is for informational purposes only and does not constitute investment advice. All results are for reference only and should not be used as the basis for major decisions.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">七、第三方链接</h2>
-              <p>本服务可能包含指向第三方网站的链接。我们不对这些第三方网站的内容、隐私政策或做法负责。您访问这些网站的风险由您自行承担。</p>
+              <h2 className="text-xl font-bold text-white mb-3">7. Third-Party Links</h2>
+              <p>The service may contain links to third-party websites. We are not responsible for the content, privacy policies, or practices of those sites. You visit them at your own risk.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">八、协议变更</h2>
-              <p>我们保留随时修改本协议的权利。修改后的协议将在本页面公布。继续使用本服务即表示您接受修改后的协议。</p>
+              <h2 className="text-xl font-bold text-white mb-3">8. Changes to These Terms</h2>
+              <p>We reserve the right to modify these terms at any time. Updated terms will be posted on this page. Your continued use of the service constitutes acceptance of the revised terms.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">九、终止服务</h2>
-              <p>我们有权在任何时候终止您对本服务的使用，无需事先通知。对于终止前已产生的权利义务，双方仍将予以履行。</p>
+              <h2 className="text-xl font-bold text-white mb-3">9. Termination</h2>
+              <p>We may terminate your access to the service at any time without prior notice. Rights and obligations accrued before termination remain enforceable by both parties.</p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-white mb-3">十、适用法律</h2>
-              <p>本协议的解释和执行适用中华人民共和国法律。如发生争议，双方应协商解决；协商不成的，任一方可向被告所在地人民法院提起诉讼。</p>
+              <h2 className="text-xl font-bold text-white mb-3">10. Governing Law</h2>
+              <p>These terms are governed by the laws of the People&apos;s Republic of China. Any dispute shall be resolved through negotiation; if negotiation fails, either party may file a lawsuit with the people&apos;s court at the defendant&apos;s domicile.</p>
             </section>
           </div>
         </div>
 
         <div className="flex justify-center gap-4">
           <a href="/privacy" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            ← 隐私政策
+            ← Privacy Policy
           </a>
           <a href="/about" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            返回关于我们 →
+            Back to About →
           </a>
         </div>
       </div>

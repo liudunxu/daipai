@@ -13,19 +13,19 @@ export default function StockPage() {
 
   // 涨/跌用 emoji 呈现，不热链外部图片（避免版权风险）
   const upMessages = [
-    '🚀 行情向好，保持关注',
-    '💰 红包行情，理性看待',
-    '📈 走势偏强，仅供娱乐',
-    '🎉 看起来不错，别太当真',
-    '💎 情绪乐观，谨慎参考',
+    '🚀 Looking up — stay tuned',
+    '💰 Rally vibes — stay rational',
+    '📈 Trending strong — for fun only',
+    '🎉 Looks good — don’t take it seriously',
+    '💎 Optimistic — reference only',
   ]
 
   const downMessages = [
-    '📉 走势偏弱，仅供参考',
-    '😅 有点绿，先别慌',
-    '⏳ 或许观望更稳妥',
-    '📊 调整阶段，理性看待',
-    '🔻 情绪偏冷，仅供娱乐',
+    '📉 Trending weak — reference only',
+    '😅 A bit red — don’t panic',
+    '⏳ Maybe wait and see',
+    '📊 Pullback phase — stay rational',
+    '🔻 Cool sentiment — for fun only',
   ]
 
   const predict = () => {
@@ -90,10 +90,10 @@ export default function StockPage() {
       <div className="relative z-10 text-center w-full max-w-md mx-auto mt-8">
         {/* 标题 */}
         <h1 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight drop-shadow-lg">
-          📊 AI 股今天会涨吗？
+          📊 Will AI stocks rise today?
         </h1>
         <p className="text-white/60 mb-8 text-lg">
-          {isRolling ? '预测中...' : '点击按钮 / 空格键，娱乐预测 AI 概念股行情'}
+          {isRolling ? 'Predicting...' : 'Hit the button / spacebar for a fun AI-stock prediction'}
         </p>
 
         {/* 结果区域 */}
@@ -113,7 +113,7 @@ export default function StockPage() {
                   : 'bg-gradient-to-r from-green-400 to-emerald-500'
               }`}>
                 <p className="text-3xl font-black text-white">
-                  {result.willRise ? '📈 要涨！' : '📉 要跌！'}
+                  {result.willRise ? '📈 Going up!' : '📉 Going down!'}
                 </p>
               </div>
               <p className="text-2xl font-bold text-white mb-4">
@@ -123,7 +123,7 @@ export default function StockPage() {
           ) : (
             <div className="mb-8">
               <div className="text-6xl mb-4">🔮</div>
-              <p className="text-white/40">预测一下今日运势</p>
+              <p className="text-white/40">Predict today’s vibe</p>
             </div>
           )}
         </div>
@@ -148,18 +148,18 @@ export default function StockPage() {
               : '0 10px 40px rgba(234,179,8,0.3)',
           }}
         >
-          {isRolling ? '🧐 正在算命...' : '🔮 开始预测'}
+          {isRolling ? '🧐 Consulting the oracle...' : '🔮 Predict'}
         </button>
 
         {/* 免责声明 */}
         <p className="text-white/30 text-xs mt-6 px-4">
-          ⚠️ 纯属娱乐，仅供消遣，不构成投资建议
+          ⚠️ Purely for fun, not investment advice
         </p>
 
         {/* 历史记录 */}
         {history.length > 0 && (
           <div className="mt-10 pt-6 border-t border-white/10">
-            <p className="text-white/40 text-sm mb-4">最近预测</p>
+            <p className="text-white/40 text-sm mb-4">Recent predictions</p>
             <div className="flex flex-wrap justify-center gap-2">
               {history.map((item, i) => (
                 <span
@@ -170,7 +170,7 @@ export default function StockPage() {
                       : 'bg-red-500/20 text-red-400'
                   }`}
                 >
-                  {item.willRise ? '📈涨' : '📉跌'}
+                  {item.willRise ? '📈 Up' : '📉 Down'}
                 </span>
               ))}
             </div>
@@ -180,7 +180,7 @@ export default function StockPage() {
 
       {/* 常见问题 - Google SEO 要求内容必须可见 */}
       <div className="mt-8 bg-white/5 border border-white/10 rounded-2xl p-6 max-w-md mx-auto">
-        <h2 className="text-lg font-bold text-white mb-4 text-center">❓ 常见问题</h2>
+        <h2 className="text-lg font-bold text-white mb-4 text-center">❓ FAQ</h2>
         <div className="space-y-4">
           {stockFAQs.map((faq, index) => (
             <div key={index}>
@@ -198,10 +198,10 @@ export default function StockPage() {
         <footer className="absolute bottom-4 w-full text-center">
         <div className="flex justify-center gap-4 mb-2">
           <Link href="/nav" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-            ← 导航页
+            ← All tools
           </Link>
           <Link href="/" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-            ← 首页
+            ← Home
           </Link>
         </div>
       </footer>

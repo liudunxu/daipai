@@ -12,19 +12,19 @@ function buildReport(done, plan, risk, name) {
   const start = new Date(now); start.setDate(now.getDate() - now.getDay() + 1)
   const fmt = d => `${d.getMonth() + 1}/${d.getDate()}`
   const out = []
-  out.push(`# 工作周报（${fmt(start)} - ${fmt(now)}）`)
-  if (name.trim()) out.push(`汇报人：${name.trim()}`)
-  out.push('', '## 一、本周工作总结')
+  out.push(`# Weekly Work Report (${fmt(start)} - ${fmt(now)})`)
+  if (name.trim()) out.push(`Prepared by: ${name.trim()}`)
+  out.push('', '## 1. This Week\'s Summary')
   if (done.length) done.forEach((d, i) => out.push(`${i + 1}. ${d}`))
-  else out.push('（请填写本周工作要点）')
-  out.push('', '## 二、下周工作计划')
+  else out.push('(Add your key work items for this week)')
+  out.push('', '## 2. Next Week\'s Plan')
   if (plan.length) plan.forEach((p, i) => out.push(`${i + 1}. ${p}`))
-  else out.push('1. 持续推进本周未尽事项，确保按期交付')
-  out.push('', '## 三、问题与风险')
+  else out.push('1. Continue outstanding items from this week and deliver on schedule')
+  out.push('', '## 3. Issues & Risks')
   if (risk.length) risk.forEach(r => out.push(`- ${r}`))
-  else out.push('- 暂无重大风险')
-  out.push('', '## 四、需要的支持')
-  out.push('- （如需跨部门协作 / 资源支持，请在此补充）')
+  else out.push('- No major risks at this time')
+  out.push('', '## 4. Support Needed')
+  out.push('- (Add any cross-team collaboration or resources you need here)')
   return out.join('\n')
 }
 
@@ -37,13 +37,13 @@ export default function WeeklyReport() {
   const [copied, setCopied] = useState(false)
 
   const generate = () => {
-    if (!done.trim()) { alert('请至少填写一条本周工作要点'); return }
+    if (!done.trim()) { alert('Please add at least one work item for this week'); return }
     setResult(buildReport(lines(done), lines(plan), lines(risk), name))
     setCopied(false)
   }
   const copy = async () => {
     try { await navigator.clipboard.writeText(result); setCopied(true); setTimeout(() => setCopied(false), 2000) }
-    catch { alert('复制失败，请手动选择复制') }
+    catch { alert('Copy failed. Please select the text and copy it manually') }
   }
 
   const ta = 'w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/30 resize-none text-sm'
@@ -52,50 +52,50 @@ export default function WeeklyReport() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-emerald-900 to-slate-900 py-8 px-5">
       <div className="max-w-2xl mx-auto">
         <header className="text-center mb-8">
-          <h1 className="text-3xl font-black text-white mb-2">📝 AI 周报生成器</h1>
-          <p className="text-white/60">填工作要点，一键生成结构清晰的周报</p>
+          <h1 className="text-3xl font-black text-white mb-2">📝 AI Weekly Report Generator</h1>
+          <p className="text-white/60">Enter your key updates and generate a well-structured weekly report in one click</p>
         </header>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6 space-y-4">
           <div>
-            <div className="text-white/60 text-sm mb-1">本周工作要点 <span className="text-red-400">*</span>（每行一条）</div>
+            <div className="text-white/60 text-sm mb-1">This week's work items <span className="text-red-400">*</span> (one per line)</div>
             <textarea value={done} onChange={e => setDone(e.target.value)} rows={4} className={ta}
-              placeholder={'完成用户模块开发并联调\n优化首页加载速度提升 30%\n输出 Q3 运营方案初稿'} />
+              placeholder={'Completed the user module and integration testing\nImproved homepage load speed by 30%\nDrafted the Q3 operations plan'} />
           </div>
           <div>
-            <div className="text-white/40 text-xs mb-1">下周计划（可选，每行一条）</div>
-            <textarea value={plan} onChange={e => setPlan(e.target.value)} rows={2} className={ta} placeholder={'上线用户模块并灰度\n推进运营方案评审'} />
+            <div className="text-white/40 text-xs mb-1">Next week's plan (optional, one per line)</div>
+            <textarea value={plan} onChange={e => setPlan(e.target.value)} rows={2} className={ta} placeholder={'Launch the user module with a gradual rollout\nMove the operations plan through review'} />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <div className="text-white/40 text-xs mb-1">问题与风险（可选）</div>
-              <textarea value={risk} onChange={e => setRisk(e.target.value)} rows={2} className={ta} placeholder={'第三方接口不稳定，已联系供应商'} />
+              <div className="text-white/40 text-xs mb-1">Issues & risks (optional)</div>
+              <textarea value={risk} onChange={e => setRisk(e.target.value)} rows={2} className={ta} placeholder={'Third-party API is unstable; contacted the vendor'} />
             </div>
             <div>
-              <div className="text-white/40 text-xs mb-1">汇报人（可选）</div>
-              <input value={name} onChange={e => setName(e.target.value)} className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/30 text-sm" placeholder="张三 · 研发部" />
+              <div className="text-white/40 text-xs mb-1">Report author (optional)</div>
+              <input value={name} onChange={e => setName(e.target.value)} className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/30 text-sm" placeholder="Jane Doe · Engineering" />
             </div>
           </div>
-          <button onClick={generate} className="w-full py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-bold rounded-xl hover:opacity-90">⚡ 生成周报</button>
+          <button onClick={generate} className="w-full py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-bold rounded-xl hover:opacity-90">⚡ Generate Report</button>
         </div>
 
         {result && (
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">
             <div className="flex justify-between items-center mb-3">
-              <span className="text-white font-bold">✅ 周报草稿</span>
-              <button onClick={copy} className={`px-4 py-1.5 rounded-lg text-sm font-medium ${copied ? 'bg-green-500 text-white' : 'bg-emerald-500 text-white hover:bg-emerald-600'}`}>{copied ? '✓ 已复制' : '📋 复制'}</button>
+              <span className="text-white font-bold">✅ Report Draft</span>
+              <button onClick={copy} className={`px-4 py-1.5 rounded-lg text-sm font-medium ${copied ? 'bg-green-500 text-white' : 'bg-emerald-500 text-white hover:bg-emerald-600'}`}>{copied ? '✓ Copied' : '📋 Copy'}</button>
             </div>
             <pre className="whitespace-pre-wrap text-white/80 text-sm bg-black/30 rounded-xl p-4 leading-relaxed">{result}</pre>
-            <p className="text-white/30 text-xs mt-3">建议补充具体数据/成果后提交</p>
+            <p className="text-white/30 text-xs mt-3">Add specific metrics and results before submitting</p>
           </div>
         )}
 
         <AdBanner className="mb-6" />
-        <div className="mb-6"><ShareButtons title="AI周报生成器 - 一键生成工作周报" url="/weekly-report" /></div>
+        <div className="mb-6"><ShareButtons title="AI Weekly Report Generator - Work Reports in One Click" url="/weekly-report" /></div>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6 text-white/60 text-sm leading-relaxed">
-          <h2 className="text-white font-bold mb-2">写好周报的小技巧</h2>
-          <p>用「<strong className="text-white/80">成果 + 数据 + 价值</strong>」描述工作，而不是罗列动作。比如把"做了优化"写成"首页加载提速 30%，跳出率下降 5%"。下周计划要可衡量，问题风险附上你的应对思路。</p>
+          <h2 className="text-white font-bold mb-2">Tips for a great weekly report</h2>
+          <p>Describe your work as <strong className="text-white/80">results + metrics + impact</strong>, not a list of activities. For example, turn "did some optimization" into "cut homepage load time by 30% and bounce rate by 5%". Make next week's plan measurable, and pair every issue or risk with your mitigation plan.</p>
         </div>
 
         <RelatedTools category="weekly-report" />

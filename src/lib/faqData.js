@@ -1,41 +1,41 @@
 export const homePageFAQs = [
   {
-    question: 'AI观察是什么网站？',
-    answer: 'AI观察是一个聚焦人工智能的资讯与工具平台，覆盖大模型动态、AI 工具教程、AI 财经与投资资讯，并提供 AI 互动体验，帮助你在 AI 时代保持领先。'
+    question: 'What is AIWatcher?',
+    answer: 'AIWatcher is a platform focused on artificial intelligence: AI news, tool guides, AI finance and investing insights, plus interactive AI experiences to help you stay ahead in the AI era.'
   },
   {
-    question: 'AI观察提供哪些内容？',
-    answer: '包括 AI 工具导航与教程（Claude、DeepSeek、Coze 等）、提示词库、大模型排行榜、AI 财经与概念股动态、AI 科技资讯，以及 AI 替代指数测试、图灵测试、AI 井字棋等互动体验。'
+    question: 'What does AIWatcher offer?',
+    answer: 'AI tool directory and guides (Claude, DeepSeek, Coze and more), a prompt library and generator, an LLM leaderboard, AI finance and stock insights, AI tech news, and interactive experiences like the AI Replacement Index quiz, Turing Test and AI Tic-Tac-Toe.'
   },
   {
-    question: 'AI观察的资讯来源有哪些？',
-    answer: '资讯板块聚合 AI 与主流科技媒体的最新报道，聚焦大模型、AI 应用与 AI 财经，每日更新。内容仅供参考。'
+    question: 'Where does the news come from?',
+    answer: 'The news section aggregates the latest AI and tech coverage, focused on LLMs, AI applications and AI finance, updated daily. Content is for reference only.'
   },
   {
-    question: 'AI 财经和股票预测可信吗？',
-    answer: 'AI 财经与概念股预测仅供娱乐和参考，不构成任何投资建议。股市有风险，投资需谨慎，请独立判断并咨询专业意见。'
+    question: 'Are the AI finance and stock predictions reliable?',
+    answer: 'AI finance and stock predictions are for entertainment and reference only and are not investment advice. Markets carry risk; do your own research and consult a licensed professional.'
   },
   {
-    question: 'AI 互动体验怎么玩？',
-    answer: 'AI 替代指数测试通过几道题评估你的工作受 AI 影响的程度；图灵测试让你分辨 AI 与人类的表达；AI 井字棋挑战极小极大算法的不可战胜 AI。均为趣味互动，结果仅供娱乐。'
+    question: 'How do the interactive experiences work?',
+    answer: 'The AI Replacement Index quiz estimates how exposed your job is to AI; the Turing Test challenges you to tell AI from human writing; AI Tic-Tac-Toe pits you against an unbeatable minimax AI. All are for fun.'
   },
   {
-    question: '网站需要注册吗？',
-    answer: '不需要！AI观察的所有内容和互动均免费使用，无需注册账号，直接访问即可。'
+    question: 'Do I need to sign up?',
+    answer: 'No. All content and tools on AIWatcher are free to use with no account required.'
   }
 ]
 
 export const stockFAQs = [
   {
-    question: 'AI 概念股预测准确吗？',
-    answer: '本站的 AI 概念股预测仅供娱乐和参考，不构成任何投资建议。股市有风险，投资需谨慎。'
+    question: 'Are the AI stock predictions accurate?',
+    answer: 'The AI stock predictions on this site are for entertainment and reference only and are not investment advice. Markets carry risk; invest carefully.'
   },
   {
-    question: '什么是 AI 概念股？',
-    answer: 'AI 概念股通常指业务与人工智能相关的上市公司，如算力芯片、大模型、AI 应用、数据中心等方向。概念划分仅供参考，不代表投资建议。'
+    question: 'What are AI stocks?',
+    answer: 'AI stocks are listed companies whose business relates to artificial intelligence, such as AI chips, LLMs, AI applications and data centers. This categorization is for reference only, not investment advice.'
   },
   {
-    question: '投资 AI 相关股票要注意什么？',
-    answer: 'AI 行业变化快、估值波动大，请充分了解公司基本面与风险，独立判断，必要时咨询持牌专业机构。本站内容不构成投资建议。'
+    question: 'What should I watch when investing in AI stocks?',
+    answer: 'The AI industry moves fast and valuations are volatile. Understand the fundamentals and risks, judge independently, and consult a licensed professional when needed. Nothing here is investment advice.'
   }
 ]

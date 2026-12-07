@@ -2,34 +2,34 @@ import RelatedTools from '../../components/RelatedTools'
 import { AdBanner } from '../../components/Ads'
 
 export const metadata = {
-  title: '编程模型排行榜 2026 - AI大模型编程能力对比 | AI观察',
-  description: '2026年最新编程模型排行榜，涵盖Claude、GPT-5、 Gemini、Qwen、GLM等AI模型的编程能力评分。国产模型智谱GLM、阿里通义Qwen、月之暗面Kimi、MiniMax表现亮眼。',
+  title: 'LLM Coding Leaderboard 2026 - AI Model Comparison | AIWatcher',
+  description: 'The 2026 LLM coding leaderboard: coding scores for Claude, GPT-5, Gemini, Qwen, GLM and more, including Zhipu GLM, Alibaba Qwen, Moonshot Kimi and MiniMax.',
   keywords: [
-    '编程模型排行榜',
-    'AI编程模型',
-    'Claude编程',
-    'GPT编程能力',
-    'AI代码生成',
-    '大模型对比',
-    '编程模型评测',
-    '国产AI模型',
-    'Qwen编程',
-    'GLM编程',
-    'Kimi编程',
-    'AI大模型排行',
-    '2026 AI模型',
+    'LLM Coding Leaderboard',
+    'AI coding models',
+    'Claude coding',
+    'GPT coding',
+    'AI code generation',
+    'LLM comparison',
+    'coding model benchmark',
+    'Chinese AI models',
+    'Qwen coding',
+    'GLM coding',
+    'Kimi coding',
+    'LLM ranking',
+    '2026 AI models',
     'Claude Opus',
     'GPT-5',
-    'Gemini编程',
-    'AI coder排名',
-    '编程AI评测',
+    'Gemini coding',
+    'AI coder ranking',
+    'coding AI benchmark',
     'Arena AI',
     'LMArena',
-    'MiniMax编程',
+    'MiniMax coding',
   ],
-  authors: [{ name: 'AI观察' }],
-  creator: 'AI观察',
-  publisher: 'AI观察',
+  authors: [{ name: 'AIWatcher' }],
+  creator: 'AIWatcher',
+  publisher: 'AIWatcher',
   metadataBase: new URL('https://www.zkwatcher.top'),
   alternates: {
     canonical: 'https://www.zkwatcher.top/llm-leaderboard',
@@ -43,20 +43,20 @@ export const metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.zkwatcher.top/llm-leaderboard',
-    siteName: 'AI观察',
-    title: '编程模型排行榜 2026 - AI大模型编程能力对比',
-    description: '2026年最新编程模型排行榜，国产模型智谱GLM、阿里通义Qwen、月之暗面Kimi表现亮眼。',
+    siteName: 'AIWatcher',
+    title: 'LLM Coding Leaderboard 2026 - AI Coding Model Comparison',
+    description: 'The 2026 LLM coding leaderboard, featuring Zhipu GLM, Alibaba Qwen and Moonshot Kimi.',
     images: [{
       url: 'https://www.zkwatcher.top/og-image.png',
       width: 1200,
       height: 630,
-      alt: '编程模型排行榜 2026',
+      alt: 'LLM Coding Leaderboard 2026',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '编程模型排行榜 2026 - AI大模型编程能力对比',
-    description: '2026年最新编程模型排行榜，国产模型智谱GLM、阿里通义Qwen表现亮眼。',
+    title: 'LLM Coding Leaderboard 2026 - AI Coding Model Comparison',
+    description: 'The 2026 LLM coding leaderboard, featuring Zhipu GLM and Alibaba Qwen.',
     images: ['https://www.zkwatcher.top/og-image.png'],
   },
   robots: {
@@ -85,23 +85,23 @@ export const metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: '编程模型排行榜 2026',
-  description: '2026年最新编程模型排行榜，AI大模型编程能力对比',
+  name: 'LLM Coding Leaderboard 2026',
+  description: 'The 2026 LLM coding leaderboard — AI coding capability comparison',
   url: 'https://www.zkwatcher.top/llm-leaderboard',
   inLanguage: 'zh-CN',
   isPartOf: {
     '@type': 'WebSite',
-    name: 'AI观察',
+    name: 'AIWatcher',
     url: 'https://www.zkwatcher.top',
   },
   about: {
     '@type': 'Thing',
-    name: 'AI编程模型评测',
-    description: 'Arena AI Leaderboard 编程模型排行榜',
+    name: 'AI Coding Model Benchmark',
+    description: 'Arena AI Leaderboard LLM Coding Leaderboard',
   },
   mainEntity: {
     '@type': 'ItemList',
-    name: '编程模型排行榜 Top 30',
+    name: 'LLM Coding Leaderboard Top 30',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'claude-opus-4-6-thinking', url: 'https://www.zkwatcher.top/llm-leaderboard#model-1' },
       { '@type': 'ListItem', position: 2, name: 'claude-opus-4-6', url: 'https://www.zkwatcher.top/llm-leaderboard#model-2' },
@@ -111,14 +111,14 @@ const jsonLd = {
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://www.zkwatcher.top' },
-      { '@type': 'ListItem', position: 2, name: 'AI工具', item: 'https://www.zkwatcher.top/ai' },
-      { '@type': 'ListItem', position: 3, name: '编程模型排行榜', item: 'https://www.zkwatcher.top/llm-leaderboard' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.zkwatcher.top' },
+      { '@type': 'ListItem', position: 2, name: 'AI Tools', item: 'https://www.zkwatcher.top/ai' },
+      { '@type': 'ListItem', position: 3, name: 'LLM Coding Leaderboard', item: 'https://www.zkwatcher.top/llm-leaderboard' },
     ],
   },
 }
 
-// 编程模型排行榜数据 - 来源: Arena AI (2026年4月1日)
+// LLM Coding Leaderboard数据 - 来源: Arena AI (2026年4月1日)
 const models = [
   {
     rank: 1,
@@ -129,7 +129,7 @@ const models = [
     price: '$5/$25',
     context: '1M',
     isDomestic: false,
-    description: 'Claude Opus 4.6 思考版，Anthropic最强编程模型，专为复杂代码推理设计，在代码生成、调试和架构设计方面表现卓越。',
+    description: 'Claude Opus 4.6 (thinking): Anthropic’s strongest coding model, built for complex code reasoning — excellent at generation, debugging and architecture.',
   },
   {
     rank: 2,
@@ -140,7 +140,7 @@ const models = [
     price: '$5/$25',
     context: '1M',
     isDomestic: false,
-    description: 'Claude Opus 4.6，Anthropic旗舰模型，能理解复杂代码库、生成高质量代码、修复bug并提供优化建议。',
+    description: 'Claude Opus 4.6: Anthropic’s flagship — understands complex codebases, generates high-quality code, fixes bugs and suggests optimizations.',
   },
   {
     rank: 3,
@@ -151,7 +151,7 @@ const models = [
     price: '$3/$15',
     context: '1M',
     isDomestic: false,
-    description: 'Claude Sonnet 4.6，高性价比编程模型，性能接近 Opus，价格更亲民，是很多开发者的首选。',
+    description: 'Claude Sonnet 4.6: great value coding model, near-Opus performance at a friendlier price — a favorite among developers.',
   },
   {
     rank: 4,
@@ -162,7 +162,7 @@ const models = [
     price: '$5/$25',
     context: '200K',
     isDomestic: false,
-    description: 'Claude Opus 4.5 思考版，专注深度代码推理，适合需要复杂分析和多轮思考的编程任务。',
+    description: 'Claude Opus 4.5 (thinking): focused on deep code reasoning, ideal for tasks needing complex analysis and multi-step thought.',
   },
   {
     rank: 5,
@@ -173,7 +173,7 @@ const models = [
     price: '$5/$25',
     context: '200K',
     isDomestic: false,
-    description: 'Claude Opus 4.5，20万token上下文处理大型代码文件，适合大型项目的代码重构和迁移。',
+    description: 'Claude Opus 4.5: 200K-token context handles large code files — well suited to refactoring and migrating big projects.',
   },
   {
     rank: 6,
@@ -184,7 +184,7 @@ const models = [
     price: 'N/A',
     context: 'N/A',
     isDomestic: false,
-    description: 'GPT-5.4 High，OpenAI最新高端编程模型，代码生成和理解有显著提升，特别擅长复杂逻辑推理。',
+    description: 'GPT-5.4 High: OpenAI’s latest premium coding model, with markedly better code generation and understanding, especially complex logic.',
   },
   {
     rank: 7,
@@ -195,40 +195,40 @@ const models = [
     price: '$2/$12',
     context: '1M',
     isDomestic: false,
-    description: 'Gemini 3.1 Pro，Google最强编程模型，支持超长上下文处理，与Google生态系统集成良好。',
+    description: 'Gemini 3.1 Pro: Google’s strongest coding model, with very long context and tight Google-ecosystem integration.',
   },
   {
     rank: 8,
     name: 'qwen3.6-plus-preview',
-    provider: '阿里云',
+    provider: 'Alibaba Cloud',
     score: 1454,
     votes: 1125,
     price: 'N/A',
     context: 'N/A',
     isDomestic: true,
-    description: '通义千问Qwen 3.6，国产之光！阿里云推出的旗舰编程模型，在复杂代码理解和生成方面表现惊人，逼近顶级闭源模型。',
+    description: 'Qwen 3.6: Alibaba Cloud’s flagship coding model — impressive at complex code understanding and generation, approaching top closed models.',
   },
   {
     rank: 9,
     name: 'glm-5',
-    provider: '智谱AI',
+    provider: 'Zhipu AI',
     score: 1441,
     votes: 4536,
     price: '$1/$3.20',
     context: '202.8K',
     isDomestic: true,
-    description: '智谱GLM-5，国产大模型领军者！由清华大学技术团队打造，在代码补全和bug修复方面表现优异，中文编程场景尤为出色。',
+    description: 'GLM-5: Zhipu’s leading LLM, built by a Tsinghua-affiliated team — strong at code completion and bug fixing, especially in Chinese contexts.',
   },
   {
     rank: 10,
     name: 'glm-4.7',
-    provider: '智谱AI',
+    provider: 'Zhipu AI',
     score: 1439,
     votes: 4876,
     price: '$0.39/$1.75',
     context: '202.8K',
     isDomestic: true,
-    description: '智谱GLM-4.7，高性价比国产编程模型，价格亲民性能强劲，特别适合国内开发者使用。',
+    description: 'GLM-4.7: Zhipu’s value coding model — affordable yet capable, a solid pick for budget-conscious developers.',
   },
   {
     rank: 11,
@@ -239,7 +239,7 @@ const models = [
     price: '$2/$12',
     context: '1M',
     isDomestic: false,
-    description: 'Gemini 3 Pro，Google主力编程模型，拥有百万token上下文，在大型项目代码分析方面优势明显。',
+    description: 'Gemini 3 Pro: Google’s workhorse coding model with a million-token context — strong on large-project code analysis.',
   },
   {
     rank: 12,
@@ -250,29 +250,29 @@ const models = [
     price: '$0.50/$3',
     context: '1M',
     isDomestic: false,
-    description: 'Gemini 3 Flash，轻量快速版Google编程模型，适合日常代码补全和简单编程任务。',
+    description: 'Gemini 3 Flash: Google’s lightweight, fast coding model — good for everyday completion and simple tasks.',
   },
   {
     rank: 13,
     name: 'mimo-v2-pro',
-    provider: '小米',
+    provider: 'Xiaomi',
     score: 1433,
     votes: 2903,
     price: '$1/$3',
     context: '1M',
     isDomestic: true,
-    description: '小米MIMO V2，国产手机厂商推出的编程模型！小米AI实验室打造，在移动端代码开发方面有独特优势。',
+    description: 'Xiaomi MIMO V2: a coding model from Xiaomi’s AI lab, with unique strengths in mobile-side code development.',
   },
   {
     rank: 14,
     name: 'kimi-k2.5-thinking',
-    provider: '月之暗面',
+    provider: 'Moonshot AI',
     score: 1429,
     votes: 6694,
     price: '$0.60/$3',
     context: 'N/A',
     isDomestic: true,
-    description: '月之暗面Kimi K2.5思考版，国产明星创业公司产品！支持超长上下文，在代码理解和推理方面表现出色。',
+    description: 'Kimi K2.5 (thinking): Moonshot AI’s model with very long context — strong at code understanding and reasoning.',
   },
   {
     rank: 15,
@@ -283,7 +283,7 @@ const models = [
     price: '$0.30/$1.20',
     context: '204.8K',
     isDomestic: true,
-    description: 'MiniMax M2.7，国产高性价比编程模型！价格极低性能却不俗，适合预算有限的创业团队和个人开发者。',
+    description: 'MiniMax M2.7: a high-value coding model — very low price with solid performance, great for startups and solo devs on a budget.',
   },
   {
     rank: 16,
@@ -294,18 +294,18 @@ const models = [
     price: 'N/A',
     context: 'N/A',
     isDomestic: false,
-    description: 'GPT-5.4 Medium，OpenAI中端编程模型，在代码生成质量和使用成本之间取得平衡。',
+    description: 'GPT-5.4 Medium: OpenAI’s mid-tier coding model, balancing code quality and cost.',
   },
   {
     rank: 17,
     name: 'kimi-k2.5-instant',
-    provider: '月之暗面',
+    provider: 'Moonshot AI',
     score: 1408,
     votes: 3610,
     price: '$0.38/$1.91',
     context: '262.1K',
     isDomestic: true,
-    description: 'Kimi K2.5 极速版，月之暗面快速响应编程模型，适合日常代码补全和简单问答场景。',
+    description: 'Kimi K2.5 (fast): Moonshot AI’s quick-response coding model — good for everyday completion and simple Q&A.',
   },
   {
     rank: 18,
@@ -316,7 +316,7 @@ const models = [
     price: '$1.75/$14',
     context: '400K',
     isDomestic: false,
-    description: 'GPT-5.3 Codex，OpenAI专业编程模型，400K上下文适合处理中型代码项目。',
+    description: 'GPT-5.3 Codex: OpenAI’s dedicated coding model; 400K context suits mid-sized code projects.',
   },
   {
     rank: 19,
@@ -327,7 +327,7 @@ const models = [
     price: '$1.75/$14',
     context: '400K',
     isDomestic: false,
-    description: 'GPT-5.2，OpenAI主流编程模型，各方面表现均衡，适合各类开发场景。',
+    description: 'GPT-5.2: OpenAI’s mainstream coding model — well rounded across development scenarios.',
   },
   {
     rank: 20,
@@ -338,7 +338,7 @@ const models = [
     price: '$0.12/$1',
     context: '196.6K',
     isDomestic: true,
-    description: 'MiniMax M2.5，超低价国产模型！每百万token仅需$0.12，适合预算紧张但需要稳定编程辅助的开发者。',
+    description: 'MiniMax M2.5: ultra-low-cost model at just $0.12 per million tokens — for developers who need reliable coding help on a tight budget.',
   },
   {
     rank: 21,
@@ -349,7 +349,7 @@ const models = [
     price: '$1.25/$10',
     context: '400K',
     isDomestic: false,
-    description: 'GPT-5 Medium，OpenAI中端主力，在代码补全和简单编程任务上表现稳定。',
+    description: 'GPT-5 Medium: OpenAI’s mid-tier workhorse, steady at code completion and simple tasks.',
   },
   {
     rank: 22,
@@ -360,7 +360,7 @@ const models = [
     price: '$0.27/$0.95',
     context: '196.6K',
     isDomestic: true,
-    description: 'MiniMax M2.1 预览版，国产口碑模型！高投票量说明用户认可度高，是个人开发者的省钱之选。',
+    description: 'MiniMax M2.1 (preview): a well-liked value model — high vote counts signal strong user approval; a budget pick for solo devs.',
   },
   {
     rank: 23,
@@ -371,7 +371,7 @@ const models = [
     price: '$0.50/$3',
     context: '1M',
     isDomestic: false,
-    description: 'Gemini 3 Flash 思考版，Google轻量级推理模型，适合需要简单思考的编程任务。',
+    description: 'Gemini 3 Flash (thinking): Google’s lightweight reasoning model — suited to coding tasks that need a bit of thought.',
   },
   {
     rank: 24,
@@ -382,7 +382,7 @@ const models = [
     price: '$1.25/$10',
     context: '400K',
     isDomestic: false,
-    description: 'GPT-5.1 Medium，OpenAI成熟稳定版本，经过多次迭代优化，编程能力可靠。',
+    description: 'GPT-5.1 Medium: OpenAI’s mature, stable release, refined over many iterations — reliable coding ability.',
   },
   {
     rank: 25,
@@ -393,18 +393,18 @@ const models = [
     price: '$3/$15',
     context: '200K',
     isDomestic: false,
-    description: 'Claude Sonnet 4.5 思考版，性价比较高的Claude编程模型，适合需要深度思考的复杂代码任务。',
+    description: 'Claude Sonnet 4.5 (thinking): a value Claude coding model for complex tasks that need deep reasoning.',
   },
   {
     rank: 26,
     name: 'qwen3.5-397b-a17b',
-    provider: '阿里云',
+    provider: 'Alibaba Cloud',
     score: 1386,
     votes: 5559,
     price: '$0.39/$2.34',
     context: '262.1K',
     isDomestic: true,
-    description: '通义千问Qwen 3.5超大杯！3970亿参数国产巨无霸，阿里云开源力作，在编程能力上表现优异。',
+    description: 'Qwen 3.5 (max): a 397B-parameter open-source giant from Alibaba Cloud — excellent coding ability.',
   },
   {
     rank: 27,
@@ -415,7 +415,7 @@ const models = [
     price: '$3/$15',
     context: '200K',
     isDomestic: false,
-    description: 'Claude Sonnet 4.5，Anthropic最受欢迎的编程模型，投票量最高说明用户使用最广泛。',
+    description: 'Claude Sonnet 4.5: Anthropic’s most popular coding model — the highest vote count reflects the widest usage.',
   },
   {
     rank: 28,
@@ -426,7 +426,7 @@ const models = [
     price: '$2/$6',
     context: '2M',
     isDomestic: false,
-    description: 'Grok 4.20，马斯克xAI推出的编程模型，拥有200万token超大上下文，擅长复杂代码分析。',
+    description: 'Grok 4.20: xAI’s coding model with a 2M-token context — strong at complex code analysis.',
   },
   {
     rank: 29,
@@ -437,7 +437,7 @@ const models = [
     price: '$0.75/$4.50',
     context: '400K',
     isDomestic: false,
-    description: 'GPT-5.4 Mini High，OpenAI轻量级高端模型，性价比不错，适合日常编程辅助。',
+    description: 'GPT-5.4 Mini High: OpenAI’s lightweight premium model — good value for everyday coding assistance.',
   },
   {
     rank: 30,
@@ -448,7 +448,7 @@ const models = [
     price: '$15/$75',
     context: '200K',
     isDomestic: false,
-    description: 'Claude Opus 4.1，早期旗舰版本，虽然价格较高但编程能力依然强劲。',
+    description: 'Claude Opus 4.1: an earlier flagship — pricier, but still strong at coding.',
   },
 ]
 
@@ -467,25 +467,25 @@ export default function LLMLeaderboardPage() {
         {/* 头部 */}
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-5xl font-black text-white mb-4">
-            编程模型排行榜
+            LLM Coding Leaderboard
             <span className="text-blue-400 ml-2">2026</span>
           </h1>
           <p className="text-white/60 text-lg mb-2">
-            AI 大模型编程能力真实评测
+            Real-world AI coding capability benchmark
           </p>
           <p className="text-white/40 text-sm">
-            数据来源: Arena AI Leaderboard · 224,709 票 · 59 个模型
+            Source: Arena AI Leaderboard · 224,709 votes · 59 models
           </p>
           <p className="text-white/30 text-xs mt-1">
-            更新日期: 2026年4月1日
+            Updated: April 1, 2026
           </p>
         </header>
 
-        {/* 国产模型亮点 */}
+        {/* ChineseModel亮点 */}
         <div className="bg-gradient-to-r from-red-600/20 via-orange-500/20 to-yellow-500/20 rounded-2xl p-6 mb-8 border border-red-500/30">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
             <span className="text-2xl">🇨🇳</span>
-            国产模型崛起！Top 30 占 {domesticModels.length} 席
+            Chinese models are rising! They hold {domesticModels.length} of the Top 30 spots
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
             {domesticModels.slice(0, 8).map((model) => (
@@ -509,17 +509,17 @@ export default function LLMLeaderboardPage() {
 
         {/* 说明卡片 */}
         <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-8 border border-white/10">
-          <h2 className="text-white font-bold text-lg mb-3">📊 Arena AI 排行榜说明</h2>
+          <h2 className="text-white font-bold text-lg mb-3">📊 About the Arena AI Leaderboard</h2>
           <p className="text-white/70 leading-relaxed mb-3">
-            Arena AI 是一个独立的 AI 模型对比平台，开发者通过<strong className="text-white">匿名投票</strong>选出两个 AI 回答中更好的一个。
-            排行榜根据 <strong className="text-white">ELO 评分系统</strong>计算，反映模型在真实编程任务中的表现。分数越高代表编程能力越强。
+            Arena AI is an independent model-comparison platform where developers pick the better of two AI answers via<strong className="text-white">blind voting</strong>.
+            Rankings use an <strong className="text-white">ELO rating system</strong>, reflecting real coding performance. Higher score = stronger coding ability.
           </p>
           <div className="flex flex-wrap gap-2">
             <span className="text-xs px-3 py-1 bg-red-500/30 text-red-300 rounded-full">
-              🇨🇳 国产模型
+              🇨🇳 Chinese models
             </span>
             <span className="text-xs px-3 py-1 bg-white/20 text-white/70 rounded-full">
-              🌍 国际模型
+              🌍 International models
             </span>
           </div>
         </div>
@@ -530,12 +530,12 @@ export default function LLMLeaderboardPage() {
             <table className="w-full">
               <thead>
                 <tr className="bg-white/10 border-b border-white/10">
-                  <th className="text-left py-4 px-4 text-white/80 font-semibold">排名</th>
-                  <th className="text-left py-4 px-4 text-white/80 font-semibold">模型</th>
-                  <th className="text-left py-4 px-4 text-white/80 font-semibold hidden md:table-cell">提供商</th>
-                  <th className="text-right py-4 px-4 text-white/80 font-semibold">评分</th>
-                  <th className="text-right py-4 px-4 text-white/80 font-semibold hidden sm:table-cell">投票</th>
-                  <th className="text-right py-4 px-4 text-white/80 font-semibold hidden lg:table-cell">价格</th>
+                  <th className="text-left py-4 px-4 text-white/80 font-semibold">Rank</th>
+                  <th className="text-left py-4 px-4 text-white/80 font-semibold">Model</th>
+                  <th className="text-left py-4 px-4 text-white/80 font-semibold hidden md:table-cell">Provider</th>
+                  <th className="text-right py-4 px-4 text-white/80 font-semibold">Score</th>
+                  <th className="text-right py-4 px-4 text-white/80 font-semibold hidden sm:table-cell">Votes</th>
+                  <th className="text-right py-4 px-4 text-white/80 font-semibold hidden lg:table-cell">Price</th>
                 </tr>
               </thead>
               <tbody>
@@ -569,7 +569,7 @@ export default function LLMLeaderboardPage() {
                         {model.name}
                         {model.isDomestic && (
                           <span className="text-xs px-2 py-0.5 bg-red-500/30 text-red-300 rounded-full border border-red-500/50">
-                            国产
+                            Chinese
                           </span>
                         )}
                       </div>
@@ -595,15 +595,15 @@ export default function LLMLeaderboardPage() {
           </div>
         </div>
 
-        {/* 模型详细介绍 - 国产优先 */}
+        {/* Model详细介绍 - Chinese优先 */}
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-white mb-6 text-center">
-            🏆 顶尖编程模型详解
+            🏆 Top Coding Models in Detail
           </h2>
 
-          {/* 国产模型 */}
+          {/* ChineseModel */}
           <h3 className="text-lg font-bold text-red-400 mb-4 flex items-center gap-2">
-            <span>🇨🇳</span> 国产模型
+            <span>🇨🇳</span> ChineseModel
           </h3>
           <div className="space-y-4 mb-8">
             {domesticModels.map((model) => (
@@ -619,13 +619,13 @@ export default function LLMLeaderboardPage() {
                     <h3 className="text-xl font-bold text-white mb-1">
                       {model.name}
                       <span className="text-red-400 text-sm ml-2">({model.provider})</span>
-                      <span className="ml-2 text-xs px-2 py-0.5 bg-red-500/30 text-red-300 rounded-full">国产</span>
+                      <span className="ml-2 text-xs px-2 py-0.5 bg-red-500/30 text-red-300 rounded-full">Chinese</span>
                     </h3>
                     <p className="text-blue-400 text-sm mb-2">
-                      评分: {model.score} 分
-                      {model.votes && ` · ${model.votes.toLocaleString()} 票`}
+                      Score: {model.score} 
+                      {model.votes && ` · ${model.votes.toLocaleString()} votes`}
                       {model.price !== 'N/A' && ` · ${model.price}/M tokens`}
-                      {model.context !== 'N/A' && ` · ${model.context} 上下文`}
+                      {model.context !== 'N/A' && ` · ${model.context} context`}
                     </p>
                     <p className="text-white/70 leading-relaxed">{model.description}</p>
                   </div>
@@ -634,9 +634,9 @@ export default function LLMLeaderboardPage() {
             ))}
           </div>
 
-          {/* 国际模型 */}
+          {/* 国际Model */}
           <h3 className="text-lg font-bold text-blue-400 mb-4 flex items-center gap-2">
-            <span>🌍</span> 国际模型
+            <span>🌍</span> 国际Model
           </h3>
           <div className="space-y-4">
             {internationalModels.map((model) => (
@@ -664,10 +664,10 @@ export default function LLMLeaderboardPage() {
                       <span className="text-white/40 text-sm ml-2">({model.provider})</span>
                     </h3>
                     <p className="text-blue-400 text-sm mb-2">
-                      评分: {model.score} 分
-                      {model.votes && ` · ${model.votes.toLocaleString()} 票`}
+                      Score: {model.score} 
+                      {model.votes && ` · ${model.votes.toLocaleString()} votes`}
                       {model.price !== 'N/A' && ` · ${model.price}/M tokens`}
-                      {model.context !== 'N/A' && ` · ${model.context} 上下文`}
+                      {model.context !== 'N/A' && ` · ${model.context} context`}
                     </p>
                     <p className="text-white/70 leading-relaxed">{model.description}</p>
                   </div>
@@ -679,24 +679,24 @@ export default function LLMLeaderboardPage() {
 
         {/* 选购建议 */}
         <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-2xl p-6 mb-8 border border-blue-500/20">
-          <h2 className="text-xl font-bold text-white mb-4">💡 如何选择编程模型？</h2>
+          <h2 className="text-xl font-bold text-white mb-4">💡 如何选择编程Model？</h2>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="bg-white/5 rounded-xl p-4">
-              <h3 className="text-white font-semibold mb-2">🤑 预算优先</h3>
+              <h3 className="text-white font-semibold mb-2">🤑 Budget first</h3>
               <p className="text-white/60 text-sm">
-                国产模型如 MiniMax M2.5 ($0.12/$1)、GLM-4.7 ($0.39/$1.75) 性价比最高，适合个人开发者和创业团队。
+                ChineseModel如 MiniMax M2.5 ($0.12/$1)、GLM-4.7 ($0.39/$1.75) 性价比最高，适合个人开发者和创业团队。
               </p>
             </div>
             <div className="bg-white/5 rounded-xl p-4">
-              <h3 className="text-white font-semibold mb-2">🚀 性能优先</h3>
+              <h3 className="text-white font-semibold mb-2">🚀 Performance first</h3>
               <p className="text-white/60 text-sm">
-                Claude Opus 4.6 系列在编程能力上表现最佳，适合处理复杂的企业级代码库和关键业务系统。
+                The Claude Opus 4.6 line leads on coding — best for complex enterprise codebases and mission-critical systems.
               </p>
             </div>
             <div className="bg-white/5 rounded-xl p-4">
-              <h3 className="text-white font-semibold mb-2">🇨🇳 国产偏好</h3>
+              <h3 className="text-white font-semibold mb-2">🇨🇳 Chinese偏好</h3>
               <p className="text-white/60 text-sm">
-                智谱GLM、阿里Qwen、月之暗面Kimi 对中文语境理解更好，代码注释和文档生成更符合国内习惯。
+                智谱GLM、阿里Qwen、Moonshot AIKimi 对中文语境理解更好，代码注释和文档生成更符合国内习惯。
               </p>
             </div>
           </div>
@@ -710,10 +710,10 @@ export default function LLMLeaderboardPage() {
         <footer className="mt-12 text-center">
           <div className="flex justify-center gap-4 mb-2">
             <a href="/nav" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-              ← 导航页
+              ← All tools
             </a>
             <a href="/" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-              ← 首页
+              ← Home
             </a>
           </div>
         </footer>

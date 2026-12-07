@@ -1,7 +1,7 @@
 export const metadata = {
-  title: 'Perplexity替代 - 2026年AI搜索引擎推荐',
-  description: 'Perplexity AI搜索工具类似产品推荐，国内可用的AI搜索引擎对比，DeepSeek、秘塔AI、Kimi等替代品介绍。',
-  keywords: ['Perplexity', 'AI搜索', 'Perplexity替代', '秘塔AI', 'Kimi', 'AI搜索引擎'],
+  title: 'Perplexity AI Guide - Best AI Search Engines in 2026',
+  description: 'Perplexity AI alternatives and comparisons: AI search engines accessible in China, including DeepSeek, Metaso AI, and Kimi.',
+  keywords: ['Perplexity', 'AI search', 'Perplexity alternatives', 'Metaso AI', 'Kimi', 'AI search engine'],
 }
 
 import Link from 'next/link'
@@ -9,19 +9,19 @@ import { AdBanner } from '../../../components/Ads'
 
 export default function PerplexityPage() {
   const alternatives = [
-    { name: '秘塔AI搜索', url: 'https://metaso.cn', desc: '国内可用的AI搜索引擎', hot: true },
-    { name: 'Kimi', url: 'https://kimi.moonshot.cn', desc: '月之暗面推出的AI助手', hot: true },
-    { name: 'DeepSeek', url: 'https://www.deepseek.com', desc: '国产开源大模型，代码能力强', hot: true },
-    { name: '天工AI', url: 'https://www.tiangong.cn', desc: '昆仑万维推出的AI搜索', hot: false },
-    { name: '360AI搜索', url: 'https://ai.360.cn', desc: '360推出的AI搜索引擎', hot: false },
-    { name: 'iAsk AI', url: 'https://iask.ai', desc: '免费AI搜索引擎', hot: false },
+    { name: 'Metaso AI Search', url: 'https://metaso.cn', desc: 'AI search engine accessible in China', hot: true },
+    { name: 'Kimi', url: 'https://kimi.moonshot.cn', desc: 'AI assistant from Moonshot AI', hot: true },
+    { name: 'DeepSeek', url: 'https://www.deepseek.com', desc: 'Open-source LLM from China with strong coding skills', hot: true },
+    { name: 'Tiangong AI', url: 'https://www.tiangong.cn', desc: 'AI search from Kunlun Tech', hot: false },
+    { name: '360 AI Search', url: 'https://ai.360.cn', desc: 'AI search engine from 360', hot: false },
+    { name: 'iAsk AI', url: 'https://iask.ai', desc: 'Free AI search engine', hot: false },
   ]
 
   const comparisons = [
-    { feature: '中文优化', perplexity: '一般', misuo: '优秀', kimi: '优秀', deepseek: '优秀' },
-    { feature: '免费使用', perplexity: '有限', misuo: '免费', kimi: '免费', deepseek: '开源免费' },
-    { feature: '响应速度', perplexity: '快', misuo: '快', kimi: '快', deepseek: '较快' },
-    { feature: '国内访问', perplexity: '需翻墙', misuo: '直接访问', kimi: '直接访问', deepseek: '直接访问' },
+    { feature: 'Chinese language support', perplexity: 'Average', misuo: 'Excellent', kimi: 'Excellent', deepseek: 'Excellent' },
+    { feature: 'Free usage', perplexity: 'Limited', misuo: 'Free', kimi: 'Free', deepseek: 'Free & open source' },
+    { feature: 'Response speed', perplexity: 'Fast', misuo: 'Fast', kimi: 'Fast', deepseek: 'Fairly fast' },
+    { feature: 'Access from China', perplexity: 'VPN required', misuo: 'Direct access', kimi: 'Direct access', deepseek: 'Direct access' },
   ]
 
   return (
@@ -29,14 +29,14 @@ export default function PerplexityPage() {
       <div className="max-w-4xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            🔍 Perplexity替代推荐
+            🔍 Perplexity AI Guide
           </h1>
-          <p className="text-white/60">国内可用的AI搜索引擎对比</p>
+          <p className="text-white/60">AI search engine comparison and alternatives</p>
         </header>
 
         {/* 热门推荐 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">🔥 热门AI搜索工具</h2>
+          <h2 className="text-xl font-bold text-white mb-4">🔥 Popular AI Search Tools</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {alternatives.map((tool, i) => (
               <a
@@ -60,15 +60,15 @@ export default function PerplexityPage() {
 
         {/* 对比表 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">📊 主流AI搜索工具对比</h2>
+          <h2 className="text-xl font-bold text-white mb-4">📊 AI Search Tool Comparison</h2>
           <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-white/10">
                   <tr>
-                    <th className="text-white/80 px-4 py-3 text-left">功能</th>
+                    <th className="text-white/80 px-4 py-3 text-left">Feature</th>
                     <th className="text-white/80 px-4 py-3 text-center">Perplexity</th>
-                    <th className="text-white/80 px-4 py-3 text-center">秘塔AI</th>
+                    <th className="text-white/80 px-4 py-3 text-center">Metaso AI</th>
                     <th className="text-white/80 px-4 py-3 text-center">Kimi</th>
                     <th className="text-white/80 px-4 py-3 text-center">DeepSeek</th>
                   </tr>
@@ -91,24 +91,24 @@ export default function PerplexityPage() {
 
         {/* 更多工具 */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-white mb-4">💡 为什么选择国产AI搜索</h2>
+          <h2 className="text-xl font-bold text-white mb-4">💡 Why Choose Chinese AI Search Engines</h2>
           <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
             <ul className="space-y-3 text-white/70">
               <li className="flex items-start gap-2">
                 <span className="text-green-400">✓</span>
-                <span>无需翻墙，国内网络直接访问</span>
+                <span>No VPN needed — direct access on Chinese networks</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-green-400">✓</span>
-                <span>中文理解能力更强，搜索结果更准确</span>
+                <span>Stronger Chinese understanding for more accurate results</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-green-400">✓</span>
-                <span>大部分免费使用，性价比高</span>
+                <span>Mostly free to use, great value</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-green-400">✓</span>
-                <span>响应速度快，体验流畅</span>
+                <span>Fast responses and a smooth experience</span>
               </li>
             </ul>
           </div>
@@ -118,7 +118,7 @@ export default function PerplexityPage() {
         <AdBanner className="my-6" />
         <div className="text-center">
           <Link href="/nav" className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors">
-            ← 更多工具
+            ← More Tools
           </Link>
         </div>
       </div>

@@ -9,11 +9,11 @@ const FAMOUS_INVESTORS = [
   // 国际大佬
   {
     id: 'buffett',
-    name: '沃伦·巴菲特',
+    name: 'Warren Buffett',
     nameEn: 'Warren Buffett',
-    company: '伯克hire·哈撒韦',
+    company: 'Berkshire Hathaway',
     symbol: 'BRK.A',
-    desc: '世界最成功的投资家，擅长价值投资',
+    desc: 'The world’s most successful investor; value investing',
     color: 'from-amber-500 to-orange-600',
     emoji: '🎯',
     hasRealData: true,
@@ -21,11 +21,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'cathie-wood',
-    name: '凯瑟琳·伍德',
+    name: 'Cathie Wood',
     nameEn: 'Cathie Wood',
     company: 'ARK Invest',
     symbol: 'ARKK',
-    desc: '专注颠覆性创新科技投资',
+    desc: 'Focused on disruptive innovation tech',
     color: 'from-pink-500 to-rose-600',
     emoji: '🚀',
     hasRealData: true,
@@ -33,11 +33,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'dalio',
-    name: '雷·达里奥',
+    name: 'Ray Dalio',
     nameEn: 'Ray Dalio',
-    company: '桥水基金',
+    company: 'Bridgewater Associates',
     symbol: 'BRIDGEWATER',
-    desc: '全球最大对冲基金创始人',
+    desc: 'Founder of the world’s largest hedge fund',
     color: 'from-blue-500 to-indigo-600',
     emoji: '🌉',
     hasRealData: true,
@@ -45,11 +45,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'soros',
-    name: '乔治·索罗斯',
+    name: 'George Soros',
     nameEn: 'George Soros',
-    company: '索罗斯基金管理',
+    company: 'Soros Fund Management',
     symbol: 'SOROS',
-    desc: '量子基金创始人，宏观投资大师',
+    desc: 'Quantum Fund founder; macro investing master',
     color: 'from-emerald-500 to-teal-600',
     emoji: '💫',
     hasRealData: true,
@@ -57,11 +57,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'ackman',
-    name: '比尔·阿克曼',
+    name: 'Bill Ackman',
     nameEn: 'Bill Ackman',
-    company: '潘兴广场资本',
+    company: 'Pershing Square Capital',
     symbol: 'PERSHING',
-    desc: '知名对冲基金经理，激进维权投资',
+    desc: 'Hedge fund manager; activist investing',
     color: 'from-violet-500 to-purple-600',
     emoji: '🏛️',
     hasRealData: true,
@@ -69,11 +69,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'tudor-jones',
-    name: '保罗·都铎·琼斯',
+    name: 'Paul Tudor Jones',
     nameEn: 'Paul Tudor Jones',
-    company: '都铎投资',
+    company: 'Tudor Investment',
     symbol: 'TUDOR',
-    desc: '宏观交易大师，趋势跟踪策略',
+    desc: 'Macro trader; trend-following strategies',
     color: 'from-yellow-500 to-amber-600',
     emoji: '📊',
     hasRealData: false,
@@ -82,11 +82,11 @@ const FAMOUS_INVESTORS = [
   // 中国投资人
   {
     id: 'duan-yongping',
-    name: '段永平',
+    name: 'Duan Yongping',
     nameEn: 'Duan Yongping',
     company: 'H&H International',
     symbol: 'H&H',
-    desc: '步步高创始人，价值投资者，重仓苹果',
+    desc: 'BBK founder; value investor, heavy Apple position',
     color: 'from-red-500 to-pink-600',
     emoji: '🇨🇳',
     hasRealData: true,
@@ -94,11 +94,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'li-ka-shing',
-    name: '李嘉诚',
+    name: 'Li Ka-shing',
     nameEn: 'Li Ka-shing',
-    company: '维港投资',
+    company: 'Horizons Ventures',
     symbol: 'HORIZON',
-    desc: '香港首富，科技投资先驱',
+    desc: 'Tech investing pioneer',
     color: 'from-purple-500 to-indigo-600',
     emoji: '🇭🇰',
     hasRealData: false,
@@ -106,11 +106,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'ma-huateng',
-    name: '马化腾',
+    name: 'Pony Ma',
     nameEn: 'Pony Ma',
-    company: '腾讯',
+    company: 'Tencent',
     symbol: 'TCEHY',
-    desc: '腾讯创始人，偶尔投资美股',
+    desc: 'Tencent创始人，偶尔投资美股',
     color: 'from-green-500 to-emerald-600',
     emoji: '🐧',
     hasRealData: false,
@@ -118,11 +118,11 @@ const FAMOUS_INVESTORS = [
   },
   {
     id: 'jack-ma',
-    name: '马云',
+    name: 'Jack Ma',
     nameEn: 'Jack Ma',
-    company: '阿里资本',
+    company: 'Alibaba Capital',
     symbol: 'ALIBABA',
-    desc: '阿里巴巴创始人',
+    desc: 'Alibaba founder',
     color: 'from-orange-500 to-red-600',
     emoji: '🏢',
     hasRealData: false,
@@ -187,9 +187,9 @@ const SAMPLE_HOLDINGS = {
 
 // 演示数据
 const DEMO_HOLDINGS = [
-  { name: '演示股票 A', ticker: 'DEMO1', value: '$1.0B', shares: '10M', change: '+1.0%', weight: '25.0%' },
-  { name: '演示股票 B', ticker: 'DEMO2', value: '$0.8B', shares: '5M', change: '-0.5%', weight: '20.0%' },
-  { name: '演示股票 C', ticker: 'DEMO3', value: '$0.6B', shares: '3M', change: '+2.3%', weight: '15.0%' },
+  { name: 'Demo Stock A', ticker: 'DEMO1', value: '$1.0B', shares: '10M', change: '+1.0%', weight: '25.0%' },
+  { name: 'Demo Stock B', ticker: 'DEMO2', value: '$0.8B', shares: '5M', change: '-0.5%', weight: '20.0%' },
+  { name: 'Demo Stock C', ticker: 'DEMO3', value: '$0.6B', shares: '3M', change: '+2.3%', weight: '15.0%' },
 ]
 
 export default function GuruPage() {
@@ -210,13 +210,13 @@ export default function GuruPage() {
         {/* 标题 */}
         <header className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            📈 投资大佬持仓
+            📈 Superinvestor Holdings
           </h1>
           <p className="text-white/60">
-            追踪巴菲特、Cathie Wood、段永平等顶级投资人的美股持仓
+            追踪巴菲特、Cathie Wood、Duan Yongping等顶级投资人的美股持仓
           </p>
           <p className="text-white/40 text-sm mt-2">
-            以下为示例数据，用于功能演示，非实时真实持仓
+            Sample data for demonstration — not live holdings
           </p>
         </header>
 
@@ -236,13 +236,13 @@ export default function GuruPage() {
                 <span className={`px-2 py-1 rounded-full bg-gradient-to-r ${investor.color} text-white text-xs font-bold`}>
                   {investor.emoji}
                 </span>
-                <span className="text-yellow-400 text-xs">📝 示例</span>
+                <span className="text-yellow-400 text-xs">📝 Sample</span>
               </div>
               <h3 className="text-white font-bold text-sm mb-1">{investor.name}</h3>
               <p className="text-white/60 text-xs mb-1">{investor.nameEn}</p>
               <p className="text-white/40 text-xs">{investor.company}</p>
               <div className="mt-2 pt-2 border-t border-white/10">
-                <span className="text-white/50 text-xs">持仓规模</span>
+                <span className="text-white/50 text-xs">Portfolio size</span>
                 <p className="text-cyan-400 font-bold text-sm">{investor.totalValue}</p>
               </div>
             </button>
@@ -270,7 +270,7 @@ export default function GuruPage() {
                 onClick={() => setSelectedInvestor(null)}
                 className="px-4 py-2 bg-white/10 rounded-xl text-white/60 hover:bg-white/20 transition-all text-sm"
               >
-                收起
+                Collapse
               </button>
             </div>
 
@@ -279,7 +279,7 @@ export default function GuruPage() {
             {/* 数据状态 */}
             <div className="mb-4 p-3 bg-white/5 rounded-xl flex items-center gap-2">
               <span className="text-yellow-400">📝</span>
-              <span className="text-white/60 text-sm">示例数据，仅供功能演示，非实时真实持仓</span>
+              <span className="text-white/60 text-sm">Sample data for demo only — not live holdings</span>
             </div>
 
             {/* 持仓表格 */}
@@ -287,11 +287,11 @@ export default function GuruPage() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-white/10">
-                    <th className="text-left text-white/60 text-sm py-3 px-2">股票</th>
-                    <th className="text-center text-white/60 text-sm py-3 px-2">代码</th>
-                    <th className="text-right text-white/60 text-sm py-3 px-2">持仓市值</th>
-                    <th className="text-right text-white/60 text-sm py-3 px-2">占比</th>
-                    <th className="text-right text-white/60 text-sm py-3 px-2">近期涨跌</th>
+                    <th className="text-left text-white/60 text-sm py-3 px-2">Stock</th>
+                    <th className="text-center text-white/60 text-sm py-3 px-2">Ticker</th>
+                    <th className="text-right text-white/60 text-sm py-3 px-2">Value</th>
+                    <th className="text-right text-white/60 text-sm py-3 px-2">Weight</th>
+                    <th className="text-right text-white/60 text-sm py-3 px-2">Change</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -326,7 +326,7 @@ export default function GuruPage() {
             {/* 提示 */}
             <div className="mt-6 p-4 bg-white/5 rounded-xl">
               <p className="text-white/50 text-xs">
-                💡 真实 13F 文件每季度披露一次。本页面目前为示例数据，实时持仓数据接入中，请以 SEC 官方披露为准。
+                💡 Real 13F filings are disclosed quarterly. This page shows sample data; refer to official SEC filings for actual holdings.
               </p>
             </div>
 
@@ -354,7 +354,7 @@ export default function GuruPage() {
                 rel="noopener noreferrer"
                 className="px-4 py-2 bg-white/10 rounded-lg text-white/60 hover:bg-white/20 transition-all text-sm"
               >
-                📄 SEC 13F 文件
+                📄 SEC 13F Filings
               </a>
             </div>
           </div>
@@ -365,10 +365,10 @@ export default function GuruPage() {
         <footer className="mt-8 text-center">
           <div className="flex justify-center gap-4 mb-2">
             <Link href="/nav" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-              ← 导航页
+              ← All tools
             </Link>
             <Link href="/" className="text-white/30 hover:text-white/60 text-sm transition-colors">
-              ← 首页
+              ← Home
             </Link>
           </div>
         </footer>

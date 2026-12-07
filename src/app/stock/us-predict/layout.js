@@ -1,10 +1,10 @@
 export const metadata = {
-  title: '美股智能预测 - 纳斯达克标普走势分析 | AI观察',
-  description: '美股智能预测工具，分析纳斯达克、标普500等指数走势，提供技术面分析和投资参考建议。',
-  keywords: ['美股预测', '纳斯达克', '标普500', '美股分析', '美股走势'],
+  title: 'US Stock Prediction - Nasdaq & S&P Analysis | AIWatcher',
+  description: 'A US-stock prediction tool analyzing Nasdaq and S&P 500 trends. For reference only, not investment advice.',
+  keywords: ['US stock prediction','Nasdaq','S&P 500','US stock analysis','US stock forecast'],
   openGraph: {
-    title: '美股智能预测 - 纳斯达克标普走势分析',
-    description: '美股智能预测工具，分析纳斯达克、标普500等指数走势，提供技术面分析和投资参考建议。',
+    title: 'US Stock Prediction - Nasdaq & S&P Analysis',
+    description: 'A US-stock prediction tool analyzing Nasdaq and S&P 500 trends. For reference only, not investment advice.',
     url: 'https://www.zkwatcher.top/stock/us-predict',
     type: 'website',
   },

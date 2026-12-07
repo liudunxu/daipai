@@ -1,22 +1,22 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: '图灵测试挑战 - 你能分辨AI和人类吗？| AI观察',
-  description: '趣味图灵测试小游戏：每轮两段文字，一段是 AI 风格、一段是人类写的，你能分辨出来吗？测测你对 AI 味道的敏感度。免费、可分享。',
-  keywords: ['图灵测试', 'AI还是人类', '分辨AI', 'AI写作', '图灵测试游戏'],
+  title: 'Turing Test Challenge - Can You Tell AI from Human? | AIWatcher',
+  description: 'A fun Turing Test game: each round shows two paragraphs — one AI-style, one human. Can you tell them apart? Test your radar for AI writing. Free and shareable.',
+  keywords: ['Turing test', 'AI or human', 'spot AI writing', 'human or AI quiz', 'Turing test game', 'AI writing detection'],
   openGraph: {
-    title: '图灵测试挑战 - 你能分辨AI和人类吗？',
-    description: '趣味图灵测试，测测你对AI味道的敏感度',
+    title: 'Turing Test Challenge - Can You Tell AI from Human?',
+    description: 'A fun Turing Test — how good is your radar for AI writing?',
     url: 'https://www.zkwatcher.top/turing-test',
-    siteName: 'AI观察',
-    images: [{ url: `https://www.zkwatcher.top/api/og-image?title=${encodeURIComponent('图灵测试挑战')}&desc=${encodeURIComponent('你能分辨AI和人类吗')}`, width: 1200, height: 630 }],
+    siteName: 'AIWatcher',
+    images: [{ url: `https://www.zkwatcher.top/api/og-image?title=${encodeURIComponent('Turing Test Challenge')}&desc=${encodeURIComponent('Can You Tell AI from Human?')}`, width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.zkwatcher.top/turing-test' },
 }
 
 const faqs = [
-  { question: '什么是图灵测试？', answer: '图灵测试由艾伦·图灵提出：如果一台机器的表达让人类无法可靠地与真人区分，就可认为它表现出智能。本游戏是它的趣味简化版。' },
-  { question: 'AI 写的文字有什么特征？', answer: 'AI 文本常更工整、模板化、面面俱到但偏空泛；人类表达往往更口语、有具体细节和情绪。但这只是倾向，并非绝对。' },
+  { question: 'What is the Turing Test?', answer: 'Proposed by Alan Turing: if a machine\'s responses cannot be reliably distinguished from a human\'s, it can be said to exhibit intelligence. This game is a fun, simplified version of that idea.' },
+  { question: 'What does AI-written text look like?', answer: 'AI text is often more polished, formulaic, and comprehensive but vague; human writing tends to be more casual, with specific details and emotion. These are tendencies, not absolute rules.' },
 ]
 
 export default function Layout({ children }) {

@@ -18,7 +18,7 @@ export default function StockPredictPage() {
 
   // 设置页面标题
   useEffect(() => {
-    document.title = '美股预测 - AI观察'
+    document.title = 'US Stock Prediction - AIWatcher'
   }, [])
 
   // 获取股票列表
@@ -28,12 +28,12 @@ export default function StockPredictPage() {
         setStocksLoading(true)
         setError(null)
         const response = await fetch('/api/stock/stocks?zone=us')
-        if (!response.ok) throw new Error(`获取股票列表失败: ${response.status}`)
+        if (!response.ok) throw new Error(`Failed to load stocks: ${response.status}`)
         const data = await response.json()
         setStocks(data.stocks || data || [])
       } catch (err) {
-        console.error('获取股票列表错误:', err)
-        setError('获取股票列表失败，请稍后重试')
+        console.error('Load stocks error:', err)
+        setError('Failed to load stocks, try again later')
       } finally {
         setStocksLoading(false)
       }
@@ -52,12 +52,12 @@ export default function StockPredictPage() {
 
       const url = `/api/stock/predict?stock=${encodeURIComponent(selectedStock)}&fast_mode=${fastMode}`
       const response = await fetch(url)
-      if (!response.ok) throw new Error(`获取预测失败: ${response.status}`)
+      if (!response.ok) throw new Error(`Prediction failed: ${response.status}`)
       const data = await response.json()
       setPrediction(data)
     } catch (err) {
-      console.error('获取预测错误:', err)
-      setError('获取预测结果失败，请稍后重试')
+      console.error('Prediction error:', err)
+      setError('Failed to get prediction, try again later')
     } finally {
       setLoading(false)
     }
@@ -88,15 +88,15 @@ export default function StockPredictPage() {
   const getResult = (pred) => {
     const mainDirection = pred.direction || pred.ml_action || pred.technical_direction || 'NEUTRAL'
     const dirMap = {
-      'UP': { text: '上涨', emoji: '📈', color: 'from-red-500 to-rose-500' },
-      'DOWN': { text: '下跌', emoji: '📉', color: 'from-green-500 to-emerald-500' },
-      'NEUTRAL': { text: '震荡', emoji: '➡️', color: 'from-yellow-500 to-orange-500' },
-      'HOLD': { text: '持有', emoji: '⏸️', color: 'from-gray-500 to-slate-500' },
-      'BUY': { text: '买入', emoji: '✅', color: 'from-red-500 to-rose-500' },
-      'SELL': { text: '卖出', emoji: '❌', color: 'from-green-500 to-emerald-500' },
-      '0': { text: '持有', emoji: '⏸️', color: 'from-gray-500 to-slate-500' },
-      '1': { text: '买入', emoji: '✅', color: 'from-red-500 to-rose-500' },
-      '-1': { text: '卖出', emoji: '❌', color: 'from-green-500 to-emerald-500' },
+      'UP': { text: 'Up', emoji: '📈', color: 'from-red-500 to-rose-500' },
+      'DOWN': { text: 'Down', emoji: '📉', color: 'from-green-500 to-emerald-500' },
+      'NEUTRAL': { text: 'Sideways', emoji: '➡️', color: 'from-yellow-500 to-orange-500' },
+      'HOLD': { text: 'Hold', emoji: '⏸️', color: 'from-gray-500 to-slate-500' },
+      'BUY': { text: 'Buy', emoji: '✅', color: 'from-red-500 to-rose-500' },
+      'SELL': { text: 'Sell', emoji: '❌', color: 'from-green-500 to-emerald-500' },
+      '0': { text: 'Hold', emoji: '⏸️', color: 'from-gray-500 to-slate-500' },
+      '1': { text: 'Buy', emoji: '✅', color: 'from-red-500 to-rose-500' },
+      '-1': { text: 'Sell', emoji: '❌', color: 'from-green-500 to-emerald-500' },
     }
     return dirMap[String(mainDirection)] || dirMap['NEUTRAL']
   }
@@ -107,10 +107,10 @@ export default function StockPredictPage() {
         {/* 标题 */}
         <header className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-2">
-            🇺🇸 美股预测
+            🇺🇸 US Stock Prediction
           </h1>
           <p className="text-white/50 text-sm">
-            选择股票，一键预测走势
+            Pick a stock, predict the trend in one click
           </p>
         </header>
 
@@ -118,7 +118,7 @@ export default function StockPredictPage() {
         <div className="mb-6">
           <input
             type="text"
-            placeholder="搜索股票代码或名称..."
+            placeholder="Search stock code or name..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3"
@@ -127,7 +127,7 @@ export default function StockPredictPage() {
           {stocksLoading ? (
             <div className="flex items-center justify-center py-4">
               <div className="animate-spin w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full" />
-              <span className="ml-2 text-white/60 text-sm">加载中...</span>
+              <span className="ml-2 text-white/60 text-sm">Loading...</span>
             </div>
           ) : (
             <select
@@ -135,7 +135,7 @@ export default function StockPredictPage() {
               onChange={handleStockChange}
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="">请选择股票</option>
+              <option value="">Select a stock</option>
               {filteredStocks.map((stock, index) => (
                 <option key={index} value={stock.code || stock}>
                   {stock.name ? `${stock.name} (${stock.code})` : stock}
@@ -154,12 +154,12 @@ export default function StockPredictPage() {
           {loading ? (
             <span className="flex items-center justify-center gap-2">
               <span className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full" />
-              AI分析中...
+              AI analyzing...
             </span>
           ) : selectedStock ? (
-            '🔮 开始预测'
+            '🔮 Predict'
           ) : (
-            '请先选择股票'
+            'Select a stock first'
           )}
         </button>
 
@@ -178,7 +178,7 @@ export default function StockPredictPage() {
             />
           </button>
           <span className="text-white/60 text-sm">
-            ⚡ 极速模式 {fastMode ? '开启' : '关闭'}
+            ⚡ Fast mode {fastMode ? 'on' : 'off'}
           </span>
         </div>
 
@@ -203,10 +203,10 @@ export default function StockPredictPage() {
               </p>
             </div>
 
-            {/* 置信度 */}
+            {/* Confidence */}
             <div className="bg-white/5 rounded-xl p-4">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-white/60 text-sm">置信度</span>
+                <span className="text-white/60 text-sm">Confidence</span>
                 <span className="text-yellow-400 font-bold">
                   {Math.round((prediction.confidence || 0.5) * 100)}%
                 </span>
@@ -221,7 +221,7 @@ export default function StockPredictPage() {
 
             {/* 简明理由 */}
             <div className="bg-white/5 rounded-xl p-4">
-              <p className="text-white/60 text-sm mb-2">📋 简明理由</p>
+              <p className="text-white/60 text-sm mb-2">📋 Key reasons</p>
               {prediction.bullish_factors?.[0] && (
                 <p className="text-green-400 text-sm mb-1">✅ {prediction.bullish_factors[0]}</p>
               )}
@@ -229,24 +229,24 @@ export default function StockPredictPage() {
                 <p className="text-red-400 text-sm">❌ {prediction.bearish_factors[0]}</p>
               )}
               {!prediction.bullish_factors?.[0] && !prediction.bearish_factors?.[0] && (
-                <p className="text-white/40 text-sm">暂无详细理由</p>
+                <p className="text-white/40 text-sm">No detailed reasons available</p>
               )}
             </div>
 
             {/* 价格参考 */}
             <div className="bg-white/5 rounded-xl p-4">
-              <p className="text-white/60 text-sm mb-3">💰 价格参考</p>
+              <p className="text-white/60 text-sm mb-3">💰 Price reference</p>
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="bg-white/5 rounded-lg p-2">
-                  <p className="text-white/40 text-xs">现价</p>
+                  <p className="text-white/40 text-xs">Current</p>
                   <p className="text-white font-bold">{prediction.current_price?.toFixed(2) || '-'}</p>
                 </div>
                 <div className="bg-white/5 rounded-lg p-2">
-                  <p className="text-green-400 text-xs">支撑</p>
+                  <p className="text-green-400 text-xs">Support</p>
                   <p className="text-green-400 font-bold">{prediction.support?.toFixed(2) || '-'}</p>
                 </div>
                 <div className="bg-white/5 rounded-lg p-2">
-                  <p className="text-red-400 text-xs">阻力</p>
+                  <p className="text-red-400 text-xs">Resistance</p>
                   <p className="text-red-400 font-bold">{prediction.resistance?.toFixed(2) || '-'}</p>
                 </div>
               </div>
@@ -257,7 +257,7 @@ export default function StockPredictPage() {
               onClick={() => setShowDetail(!showDetail)}
               className="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl text-white/60 text-sm transition-colors"
             >
-              {showDetail ? '🔼 收起详情' : '🔽 查看更多详情'}
+              {showDetail ? '🔼 Hide details' : '🔽 More details'}
             </button>
 
             {/* 详细数据 */}
@@ -266,7 +266,7 @@ export default function StockPredictPage() {
                 {/* 多空因素 */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <p className="text-red-400 text-xs mb-2">📈 利好 ({prediction.bullish_count || 0})</p>
+                    <p className="text-red-400 text-xs mb-2">📈 Bullish ({prediction.bullish_count || 0})</p>
                     <ul className="space-y-1">
                       {prediction.bullish_factors?.slice(0, 3).map((f, i) => (
                         <li key={i} className="text-white/50 text-xs truncate">{f}</li>
@@ -274,7 +274,7 @@ export default function StockPredictPage() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-green-400 text-xs mb-2">📉 利空 ({prediction.bearish_count || 0})</p>
+                    <p className="text-green-400 text-xs mb-2">📉 Bearish ({prediction.bearish_count || 0})</p>
                     <ul className="space-y-1">
                       {prediction.bearish_factors?.slice(0, 3).map((f, i) => (
                         <li key={i} className="text-white/50 text-xs truncate">{f}</li>
@@ -287,17 +287,17 @@ export default function StockPredictPage() {
                 <div className="flex gap-2 flex-wrap">
                   {prediction.ml_action !== undefined && (
                     <span className="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs">
-                      ML: {prediction.ml_action === 0 ? '持有' : prediction.ml_action === 1 ? '买入' : prediction.ml_action === -1 ? '卖出' : prediction.ml_action}
+                      ML: {prediction.ml_action === 0 ? 'Hold' : prediction.ml_action === 1 ? 'Buy' : prediction.ml_action === -1 ? 'Sell' : prediction.ml_action}
                     </span>
                   )}
                   {prediction.technical_direction && (
                     <span className="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs">
-                      技术: {prediction.technical_direction}
+                      Technical: {prediction.technical_direction}
                     </span>
                   )}
                   {prediction.market_regime && (
                     <span className="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs">
-                      {prediction.market_regime === 'trending' ? '趋势市' : prediction.market_regime === 'volatile' ? '波动市' : '震荡市'}
+                      {prediction.market_regime === 'trending' ? 'Trending' : prediction.market_regime === 'volatile' ? 'Volatile' : 'Range-bound'}
                     </span>
                   )}
                 </div>
@@ -319,7 +319,7 @@ export default function StockPredictPage() {
                 {/* 预测时间 */}
                 {prediction.prediction_date && (
                   <p className="text-center text-white/30 text-xs">
-                    预测日期: {prediction.prediction_date} → {prediction.target_date}
+                    Prediction date: {prediction.prediction_date} → {prediction.target_date}
                   </p>
                 )}
               </div>
@@ -331,14 +331,14 @@ export default function StockPredictPage() {
         {!loading && !prediction && !error && (
           <div className="mt-12 text-center">
             <div className="text-5xl mb-4">🎯</div>
-            <p className="text-white/40">选择股票后点击预测</p>
+            <p className="text-white/40">Select a stock, then hit Predict</p>
           </div>
         )}
 
         {/* 提示 */}
         <div className="mt-8 text-center">
           <p className="text-white/30 text-xs">
-            ⚠️ 仅供参考，不构成投资建议
+            ⚠️ For reference only, not investment advice
           </p>
         </div>
 
@@ -351,10 +351,10 @@ export default function StockPredictPage() {
         <AdBanner className="my-6" />
         <footer className="mt-8 text-center">
           <div className="flex justify-center gap-4">
-            <a href="/nav" className="text-white/30 hover:text-white/60 text-sm">导航页</a>
-            <a href="/" className="text-white/30 hover:text-white/60 text-sm">首页</a>
-            <a href="/stock/hk-predict" className="text-white/30 hover:text-white/60 text-sm">港股</a>
-            <a href="/stock/us-predict" className="text-white/30 hover:text-white/60 text-sm">美股</a>
+            <a href="/nav" className="text-white/30 hover:text-white/60 text-sm">All tools</a>
+            <a href="/" className="text-white/30 hover:text-white/60 text-sm">Home</a>
+            <a href="/stock/hk-predict" className="text-white/30 hover:text-white/60 text-sm">HK</a>
+            <a href="/stock/us-predict" className="text-white/30 hover:text-white/60 text-sm">US</a>
           </div>
         </footer>
       </div>

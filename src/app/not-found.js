@@ -18,20 +18,20 @@ export default function NotFound() {
 
         {/* 标题 */}
         <h2 className="text-3xl font-bold text-white mb-4">
-          页面跑丢了 ~
+          This page wandered off ~
         </h2>
         <p className="text-white/60 mb-8 leading-relaxed">
-          抱歉，你访问的页面不存在或已被移除。<br/>
-          可能是链接写错了，或者页面已经搬家了。
+          Sorry, the page you’re looking for doesn’t exist or has been removed.<br/>
+          The link may be wrong, or the page has moved.
         </p>
 
         {/* 可能的错误 */}
         <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 mb-8 text-left">
-          <p className="text-white/40 text-sm font-medium mb-3">常见问题：</p>
+          <p className="text-white/40 text-sm font-medium mb-3">Common causes:</p>
           <ul className="text-white/60 text-sm space-y-2">
-            <li>• 链接地址是否写错了？</li>
-            <li>• 页面是否已被删除？</li>
-            <li>• 试试从首页重新进入？</li>
+            <li>• Is the URL misspelled?</li>
+            <li>• Has the page been deleted?</li>
+            <li>• Try starting from the homepage?</li>
           </ul>
         </div>
 
@@ -41,20 +41,20 @@ export default function NotFound() {
             href="/"
             className="px-8 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold rounded-full hover:scale-105 transition-transform shadow-lg"
           >
-            🏠 返回首页
+            🏠 Back to Home
           </Link>
           <Link
             href="/nav"
             className="px-8 py-3 bg-white/10 text-white font-bold rounded-full hover:bg-white/20 transition-colors backdrop-blur-sm border border-white/20"
           >
-            🗺️ 网站导航
+            🗺️ All Tools
           </Link>
         </div>
 
         {/* 底部 */}
         <div className="mt-12 pt-8 border-t border-white/10">
           <p className="text-white/30 text-sm">
-            如果你认为这是错误，请联系站长
+            If you think this is a mistake, contact us
           </p>
           <p className="text-white/20 text-xs mt-2">
             Error 404 - Page Not Found

@@ -1,7 +1,7 @@
 export const metadata = {
-  title: '联系我们 - 合作联系',
-  description: '欢迎联系我们进行商务合作、建议反馈，我们将尽快回复您。',
-  keywords: ['联系我们', '合作联系', '商务合作', '反馈建议'],
+  title: 'Contact - Partnerships & Feedback',
+  description: 'Get in touch with AIWatcher for business inquiries, partnerships, or feedback. We will get back to you as soon as possible.',
+  keywords: ['contact', 'business inquiries', 'partnership', 'feedback'],
 }
 
 export default function Layout({ children }) {
