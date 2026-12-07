@@ -1,11 +1,11 @@
 import OpenAI from 'openai'
 
 // 免费模型兜底列表：依次尝试，抗单模型失效/轮换/限流。可用 OPENROUTER_MODEL 指定首选。
+// 免费模型兜底列表：优先具体快模型（openrouter/free 路由易排队/慢），依次尝试。
 const FREE_MODELS = [
-  'openrouter/free',
-  'baidu/ernie-5.5-flash-preview:free',
-  'google/gemma-4-31b-it:free',
   'nvidia/nemotron-3.5-lightning:free',
+  'google/gemma-4-31b-it:free',
+  'openrouter/free',
 ]
 
 // 懒加载客户端：缺少 API key 时不在模块加载期 new OpenAI()，
@@ -62,7 +62,7 @@ async function callOpenRouter(prompt, maxTokens) {
  */
 export async function generateSEOArticle(keyword, userContent) {
   const prompt = buildGeneratePrompt(keyword, userContent)
-  const text = await callOpenRouter(prompt, 8192)
+  const text = await callOpenRouter(prompt, 3000)
   if (text) return text
   throw new Error('未配置 OPENROUTER_API_KEY，无法生成文章')
 }
@@ -170,7 +170,7 @@ function buildGeneratePrompt(keyword, userContent) {
 
 ## SEO要求
 
-1. **字数**: 1500-2000字（内容充实有利于搜索排名）
+1. **字数**: 1000-1400字（内容充实有利于搜索排名）
 2. **关键词密度**: "${keyword}"自然出现5-8次，核心关键词放标题、前100字、小标题
 3. **准确性**: 基础定义必须与参考的Wikipedia/百度百科一致
 4. **图片**: 3-5张，必须是真实可访问的URL（不要占位符）
