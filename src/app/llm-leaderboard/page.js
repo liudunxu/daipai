@@ -2,7 +2,7 @@ import RelatedTools from '../../components/RelatedTools'
 import { AdBanner } from '../../components/Ads'
 
 export const metadata = {
-  title: 'LLM Coding Leaderboard 2026 - AI Model Comparison | AIWatcher',
+  title: 'LLM Coding Leaderboard 2026 - AI Model Comparison',
   description: 'The 2026 LLM coding leaderboard: coding scores for Claude, GPT-5, Gemini, Qwen, GLM and more, including Zhipu GLM, Alibaba Qwen, Moonshot Kimi and MiniMax.',
   keywords: [
     'LLM Coding Leaderboard',

@@ -1,7 +1,7 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'AI Prompt Generator - High-Quality Prompts in One Click | AIWatcher',
+  title: 'AI Prompt Generator - High-Quality Prompts in One Click',
   description: 'Free online AI prompt generator: pick a scenario (writing, coding, marketing, learning, AI art and more), enter your task, and get a structured, high-quality prompt ready to paste into ChatGPT, Claude or DeepSeek.',
   keywords: ['AI prompt generator', 'prompt generator', 'ChatGPT prompts', 'AI prompts', 'prompt engineering tool', 'AI writing prompts'],
   openGraph: {

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'AI Stock Prediction - Trend Analysis | AIWatcher',
+  title: 'AI Stock Prediction - Trend Analysis',
   description: 'An AI stock prediction tool using technical analysis and market data. For reference only, not investment advice.',
   keywords: ['AI stock prediction','stock prediction','stock trend analysis','stock forecast'],
   openGraph: {

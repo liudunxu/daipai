@@ -1,7 +1,7 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'AI Art Prompt Library - Midjourney & Stable Diffusion Prompts | AIWatcher',
+  title: 'AI Art Prompt Library - Midjourney & Stable Diffusion Prompts',
   description: 'Free AI art prompt library: hand-picked, high-quality Midjourney / Stable Diffusion prompts for portraits, landscapes, Chinese style, sci-fi, animals and products. One-click copy, ready to use.',
   keywords: ['AI art prompts', 'Midjourney prompts', 'Stable Diffusion prompts', 'AI image prompts', 'art prompt library', 'AI art keywords'],
   openGraph: {

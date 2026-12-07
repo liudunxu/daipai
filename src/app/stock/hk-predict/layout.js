@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'HK Stock Prediction - Hang Seng Analysis | AIWatcher',
+  title: 'HK Stock Prediction - Hang Seng Analysis',
   description: 'A HK-stock prediction tool analyzing the Hang Seng Index and HK stocks. For reference only, not investment advice.',
   keywords: ['HK stock prediction','Hang Seng Index','HK stock analysis','HK stock forecast','stock prediction'],
   openGraph: {

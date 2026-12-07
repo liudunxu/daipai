@@ -1,7 +1,7 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'AI Replacement Index Quiz - Will AI Replace Your Job? | AIWatcher',
+  title: 'AI Replacement Index Quiz - Will AI Replace Your Job?',
   description: 'Take this 8-question quiz to find out how likely AI is to replace your job (your AI Replacement Index). Learn which skills are hardest to automate and plan your career for the AI era. Free, with shareable results.',
   keywords: ['AI replacement index', 'will AI replace my job', 'AI career quiz', 'AI job automation', 'jobs safe from AI', 'future of work AI'],
   openGraph: {

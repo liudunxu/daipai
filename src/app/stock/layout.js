@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'AI Finance - Fun AI Stock Prediction | AIWatcher',
+  title: 'AI Finance - Fun AI Stock Prediction',
   description: 'A fun AI-stock up/down prediction. For entertainment only, not investment advice. Markets carry risk; invest carefully.',
   keywords: ['AI finance','AI stocks','AI stock prediction','AI investing','stock fun prediction'],
   openGraph: {

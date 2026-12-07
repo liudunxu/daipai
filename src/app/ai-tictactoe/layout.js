@@ -1,7 +1,7 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'AI Tic-Tac-Toe - Beat the Unbeatable AI | AIWatcher',
+  title: 'AI Tic-Tac-Toe - Beat the Unbeatable AI',
   description: 'Play tic-tac-toe online against a minimax AI that is theoretically unbeatable. Can you force a draw? Free, no download required — a quick workout for your strategic thinking.',
   keywords: ['AI tic-tac-toe', 'tic tac toe', 'unbeatable AI', 'minimax algorithm', 'tic tac toe against AI', 'AI mini game'],
   openGraph: {

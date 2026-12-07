@@ -68,7 +68,7 @@ const maicFAQs = [
 ]
 
 export const metadata = {
-  title: 'OpenMAIC - Open-Source AI Interactive Classroom | AIWatcher',
+  title: 'OpenMAIC - Open-Source AI Interactive Classroom',
   description: 'OpenMAIC is an open-source AI interactive classroom platform from Tsinghua University. Turn any document or topic into a multi-agent immersive learning experience, with PPT generation, quizzes, and project-based learning.',
   keywords: ['OpenMAIC', 'AI classroom', 'multi-agent', 'open source', 'Tsinghua University', 'AI teaching', 'PPT generation', 'AI agents'],
   openGraph: {

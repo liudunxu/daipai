@@ -1,7 +1,7 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'AI Weekly Report Generator - One-Click Weekly & Daily Work Reports | AIWatcher',
+  title: 'AI Weekly Report Generator - One-Click Weekly & Daily Work Reports',
   description: 'Free online weekly report generator: enter this week\'s key work items and get a clearly structured work report with a weekly summary, next week\'s plan, and issues & risks — ready to copy and submit.',
   keywords: ['weekly report generator', 'daily report generator', 'work report template', 'weekly status report', 'AI report writer', 'work summary'],
   openGraph: {

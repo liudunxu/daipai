@@ -1,7 +1,7 @@
 import FAQSchema from '../../components/FAQSchema'
 
 export const metadata = {
-  title: 'Turing Test Challenge - Can You Tell AI from Human? | AIWatcher',
+  title: 'Turing Test Challenge - Can You Tell AI from Human?',
   description: 'A fun Turing Test game: each round shows two paragraphs — one AI-style, one human. Can you tell them apart? Test your radar for AI writing. Free and shareable.',
   keywords: ['Turing test', 'AI or human', 'spot AI writing', 'human or AI quiz', 'Turing test game', 'AI writing detection'],
   openGraph: {
