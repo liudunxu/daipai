@@ -1,0 +1,80 @@
+-- ============================================================
+-- English keywords batch 2: run in Supabase → SQL Editor
+-- Adds ~60 more English long-tail keywords for the daily cron
+-- (now 3 articles/day). Safe: skips duplicates, deletes nothing.
+-- Synergizes with new directories: /ai-video-tools,
+-- /ai-productivity-tools, /ai-search-tools
+-- ============================================================
+
+WITH seed(keyword, category) AS (
+  VALUES
+    ('Runway vs Pika', 'AI Tools'),
+    ('how to use Sora AI', 'AI Tools'),
+    ('Kling AI review', 'AI Tools'),
+    ('best AI video editing tools', 'AI Tools'),
+    ('how to make AI videos for YouTube', 'AI Tools'),
+    ('best AI avatar generators', 'AI Tools'),
+    ('HeyGen vs Synthesia', 'AI Tools'),
+    ('OpusClip review', 'AI Tools'),
+    ('best AI presentation makers', 'AI Tools'),
+    ('Gamma app review', 'AI Tools'),
+    ('best AI meeting assistants', 'AI Tools'),
+    ('Otter ai vs Fireflies', 'AI Tools'),
+    ('Notion AI review', 'AI Tools'),
+    ('best AI email assistants', 'AI Tools'),
+    ('Motion app review', 'AI Tools'),
+    ('best AI search engines', 'AI Tools'),
+    ('Perplexity vs ChatGPT search', 'AI Tools'),
+    ('Perplexity vs Google', 'AI Tools'),
+    ('Phind vs ChatGPT for coding', 'AI Tools'),
+    ('best AI tools for data analysis', 'AI Tools'),
+    ('ChatGPT for Excel formulas', 'AI Tools'),
+    ('best AI transcription tools', 'AI Tools'),
+    ('AI tools for podcasters', 'AI Tools'),
+    ('best AI music generators', 'AI Tools'),
+    ('Suno vs Udio', 'AI Tools'),
+    ('best AI voice generators', 'AI Tools'),
+    ('ElevenLabs review', 'AI Tools'),
+    ('best AI logo generators', 'AI Tools'),
+    ('Canva AI tools guide', 'AI Tools'),
+    ('Cursor vs GitHub Copilot', 'AI Tools'),
+    ('Claude Code tutorial', 'AI Tools'),
+    ('best AI coding agents', 'AI Tools'),
+    ('Devin AI review', 'AI Tools'),
+    ('how to use Gemini in Google Docs', 'AI Tools'),
+    ('Microsoft Copilot vs ChatGPT', 'AI Tools'),
+    ('best AI resume builders', 'AI Tools'),
+    ('AI tools for job seekers', 'AI Tools'),
+    ('best AI tools for teachers', 'AI Tools'),
+    ('AI tools for lawyers', 'AI Tools'),
+    ('AI tools for real estate agents', 'AI Tools'),
+    ('AI tools for accountants', 'AI Tools'),
+    ('AI tools for ecommerce', 'AI Tools'),
+    ('best AI customer service chatbots', 'AI Tools'),
+    ('how to write ChatGPT prompts for work', 'AI Skills'),
+    ('ChatGPT prompts for students', 'AI Skills'),
+    ('how to use AI for market research', 'AI Skills'),
+    ('how to automate tasks with AI', 'AI Skills'),
+    ('how to use AI for social media content', 'AI Skills'),
+    ('AI prompt templates for business', 'AI Skills'),
+    ('what is multimodal AI', 'AI Explained'),
+    ('what is AI hallucination', 'AI Explained'),
+    ('what is fine tuning in AI', 'AI Explained'),
+    ('what is an AI copilot', 'AI Explained'),
+    ('what is agentic AI', 'AI Explained'),
+    ('how do AI video generators work', 'AI Explained'),
+    ('open source vs closed source AI', 'AI Explained'),
+    ('AI skills to learn', 'AI & Work'),
+    ('best AI side hustles', 'AI & Work'),
+    ('how to start an AI automation agency', 'AI & Work'),
+    ('AI jobs that pay well', 'AI & Work'),
+    ('how to learn AI for free', 'AI & Work'),
+    ('best AI ETFs', 'AI Finance'),
+    ('Palantir stock AI analysis', 'AI Finance'),
+    ('AMD vs Nvidia AI chips', 'AI Finance'),
+    ('how to evaluate AI stocks', 'AI Finance')
+)
+INSERT INTO seo_keywords (keyword, category, status, scheduled_date, created_at, updated_at)
+SELECT s.keyword, s.category, 'pending', CURRENT_DATE, now(), now()
+FROM seed s
+WHERE NOT EXISTS (SELECT 1 FROM seo_keywords k WHERE k.keyword = s.keyword);
