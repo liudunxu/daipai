@@ -73,6 +73,8 @@ const relatedTools = {
     { href: '/ai-assistants', emoji: '🤖', name: 'AI Assistants' },
     { href: '/ai-art-tools', emoji: '🎨', name: 'AI Art Tools' },
     { href: '/ai-coding-tools', emoji: '💻', name: 'AI Coding Tools' },
+    { href: '/ai-video-tools', emoji: '🎬', name: 'AI Video Tools' },
+    { href: '/ai-search-tools', emoji: '🔎', name: 'AI Search Tools' },
     { href: '/ai', emoji: '🧭', name: 'AI Tools' },
   ],
   'ai-art-tools': [
@@ -95,9 +97,27 @@ const relatedTools = {
   ],
   'ai-voice-tools': [
     { href: '/ai-art-tools', emoji: '🎨', name: 'AI Art Tools' },
+    { href: '/ai-video-tools', emoji: '🎬', name: 'AI Video Tools' },
     { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
     { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+  ],
+  'ai-video-tools': [
+    { href: '/ai-art-tools', emoji: '🎨', name: 'AI Art Tools' },
+    { href: '/ai-voice-tools', emoji: '🎙️', name: 'AI Voice Tools' },
+    { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
+    { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+  ],
+  'ai-productivity-tools': [
+    { href: '/weekly-report', emoji: '📝', name: 'Weekly Report Generator' },
     { href: '/ai-assistants', emoji: '🤖', name: 'AI Assistants' },
+    { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
+    { href: '/ai', emoji: '🧭', name: 'AI Tools' },
+  ],
+  'ai-search-tools': [
+    { href: '/ai/perplexity', emoji: '🔎', name: 'Perplexity Guide' },
+    { href: '/ai-assistants', emoji: '🤖', name: 'AI Assistants' },
+    { href: '/ai-compare', emoji: '⚖️', name: 'AI Model Comparison' },
+    { href: '/free-ai-tools', emoji: '🆓', name: 'Free AI Tools' },
   ],
   'draw-prompts': [
     { href: '/prompt-generator', emoji: '⚡', name: 'Prompt Generator' },
