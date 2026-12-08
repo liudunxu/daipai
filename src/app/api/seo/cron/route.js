@@ -7,13 +7,18 @@ import { fetchTrendingTopics } from '../../../../lib/seo/trends'
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
+// 每日生成篇数：默认 3，可用 SEO_DAILY_COUNT 覆盖（上限 5，防函数超时/费用失控）
+const DAILY_COUNT = Math.min(Math.max(parseInt(process.env.SEO_DAILY_COUNT || '3', 10) || 3, 1), 5)
+// 时间预算：maxDuration=300s，超过 210s 不再开新篇，留余量给收尾
+const TIME_BUDGET_MS = 210_000
+
 /**
  * 每日 SEO 文章自动生成（由 vercel.json 的 cron 触发）。
  *
- * 流程：抓热搜 → 过滤 AI/科技/财经话题 → 去重补进关键词队列 → 生成 1 篇原创科普文。
+ * 流程：抓热搜 → 过滤 AI/科技/财经话题 → 去重补进关键词队列 → 生成最多 DAILY_COUNT 篇原创科普文。
  * 成本与安全护栏：
  * - 仅当配置 CRON_SECRET 且请求携带正确 Bearer 才执行。
- * - 每次最多生成 1 篇；没配 LLM key 直接跳过，不产生费用。
+ * - 没配 LLM key 直接跳过，不产生费用；单篇失败即停，避免连环失败拖垮函数。
  * - 热搜仅作为「话题灵感」，生成原创内容，不复制来源正文。
  */
 export async function GET(request) {
@@ -71,13 +76,13 @@ export async function GET(request) {
       trendDiag = `异常: ${e?.message}`
     }
 
-    // 2) 取最早的一个 pending 关键词生成
+    // 2) 取最早的若干 pending 关键词，逐篇生成（默认 3 篇/天）
     const { data: pending, error } = await supabase
       .from('seo_keywords')
       .select('keyword')
       .eq('status', 'pending')
       .order('created_at', { ascending: true })
-      .limit(1)
+      .limit(DAILY_COUNT)
 
     if (error) {
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
@@ -86,12 +91,27 @@ export async function GET(request) {
       return NextResponse.json({ success: true, skipped: 'no pending keywords', addedTrends })
     }
 
-    const keyword = pending[0].keyword
-    console.log('[SEO Cron] 开始生成:', keyword)
-    const result = await generateAndSaveArticle({ keyword })
-    console.log('[SEO Cron] 生成完成:', result.pagePath)
+    const startedAt = Date.now()
+    const results = []
+    for (const row of pending) {
+      if (Date.now() - startedAt > TIME_BUDGET_MS) {
+        console.warn('[SEO Cron] 时间预算用尽，剩余关键词留到明天')
+        break
+      }
+      try {
+        console.log('[SEO Cron] 开始生成:', row.keyword)
+        const result = await generateAndSaveArticle({ keyword: row.keyword })
+        console.log('[SEO Cron] 生成完成:', result.pagePath)
+        results.push(result)
+      } catch (e) {
+        console.error('[SEO Cron] 生成失败(停止后续):', row.keyword, e?.message)
+        results.push({ success: false, keyword: row.keyword, error: e?.message })
+        break
+      }
+    }
 
-    return NextResponse.json({ success: true, generated: 1, addedTrends, trendDiag, ...result })
+    const generated = results.filter(r => r.success).length
+    return NextResponse.json({ success: generated > 0, generated, target: DAILY_COUNT, addedTrends, trendDiag, results })
   } catch (error) {
     console.error('[SEO Cron] 生成失败:', error)
     return NextResponse.json({ success: false, error: error.message }, { status: 500 })

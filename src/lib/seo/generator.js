@@ -152,3 +152,57 @@ export async function extractMetadata(content, keyword, userContent) {
   }
 }
 
+/** 模板兜底：LLM 不可用时也能产出可直接发的文案 */
+function fallbackSocialCopy({ title, description, url }) {
+  const x = `${title} — a plain-English guide. ${url}`.slice(0, 260)
+  return {
+    x,
+    redditTitle: title.slice(0, 100),
+    redditBody: `${description}\n\nI wrote a short guide covering this: ${url}\n\nHappy to answer questions in the comments.`,
+    hnTitle: title.slice(0, 80),
+  }
+}
+
+/**
+ * 为一篇文章生成社媒推广文案（X / Reddit / Hacker News），供人工复制发布。
+ * 一次小额 LLM 调用；失败时回退模板，绝不抛错阻塞文章发布。
+ */
+export async function generateSocialCopy({ title, description, keyword, url }) {
+  const fallback = fallbackSocialCopy({ title, description, url })
+  try {
+    const prompt = `You are a social media copywriter. Write promotion copy for this article so the author can post it manually.
+
+Article title: ${title}
+Summary: ${description}
+Topic: ${keyword}
+Link: ${url}
+
+Return STRICT JSON only (no markdown fences, no commentary) with exactly these keys:
+{
+  "x": "A single X/Twitter post. Hook in the first line, 1-2 short insights, end with the link. Max 250 characters including the link. No emoji, at most 2 hashtags.",
+  "redditTitle": "An honest, curiosity-driven Reddit title, max 100 characters, no clickbait, no emoji.",
+  "redditBody": "A casual first-person Reddit self-post body, 2-4 sentences: what the article covers and who it helps, then the link on its own line. Sound like a real person sharing, not an ad.",
+  "hnTitle": "A factual Hacker News title, max 80 characters, no marketing language, no emoji."
+}`
+    const text = await callOpenRouter(prompt, 500)
+    if (!text) return fallback
+    const jsonStr = text.replace(/```(?:json)?/gi, '').trim()
+    const start = jsonStr.indexOf('{')
+    const end = jsonStr.lastIndexOf('}')
+    if (start === -1 || end === -1) return fallback
+    const parsed = JSON.parse(jsonStr.slice(start, end + 1))
+    const copy = {
+      x: String(parsed.x || fallback.x).slice(0, 280),
+      redditTitle: String(parsed.redditTitle || fallback.redditTitle).slice(0, 120),
+      redditBody: String(parsed.redditBody || fallback.redditBody),
+      hnTitle: String(parsed.hnTitle || fallback.hnTitle).slice(0, 100),
+    }
+    if (!copy.x.includes(url)) copy.x = `${copy.x.slice(0, 250 - url.length)} ${url}`
+    if (!copy.redditBody.includes(url)) copy.redditBody += `\n\n${url}`
+    return copy
+  } catch (e) {
+    console.warn('[Generator] 社媒文案生成失败，用模板兜底:', e?.message)
+    return fallback
+  }
+}
+

@@ -1,5 +1,6 @@
-import { generateSEOArticle, extractMetadata } from './generator'
+import { generateSEOArticle, extractMetadata, generateSocialCopy } from './generator'
 import { supabase } from '../supabase'
+import { redis, isRedisConfigured } from '../redis'
 
 const TABLE_KEYWORDS = 'seo_keywords'
 const TABLE_ARTICLES = 'seo_articles'
@@ -91,6 +92,23 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
     throw new Error(`文章保存失败: ${upsertError.message}`)
   }
 
+  // 社媒文案：文章存好后生成，存 Redis（key=seo:social:<articleId>）。失败不阻塞发布。
+  let socialCopy = null
+  try {
+    const url = `https://www.zkwatcher.top${articlePath}`
+    socialCopy = await generateSocialCopy({
+      title: metadata.title,
+      description: metadata.description,
+      keyword: effectiveKeyword,
+      url,
+    })
+    if (isRedisConfigured && socialCopy) {
+      await redis.set(`seo:social:${articleId}`, JSON.stringify(socialCopy))
+    }
+  } catch (e) {
+    console.warn('[Pipeline] 社媒文案生成/保存失败(忽略):', e?.message)
+  }
+
   return {
     success: true,
     keyword: effectiveKeyword,
@@ -98,5 +116,6 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
     metadata,
     contentLength: content.length,
     pagePath: articlePath,
+    socialCopy,
   }
 }
