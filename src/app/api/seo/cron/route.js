@@ -17,14 +17,18 @@ export const maxDuration = 300
  * - 热搜仅作为「话题灵感」，生成原创内容，不复制来源正文。
  */
 export async function GET(request) {
+  // 先记录"被调用"时间（鉴权前），用于区分 Vercel 没调用 vs 调用了但鉴权失败
+  try { await redis.set('seo:cron:lastattempt', new Date().toISOString()) } catch (e) { /* 忽略 */ }
+
   const secret = process.env.CRON_SECRET
   const auth = request.headers.get('authorization')
   if (!secret || auth !== `Bearer ${secret}`) {
+    try { await redis.set('seo:cron:lastresult', 'unauthorized') } catch (e) { /* 忽略 */ }
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 
   // 记录本次运行时间，便于巡检确认定时任务是否真的在跑
-  try { await redis.set('seo:cron:lastrun', new Date().toISOString()) } catch (e) { /* 忽略 */ }
+  try { await redis.set('seo:cron:lastrun', new Date().toISOString()); await redis.set('seo:cron:lastresult', 'authed') } catch (e) { /* 忽略 */ }
 
   if (!process.env.OPENROUTER_API_KEY) {
     return NextResponse.json({ success: true, skipped: 'no OPENROUTER_API_KEY configured' })
