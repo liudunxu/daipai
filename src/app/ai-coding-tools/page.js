@@ -1,6 +1,7 @@
 import ShareButtons from '../../components/ShareButtons'
 import RelatedTools from '../../components/RelatedTools'
 import { AdBanner } from '../../components/Ads'
+import AffiliateLink from '../../components/AffiliateLink'
 
 const TOOLS = [
   { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', desc: 'The most widely used AI pair-programmer: autocomplete and chat inside VS Code, JetBrains and more. Now has a free tier.', tags: ['Autocomplete', 'Free tier'] },
@@ -39,6 +40,16 @@ export default function AiCodingToolsPage() {
               </div>
             </a>
           ))}
+        </div>
+
+        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">
+          <h2 className="text-white font-bold mb-3 text-center">💰 Deals for developers</h2>
+          <p className="text-white/50 text-sm mb-4 text-center">Cloud compute, AI tools &amp; a book to level up</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <AffiliateLink offer="cloud-gpu" />
+            <AffiliateLink offer="ai-tool-referral" />
+            <AffiliateLink offer="llm-book" />
+          </div>
         </div>
 
         <AdBanner className="mb-6" />
