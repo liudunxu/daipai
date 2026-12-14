@@ -242,8 +242,8 @@ Return STRICT JSON only (no markdown fences, no commentary) with exactly these k
   "redditBody": "A casual first-person Reddit self-post body, 2-4 sentences: what the article covers and who it helps, then the link on its own line. Sound like a real person sharing, not an ad.",
   "hnTitle": "A factual Hacker News title, max 80 characters, no marketing language, no emoji."
 }`
-    // 1500 而非 500：带推理的免费模型会把小额度烧在思考上导致正文空返回
-    const text = await callOpenRouter(prompt, 1500)
+    // 与正文同额度 3000：实测 1500 仍被推理过程烧空（nemotron-ultra 正文成功、社媒空返回）
+    const text = await callOpenRouter(prompt, 3000)
     if (!text) return fallback
     const jsonStr = text.replace(/```(?:json)?/gi, '').trim()
     const start = jsonStr.indexOf('{')
