@@ -26,6 +26,9 @@ export default function SEOManagePage() {
   const [successData, setSuccessData] = useState({})
   const [showContentModal, setShowContentModal] = useState(false)
   const [contentModalData, setContentModalData] = useState({ title: '', content: '' })
+  const [socialKeyword, setSocialKeyword] = useState('')
+  const [socialModal, setSocialModal] = useState(null)
+  const [copiedLabel, setCopiedLabel] = useState('')
 
   // 获取存储的token
   const getToken = () => {
@@ -230,6 +233,43 @@ export default function SEOManagePage() {
     setShowContentModal(true)
   }
 
+  // 社媒文案：按需生成（X/Reddit/HN），弹窗一键复制供人工发帖
+  async function openSocialCopy(kw) {
+    const articleId = kw.pagePath && kw.pagePath.split('/').pop()
+    if (!articleId) {
+      alert('该文章还没有链接')
+      return
+    }
+    setSocialKeyword(kw.keyword)
+    try {
+      const res = await fetchWithToken('/api/seo/social', {
+        method: 'POST',
+        body: JSON.stringify({ articleId })
+      })
+      if (res.status === 401) {
+        alert('登录已过期，请重新登录')
+        handleLogout()
+        return
+      }
+      const data = await res.json()
+      if (data.success && data.copy) {
+        setCopiedLabel('')
+        setSocialModal({ keyword: kw.keyword, copy: data.copy })
+      } else {
+        alert('生成失败: ' + (data.error || '未知错误'))
+      }
+    } catch (error) {
+      console.error('社媒文案生成失败:', error)
+      alert('网络错误，请重试')
+    } finally {
+      setSocialKeyword('')
+    }
+  }
+
+  function copyText(label, text) {
+    navigator.clipboard.writeText(text).then(() => setCopiedLabel(label)).catch(() => alert('复制失败，请手动选择文本复制'))
+  }
+
   const statusColors = {
     pending: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30',
     done: 'bg-green-500/20 text-green-400 border-green-500/30'
@@ -392,6 +432,13 @@ export default function SEOManagePage() {
                               查看内容
                             </button>
                             <button
+                              onClick={() => openSocialCopy(kw)}
+                              disabled={!!socialKeyword || !!generatingKeyword}
+                              className="px-4 py-2 bg-purple-500/20 text-purple-400 rounded-lg hover:bg-purple-500/30 disabled:opacity-50"
+                            >
+                              {socialKeyword === kw.keyword ? '生成中...' : '社媒文案'}
+                            </button>
+                            <button
                               onClick={() => generateArticle(kw.keyword)}
                               disabled={!!generatingKeyword}
                               className="px-4 py-2 bg-orange-500/20 text-orange-400 rounded-lg hover:bg-orange-500/30 disabled:opacity-50"
@@ -516,6 +563,42 @@ export default function SEOManagePage() {
                 关闭
               </button>
             </div>
+          </div>
+        </div>
+      )}
+      {/* 社媒文案弹窗：X/Reddit/HN 一键复制，人工发帖引流 */}
+      {socialModal && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50" onClick={() => setSocialModal(null)}>
+          <div className="bg-[#1a1a2e] border border-white/10 rounded-2xl p-6 max-w-2xl w-full mx-4 shadow-2xl max-h-[80vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold text-white">社媒文案 · {socialModal.keyword}</h3>
+              <button
+                onClick={() => setSocialModal(null)}
+                className="text-white/60 hover:text-white text-2xl leading-none"
+              >
+                ×
+              </button>
+            </div>
+            {[
+              ['X / Twitter', socialModal.copy.x],
+              ['Reddit 标题', socialModal.copy.redditTitle],
+              ['Reddit 正文', socialModal.copy.redditBody],
+              ['Hacker News', socialModal.copy.hnTitle],
+            ].map(([label, text]) => (
+              <div key={label} className="mb-4">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-white/60 text-sm">{label}</span>
+                  <button
+                    onClick={() => copyText(label, text)}
+                    className="px-3 py-1 bg-white/10 text-white/80 hover:bg-white/20 rounded-lg text-sm"
+                  >
+                    {copiedLabel === label ? '已复制 ✓' : '复制'}
+                  </button>
+                </div>
+                <pre className="text-white/80 text-sm whitespace-pre-wrap break-words font-mono bg-white/5 rounded-xl p-3">{text}</pre>
+              </div>
+            ))}
+            <p className="text-white/40 text-xs">人工发布到对应平台（不自动发帖，防封号）。文案不满意可关闭后重新点击生成。</p>
           </div>
         </div>
       )}

@@ -6,7 +6,7 @@
 ---
 
 ## 🤖 已全自动 / 已完成（勿重复做）
-- **内容引擎**：每天 07:00 UTC 主跑 + 08:00 UTC 补位 `/api/seo/cron`，合计**每日 3 篇**英文文章（`SEO_DAILY_COUNT` 可调；按「今天已发布篇数」扣减目标，补位只补缺口；Redis 并发锁防撞车；**自适应时间预算**按本次实测单篇耗时决定能否再开一篇，不超 300s 函数上限；单篇失败由备用关键词补位，连续失败 2 次即停；免费模型按本次实测表现排序，成功过的优先），自动发布+sitemap+SSR；每篇自动配 X/Reddit/HN 社媒文案存 Redis（文章页管理栏一键复制）
+- **内容引擎**：每天 07:00 UTC 主跑 + 08:00 UTC 补位 `/api/seo/cron`，合计**每日 3 篇**英文文章（`SEO_DAILY_COUNT` 可调；按「今天已发布篇数」扣减目标，补位只补缺口；Redis 并发锁防撞车；**自适应时间预算**按本次实测单篇耗时决定能否再开一篇，不超 300s 函数上限；单篇失败由备用关键词补位，连续失败 2 次即停；免费模型按本次实测表现排序，成功过的优先），自动发布+sitemap+SSR+IndexNow 推送；X/Reddit/HN 社媒文案在 `/seo` 后台「社媒文案」按钮按需生成+一键复制（不占 cron 预算）
 - **运行摘要**：`/api/health` 的 `lastCronSummary` 直接给出上次 cron 的生成篇数 / **当日累计 `dailyTotal`** / 跳过原因（`time-budget`·`consecutive-failures`·`keywords-exhausted`·`no-pending-keywords`·`daily-target-met`·`already-running`）/ 关键词余量 `pendingTotal` / 模型表现（ok·fail·short），巡检不用翻 Vercel 日志
 - **文章质量**：提示词强制首行 H1 标题 + 正文 600–900 词（每节 ≥150 词）；正文低于 500 词视为偏短，自动换下一个免费模型重试（都不达标取最长）；单请求超时 25s→40s，避免长文被误杀
 - **关键词燃料**：`english-keywords.sql` + `english-keywords-2.sql`（~100 个英文长尾）已在 Supabase 执行

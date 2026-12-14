@@ -9,7 +9,7 @@
 export const MIN_ESTIMATE_MS = 60_000
 /** 还没有任何样本时的默认单篇估算 */
 export const DEFAULT_ESTIMATE_MS = 90_000
-/** 收尾余量：末篇社媒文案 + 写 Redis 摘要 */
+/** 收尾余量：写 Redis 摘要/模型记忆等收尾操作 */
 export const RESERVE_MS = 30_000
 
 /** 按本次已跑完的篇目估算下一篇耗时（取平均，避免被单次抖动带偏） */

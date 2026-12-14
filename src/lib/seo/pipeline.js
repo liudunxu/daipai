@@ -1,8 +1,7 @@
-import { generateSEOArticle, extractMetadata, generateSocialCopy } from './generator'
+import { generateSEOArticle, extractMetadata } from './generator'
 import { ensureLeadingH1 } from '../articleTitle'
 import { pingIndexNow } from '../indexnow'
 import { supabase } from '../supabase'
-import { redis, isRedisConfigured } from '../redis'
 
 const TABLE_KEYWORDS = 'seo_keywords'
 const TABLE_ARTICLES = 'seo_articles'
@@ -98,22 +97,8 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
     if (kwError) console.error('更新关键词状态失败:', kwError)
   }
 
-  // 社媒文案：文章存好后生成，存 Redis（key=seo:social:<articleId>）。失败不阻塞发布。
-  let socialCopy = null
-  try {
-    const url = `https://www.zkwatcher.top${articlePath}`
-    socialCopy = await generateSocialCopy({
-      title: metadata.title,
-      description: metadata.description,
-      keyword: effectiveKeyword,
-      url,
-    })
-    if (isRedisConfigured && socialCopy) {
-      await redis.set(`seo:social:${articleId}`, JSON.stringify(socialCopy))
-    }
-  } catch (e) {
-    console.warn('[Pipeline] 社媒文案生成/保存失败(忽略):', e?.message)
-  }
+  // 社媒文案改为按需生成（/seo 后台「社媒文案」按钮 → /api/seo/social POST），
+  // 不再占用 cron 时间预算——免费模型上社媒调用失败率高，白烧重试时间。
 
   // IndexNow：通知 Bing/Yandex 立即抓取新文章（失败不阻塞）
   await pingIndexNow(`https://www.zkwatcher.top${articlePath}`)
@@ -125,6 +110,5 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
     metadata,
     contentLength: content.length,
     pagePath: articlePath,
-    socialCopy,
   }
 }
