@@ -4,6 +4,7 @@ import FAQSchema, { homePageFAQs } from '../components/FAQSchema'
 import { CollectionPageSchema, PageContentSummary } from '../components/RAGTools'
 import { popularTools } from '../lib/relatedTools'
 import HomeNews from '../components/HomeNews'
+import { getLatestArticles } from '../lib/article'
 import { AdBanner } from '../components/Ads'
 import { t } from '../lib/i18n'
 
@@ -39,7 +40,7 @@ export async function generateMetadata() {
   }
 }
 
-export default function Home() {
+export default async function Home() {
   const cookieStore = cookies()
   const locale = cookieStore.get('locale')?.value || 'en'
   const isZh = locale === 'zh'
@@ -106,6 +107,8 @@ export default function Home() {
     },
   ]
 
+  const latestArticles = await getLatestArticles(6)
+
   const siteName = t('site.name', locale)
   const tagline = t('site.tagline', locale)
   const heroTags = isZh
@@ -157,6 +160,30 @@ export default function Home() {
         </header>
 
         <HomeNews />
+
+        {latestArticles.length > 0 && (
+          <section className="py-8 px-5">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-xl font-bold text-white mb-6 text-center">
+                {isZh ? '最新文章' : 'Latest Guides'}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {latestArticles.map((a) => (
+                  <a
+                    key={a.page_path || a.article_id}
+                    href={a.page_path || `/article/${a.article_id}`}
+                    className="block bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 rounded-xl p-4 transition-all"
+                  >
+                    <h3 className="text-white font-semibold text-sm mb-1">{a.title || a.keyword}</h3>
+                    {a.description && (
+                      <p className="text-white/50 text-xs line-clamp-2">{a.description}</p>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="py-8 px-5 bg-white/5">
           <div className="max-w-4xl mx-auto">

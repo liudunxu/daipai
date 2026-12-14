@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getArticleById, renderArticleHtml } from '../../../lib/article'
+import { getArticleById, renderArticleHtml, firstImage } from '../../../lib/article'
 import { relatedDirectories } from '../../../lib/articleLinks'
 import { AdBanner } from '../../../components/Ads'
 import ArticleAdminBar from './ArticleAdminBar'
@@ -51,6 +51,30 @@ export default async function ArticlePage({ params }) {
   // 老文章正文没有 H1（标题退化成裸关键词）：补一个，保证每页恰好一个 H1
   const hasH1 = /<h1[\s>]/i.test(html)
   const related = relatedDirectories(article.keyword)
+  // Article 结构化数据：让文章页有资格出富媒体搜索结果（此前只有 canonical/OG/Twitter）
+  const canonicalUrl = `https://www.zkwatcher.top/article/${encodeURIComponent(articleId)}`
+  const coverImage = firstImage(html)
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title || article.keyword,
+    description: article.description || '',
+    // 老文章可能没有 generated_at，缺日期时不下发该字段，避免结构化数据报「缺少 datePublished」
+    ...(article.generated_at
+      ? { datePublished: article.generated_at, dateModified: article.generated_at }
+      : {}),
+    author: { '@type': 'Organization', name: 'AIWatcher', url: 'https://www.zkwatcher.top' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'AIWatcher',
+      logo: { '@type': 'ImageObject', url: 'https://www.zkwatcher.top/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    keywords: article.keyword,
+    ...(coverImage ? { image: [coverImage] } : {}),
+  }
+  // 标题/摘要来自 LLM，转义 < 防止 JSON 里出现 </script> 截断脚本
+  const articleSchemaJson = JSON.stringify(articleSchema).replace(/</g, '\\u003c')
   const dateText = article.generated_at
     ? new Date(article.generated_at).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
     : ''
@@ -58,6 +82,7 @@ export default async function ArticlePage({ params }) {
   return (
     <div className="min-h-screen bg-[#f5f5f5] py-8 px-4">
       <style>{ARTICLE_CSS}</style>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleSchemaJson }} />
       <article className="max-w-[680px] mx-auto">
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           <div className="px-6 py-5">

@@ -18,6 +18,29 @@ export async function getArticleById(articleId) {
 }
 
 /**
+ * 最新文章列表（首页「Latest guides」区块用）。
+ * 文章此前只出现在 sitemap/RSS 里，公开页面没有任何内链；这里给首页提供数据。
+ * 失败返回空数组，不阻塞页面。
+ */
+export async function getLatestArticles(limit = 6) {
+  try {
+    const { data, error } = await supabase
+      .from('seo_articles')
+      .select('article_id, keyword, title, description, generated_at, page_path')
+      .order('generated_at', { ascending: false })
+      .limit(limit)
+    if (error) {
+      console.error('读取最新文章失败:', error.message)
+      return []
+    }
+    return (data || []).filter((a) => a.page_path || a.article_id)
+  } catch (e) {
+    console.error('读取最新文章异常:', e?.message)
+    return []
+  }
+}
+
+/**
  * 基础 XSS 清理：内容为 LLM/管理端生成，仍剥离脚本/iframe/事件属性/javascript: 协议。
  * 注：这是保守过滤，非完备 sanitizer；若未来开放用户投稿，应换 DOMPurify。
  */
