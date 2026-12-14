@@ -51,6 +51,15 @@ export async function GET() {
     result.lastCronRun = null
   }
 
+  // 最近一次 cron 的运行摘要（生成篇数/跳过原因/关键词余量/模型成败），巡检看这里即可，不用翻 Vercel 日志
+  try {
+    const summary = await redis.get('seo:cron:lastsummary')
+    // Upstash 客户端会自动反序列化 JSON，这里两种形态都兼容
+    result.lastCronSummary = typeof summary === 'string' ? JSON.parse(summary) : (summary || null)
+  } catch (e) {
+    result.lastCronSummary = null
+  }
+
   const healthy = result.supabase === 'ok' && result.redis === 'ok'
   return NextResponse.json(result, {
     status: healthy ? 200 : 503,

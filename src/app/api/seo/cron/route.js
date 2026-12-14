@@ -3,14 +3,42 @@ import { supabase } from '../../../../lib/supabase'
 import { redis } from '../../../../lib/redis'
 import { generateAndSaveArticle } from '../../../../lib/seo/pipeline'
 import { fetchTrendingTopics } from '../../../../lib/seo/trends'
+import { canStartAnother } from '../../../../lib/seo/budget'
+import { getModelRunStats } from '../../../../lib/seo/generator'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
 // 每日生成篇数：默认 3，可用 SEO_DAILY_COUNT 覆盖（上限 5，防函数超时/费用失控）
 const DAILY_COUNT = Math.min(Math.max(parseInt(process.env.SEO_DAILY_COUNT || '3', 10) || 3, 1), 5)
-// 时间预算：maxDuration=300s，超过 210s 不再开新篇，留余量给收尾
-const TIME_BUDGET_MS = 210_000
+// 失败补位：多取 1 个备用关键词，单篇失败时当天仍能补满篇数（失败的关键词保持 pending，明天自动重试）
+const SPARE = 1
+// 连续失败上限：免费模型整体不可用时及时止损，不白跑到底
+const MAX_CONSECUTIVE_FAILURES = 2
+// 时间预算上限：与本文件 maxDuration 一致；单篇耗时估算与收尾余量见 lib/seo/budget.js
+const MAX_DURATION_MS = maxDuration * 1000
+
+/**
+ * 摘要会经 /api/health 对外暴露：错误信息截断并抹掉疑似密钥，避免泄露请求细节。
+ */
+function sanitizeError(msg) {
+  return String(msg || 'unknown')
+    .replace(/sk-[A-Za-z0-9_-]{8,}/g, '[redacted]')
+    .replace(/Bearer\s+\S+/gi, 'Bearer [redacted]')
+    .slice(0, 200)
+}
+
+/**
+ * 把本次运行摘要写进 Redis（由 /api/health 的 lastCronSummary 暴露）。
+ * 目的：没跑满篇数时，巡检不用翻 Vercel 日志就能看出是时间预算、连续失败还是关键词不够。
+ */
+async function saveSummary(summary) {
+  try {
+    await redis.set('seo:cron:lastsummary', JSON.stringify({ time: new Date().toISOString(), ...summary }))
+  } catch (e) {
+    console.warn('[SEO Cron] 写运行摘要失败(忽略):', e?.message)
+  }
+}
 
 /**
  * 每日 SEO 文章自动生成（由 vercel.json 的 cron 触发）。
@@ -18,7 +46,8 @@ const TIME_BUDGET_MS = 210_000
  * 流程：抓热搜 → 过滤 AI/科技/财经话题 → 去重补进关键词队列 → 生成最多 DAILY_COUNT 篇原创科普文。
  * 成本与安全护栏：
  * - 仅当配置 CRON_SECRET 且请求携带正确 Bearer 才执行。
- * - 没配 LLM key 直接跳过，不产生费用；单篇失败即停，避免连环失败拖垮函数。
+ * - 没配 LLM key 直接跳过，不产生费用；单篇失败换备用关键词补位，连续失败 2 次即停。
+ * - 时间预算按本次实测单篇耗时自适应：跑满篇数就停，绝不跑到函数超时被强杀。
  * - 热搜仅作为「话题灵感」，生成原创内容，不复制来源正文。
  */
 export async function GET(request) {
@@ -36,6 +65,7 @@ export async function GET(request) {
   try { await redis.set('seo:cron:lastrun', new Date().toISOString()); await redis.set('seo:cron:lastresult', 'authed') } catch (e) { /* 忽略 */ }
 
   if (!process.env.OPENROUTER_API_KEY) {
+    await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'no-llm-key' })
     return NextResponse.json({ success: true, skipped: 'no OPENROUTER_API_KEY configured' })
   }
 
@@ -76,44 +106,88 @@ export async function GET(request) {
       trendDiag = `异常: ${e?.message}`
     }
 
-    // 2) 取最早的若干 pending 关键词，逐篇生成（默认 3 篇/天）
+    // 2) 取最早的若干 pending 关键词（多取 SPARE 个用于失败补位），跑满 DAILY_COUNT 篇即停
     const { data: pending, error } = await supabase
       .from('seo_keywords')
       .select('keyword')
       .eq('status', 'pending')
       .order('created_at', { ascending: true })
-      .limit(DAILY_COUNT)
+      .limit(DAILY_COUNT + SPARE)
 
     if (error) {
+      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'db-error', error: sanitizeError(error.message) })
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
     }
+
+    // 队列余量：便于巡检提前发现「关键词池见底」
+    const { count: pendingTotal } = await supabase
+      .from('seo_keywords')
+      .select('keyword', { count: 'exact', head: true })
+      .eq('status', 'pending')
+
     if (!pending || pending.length === 0) {
+      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'no-pending-keywords', pendingTotal: pendingTotal ?? 0 })
       return NextResponse.json({ success: true, skipped: 'no pending keywords', addedTrends })
     }
 
     const startedAt = Date.now()
     const results = []
+    const durations = [] // 成功篇目的单篇耗时，用于估算还能不能开新篇
+    let skipped = null
+    let consecutiveFailures = 0
+
     for (const row of pending) {
-      if (Date.now() - startedAt > TIME_BUDGET_MS) {
-        console.warn('[SEO Cron] 时间预算用尽，剩余关键词留到明天')
+      if (results.filter(r => r.success).length >= DAILY_COUNT) break
+      if (!canStartAnother({ elapsedMs: Date.now() - startedAt, durations, maxDurationMs: MAX_DURATION_MS })) {
+        console.warn('[SEO Cron] 剩余时间不够再跑一篇，剩余关键词留到明天')
+        skipped = 'time-budget'
         break
       }
+      const t0 = Date.now()
       try {
         console.log('[SEO Cron] 开始生成:', row.keyword)
         const result = await generateAndSaveArticle({ keyword: row.keyword })
         console.log('[SEO Cron] 生成完成:', result.pagePath)
         results.push(result)
+        durations.push(Date.now() - t0)
+        consecutiveFailures = 0
       } catch (e) {
-        console.error('[SEO Cron] 生成失败(停止后续):', row.keyword, e?.message)
+        console.error('[SEO Cron] 生成失败:', row.keyword, e?.message)
         results.push({ success: false, keyword: row.keyword, error: e?.message })
-        break
+        consecutiveFailures++
+        if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+          console.warn('[SEO Cron] 连续失败达上限，停止本次运行')
+          skipped = 'consecutive-failures'
+          break
+        }
       }
     }
 
     const generated = results.filter(r => r.success).length
-    return NextResponse.json({ success: generated > 0, generated, target: DAILY_COUNT, addedTrends, trendDiag, results })
+    if (!skipped && generated < DAILY_COUNT) skipped = 'keywords-exhausted'
+
+    await saveSummary({
+      target: DAILY_COUNT,
+      generated,
+      attempted: results.length,
+      skipped,
+      pendingTotal: pendingTotal ?? null,
+      addedTrends,
+      trendDiag,
+      durationMs: Date.now() - startedAt,
+      results: results.map(r => ({
+        keyword: r.keyword,
+        ok: !!r.success,
+        pagePath: r.pagePath,
+        error: r.success ? undefined : sanitizeError(r.error),
+      })),
+      models: getModelRunStats(),
+    })
+
+    return NextResponse.json({ success: generated > 0, generated, target: DAILY_COUNT, addedTrends, trendDiag, skipped, results })
   } catch (error) {
     console.error('[SEO Cron] 生成失败:', error)
+    await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'exception', error: sanitizeError(error?.message) })
     return NextResponse.json({ success: false, error: error.message }, { status: 500 })
   }
 }

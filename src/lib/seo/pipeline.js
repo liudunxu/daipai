@@ -67,14 +67,8 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
   const articlePath = `/article/${articleId}`
   const now = new Date().toISOString()
 
-  if (keyword) {
-    const { error: kwError } = await supabase
-      .from(TABLE_KEYWORDS)
-      .update({ status: 'done', updated_at: now, generated_at: now, page_path: articlePath, article_id: articleId })
-      .eq('keyword', keyword)
-    if (kwError) console.error('更新关键词状态失败:', kwError)
-  }
-
+  // 先落文章、再把关键词标记为完成：文章存失败或函数被强杀时，关键词仍是 pending 明天自动重试，
+  // 不会白白吃掉一个关键词。
   const { error: upsertError } = await supabase
     .from(TABLE_ARTICLES)
     .upsert({
@@ -90,6 +84,14 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
 
   if (upsertError) {
     throw new Error(`文章保存失败: ${upsertError.message}`)
+  }
+
+  if (keyword) {
+    const { error: kwError } = await supabase
+      .from(TABLE_KEYWORDS)
+      .update({ status: 'done', updated_at: now, generated_at: now, page_path: articlePath, article_id: articleId })
+      .eq('keyword', keyword)
+    if (kwError) console.error('更新关键词状态失败:', kwError)
   }
 
   // 社媒文案：文章存好后生成，存 Redis（key=seo:social:<articleId>）。失败不阻塞发布。

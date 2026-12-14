@@ -6,18 +6,48 @@ import OpenAI from 'openai'
 const NON_TEXT = /lyria|whisper|tts|audio|vision|-vl\b|omni|embed|image/i
 const PREFER_CN = /baidu|ernie|qwen|deepseek|glm|zhipu|moonshot|kimi|gemma|llama|nemotron|mistral|yi-/i
 
+// 模型列表缓存：一次函数调用内要调多次（每篇文章 2 次），不必每次重拉；
+// 也避免中途某次拉取失败就把整篇文章判死。
+const MODEL_LIST_TTL_MS = 10 * 60 * 1000
+let modelListCache = null
+let modelListCachedAt = 0
+
 async function getAvailableFreeModels() {
+  if (modelListCache && Date.now() - modelListCachedAt < MODEL_LIST_TTL_MS) return modelListCache
   try {
     const res = await fetch('https://openrouter.ai/api/v1/models', { signal: AbortSignal.timeout(8000) })
     const json = await res.json()
-    return (json.data || [])
+    modelListCache = (json.data || [])
       .filter(m => m.pricing && Number(m.pricing.prompt) === 0 && Number(m.pricing.completion) === 0)
       .map(m => m.id)
       .filter(id => !NON_TEXT.test(id))
+    modelListCachedAt = Date.now()
+    return modelListCache
   } catch (e) {
     console.warn('[Generator] 获取模型列表失败:', e?.message)
-    return []
+    return modelListCache || [] // 拉取失败时沿用上次缓存；只有首次就失败才返回空
   }
+}
+
+// 本次函数调用内的模型实测表现：成功过的优先再试，失败过的排到最后。
+// 只调整尝试顺序，不改变可用模型集合——避免每次调用都先在慢/挂掉的模型上白等一个 25s 超时。
+const runStats = { ok: {}, fail: {} }
+
+/** 本次运行的模型成败统计（cron 写运行摘要用） */
+export function getModelRunStats() {
+  return { ok: { ...runStats.ok }, fail: { ...runStats.fail } }
+}
+
+/**
+ * 排列尝试顺序：中文能力强的优先 → 环境变量指定的模型 → 本次实测表现加权。
+ * 排序稳定，同分保持原有偏好顺序。stats 可注入，便于单测。
+ */
+export function orderModels(available, stats = runStats) {
+  let models = [...available].sort((a, b) => (PREFER_CN.test(b) ? 1 : 0) - (PREFER_CN.test(a) ? 1 : 0))
+  const preferred = process.env.OPENROUTER_MODEL
+  if (preferred && available.includes(preferred)) models = [preferred, ...models.filter(m => m !== preferred)]
+  const score = (m) => (stats.ok[m] ? 2 : 0) - (stats.fail[m] ? 1 : 0)
+  return models.sort((a, b) => score(b) - score(a))
 }
 
 // 懒加载客户端：缺少 API key 时不在模块加载期 new OpenAI()，
@@ -48,10 +78,7 @@ async function callOpenRouter(prompt, maxTokens) {
   if (!client) return null
   const available = await getAvailableFreeModels()
   if (available.length === 0) throw new Error('OpenRouter 当前无可用免费模型')
-  // 排序：中文能力强的优先
-  let models = [...available].sort((a, b) => (PREFER_CN.test(b) ? 1 : 0) - (PREFER_CN.test(a) ? 1 : 0))
-  const preferred = process.env.OPENROUTER_MODEL
-  if (preferred && available.includes(preferred)) models = [preferred, ...models.filter(m => m !== preferred)]
+  const models = orderModels(available)
   let lastErr
   for (const model of models.slice(0, 3)) {
     try {
@@ -62,10 +89,14 @@ async function callOpenRouter(prompt, maxTokens) {
       })
       const text = completion.choices?.[0]?.message?.content
       if (text) {
+        runStats.ok[model] = (runStats.ok[model] || 0) + 1
         console.log('[Generator] OpenRouter 成功:', model)
         return text
       }
+      // 返回空内容同样记为失败，下次调用排后
+      runStats.fail[model] = (runStats.fail[model] || 0) + 1
     } catch (e) {
+      runStats.fail[model] = (runStats.fail[model] || 0) + 1
       lastErr = e
       console.warn('[Generator] 模型失败:', model, e?.message)
     }
