@@ -39,7 +39,7 @@
 - [ ] 每日巡检确认文章数 +3、`lastCronRun` 为当天（Vercel cron 可能浮动几十分钟，正常）；没跑满先看 `lastCronSummary.skipped`
 - [ ] 关键词池余量看 `lastCronSummary.pendingTotal`：低于 30 就去 Supabase 跑 `scripts/english-keywords-2.sql`（+65 个英文长尾）
 - [ ] 12/15 复核：12/14 巡检发现 12/9–12/13 实际每天只落 2 篇（疑似旧 210s 预算卡掉第 3 篇），已改自适应预算 + 模型实测排序，次日看 `lastCronSummary` 验证是否稳定 3 篇、`models.short` 是否为空
-- [ ] 存量 14 篇（12/7–12/13）篇幅仅 270–450 词且多数无 H1：是否按新规则重写待定（重写会换新 URL，旧链接 404）
+- [x] 存量 14 篇重写：`rewrite-thin-articles.sql` 已于 12/14 在 Supabase 执行（14 个关键词重置 pending）。每天 3 篇按新规则自动重写，约 5 天完成（12/18–12/19）；按 keyword upsert 覆盖旧文、换新 URL、旧链接 404（未被收录，损失小）。进度看 `lastCronSummary.results` 是否轮到这些关键词
 - [ ] 等 Google 收录英文内容（约 2–4 周起量）
 - [ ] GA4 把 `affiliate_click` / `lead_open` 设为转化
 
