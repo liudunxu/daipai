@@ -15,6 +15,7 @@
 - **每日巡检**：07:30 UTC 检查文章数/云服务/广告位/Cron，异常才提醒
 - **广告**：AdSense 4 广告位 + Auto Ads，`ads.txt` 正确
 - **英文化**：全站页面/新闻源（TechCrunch/Verge/VentureBeat 等）/文章/404/RSS/内链，默认 locale=en
+- **IndexNow 加速收录**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量已推 `scripts/indexnow-push.js`
 - **9 个 SEO 目录页**：`/chinese-ai` `/free-ai-tools` `/ai-art-tools` `/ai-coding-tools` `/ai-assistants` `/ai-voice-tools` `/ai-video-tools` `/ai-productivity-tools` `/ai-search-tools`
 - **7 个互动页**：AI 替代指数/图灵测试/AI 井字棋/提示词生成器/大模型对比/绘画提示词库/周报生成器
 - **邮件订阅**：`subscribers.sql` 已跑，页脚表单可用
@@ -24,13 +25,14 @@
 ---
 
 ## 🔴 唯一剩余动作（决定返佣能否收到钱，必须用户本人）
-- [ ] **注册返佣账号并拿推广链接**（身份/收款/KYC 须本人，AI 无法代注册）：
-  1. **DigitalOcean**（digitalocean.com/affiliates）— 月消费 10% × 12 个月，算力受众对口
-  2. **Semrush**（semrush.com/partners）— $200/成交，SEO/AI 内容站对口
-  3. （备选）Vultr（$35/推荐）、ElevenLabs（22%×12月）、Jasper/Copy.ai/Surfer（30–45% 循环）
+- [ ] **注册返佣账号并拿推广链接**（身份/收款/KYC 须本人，AI 无法代注册），按来钱快慢：
+  1. **Amazon Associates**（affiliate-program.amazon.com）— 最快，~5 分钟申请无复杂 KYC；拿 tracking ID 填 `offers.js` 的 `AMAZON_TAG`，3 个书籍位立即带佣
+  2. **DigitalOcean**（digitalocean.com/affiliates）— 月消费 10% × 12 个月，算力受众对口
+  3. **Semrush**（semrush.com/partners）— $200/成交，SEO/AI 内容站对口
+  4. （备选）Vultr（$35/推荐）、ElevenLabs（22%×12月）、Jasper/Copy.ai/Surfer（30–45% 循环）
 - [ ] **填链接**：把推广链接贴进 `src/lib/offers.js` 对应 `url` 并把 `enabled` 改 `true`：
   - `cloud-gpu`（DO/Vultr）、`ai-tool-referral`（Semrush/ElevenLabs 等）、`stock-open-account`（暂不开，英文券商合规复杂）
-  - 书籍位（`ai-book`/`llm-book`/`prompt-book`）现为裸京东链接，开京东联盟后换跟踪链接才有佣金
+  - 书籍位（`ai-book`/`llm-book`/`prompt-book`）现为 Amazon 搜索链接，填 `AMAZON_TAG` 即带佣
 - [ ] **查 AdSense 后台**：确认曝光/收入、网站「就绪」。收入数字只在 AdSense 后台，代码看不到。
 
 > 拿到链接发我，我填好、构建、上线、验证。
@@ -41,7 +43,7 @@
 - [x] 12/14 补位验证通过：手动触发补位跑 `doneBefore:2 → generated:1 → dailyTotal:3`，关键词正是回填后的 `how to use ChatGPT`（重写优先级生效，12/18 左右 14 篇重写完）。失败原因已可见：gemma 系 `429 Provider returned error`（共享免费池限流，多模型兜底已覆盖）、nemotron 系偶发 `empty content`。社媒文案仍走模板兜底，max_tokens 已提到 3000 观察明天是否恢复 LLM 文案
 - [x] 存量 14 篇重写：`rewrite-thin-articles.sql` 已于 12/14 在 Supabase 执行，当天已重写 2 篇（ChatGPT vs Claude / best AI tools for coding）。按 keyword upsert 覆盖旧文、换新 URL、旧链接 404（未被收录，损失小）。进度看 `lastCronSummary.results`
 - [x] 重写优先级回填 SQL 已执行并验证：12/14 补位跑取到的正是 `how to use ChatGPT`，14 篇约 12/18 重写完
-- [ ] 等 Google 收录英文内容（约 2–4 周起量）
+- [ ] **Google Search Console（当前最高杠杆的引流动作）**：站点尚未验证 GSC（无 meta/验证文件）。去 search.google.com/search-console 添加 zkwatcher.top → DNS 或文件验证 → 提交 sitemap.xml → 对首页/9个目录页/新文章手动 Request Indexing。旧中文页已全 404（索引残留数周内自清），新英文页收录靠 GSC 加速，被动等需 2–4 周
 - [ ] GA4 把 `affiliate_click` / `lead_open` 设为转化
 
 ## ⏳ 规模期再做（收益低/风险高，延后）

@@ -1,55 +1,37 @@
-# AI观察 · 变现接入清单（最终目标：赚钱）
+# AIWatcher · 变现清单（目标：赚钱）
 
-站点已转向 AI 主题（AI观察 / AIWatcher）。代码侧变现管道已修通并验证，**广告已在线**。
-剩下主要是「账号侧」配置——推广链接 / 二维码 / 返佣账号，这些代码替代不了。按「来钱快慢 + 单价」排序。
+英文 AI 站，面向 Google/Bing 海外高 CPC 流量。代码侧管道已全通：广告在线、返佣位预留、点击埋点已接、新文章 IndexNow 自动推送。
+**剩余全是账号侧动作**（须本人注册）。按「来钱快慢 + 费力程度」排序。
 
 > 配置集中在几个文件，改一处全站生效：
-> - 广告位：`src/lib/monetization.js`（AdSense）+ `src/lib/baidu-slots.js`（百度联盟）
-> - 返佣链接：`src/lib/offers.js`
-> - 微信群/知识星球：`src/lib/lead.js`
+> - 返佣链接：`src/lib/offers.js`（含 `AMAZON_TAG`、`TOOL_AFFILIATE` 工具覆盖表）
+> - 广告位：`src/lib/monetization.js`（AdSense）
+> - 埋点：`src/lib/track.js`（GA4 `affiliate_click` / `lead_open`，记得在 GA4 里设为转化）
 
 ---
 
-## 1. Google AdSense（✅ 已在线，最快见钱）
-4 个广告单元 ID 已写入默认值，`ads.txt` 正确，广告已铺到主要内容页 / 文章页 / 互动页。
+## 0. 流量先行（没流量一切为零）
+- [ ] **Google Search Console（10 分钟，最高杠杆）**：search.google.com/search-console → 添加 `zkwatcher.top` → DNS 或文件验证 → 提交 `sitemap.xml` → 对首页/目录页/新文章 Request Indexing。被动等收录要 2–4 周，GSC 能显著提前。
+- [x] **IndexNow**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量 URL 跑一次 `node scripts/indexnow-push.js`。
+- [ ] **人工社媒**：文章页管理栏一键复制 X/Reddit/HN 文案，每天挑 1 篇发（不自动发帖，防封号）。
 
-**✅ Auto Ads 已开启**（推荐配置，兼顾收入与体验）：
-- 自动广告总开关：开
-- 意向驱动/广告意向：**关**（避免把正文词改成广告链接，伤 AI 技术文的专业感）
-- 锚定广告：开，仅限底部；侧边栏广告：先关；穿插广告：开，频次 1 分钟
-- 页内：横幅 + 多重广告开；数量上限中；最小间距 ~400–530px；文章页找更多位置开；允许 Google 优化现有广告开
-- Auto Ads 与手动广告位一起跑，不冲突；无需改代码。
+## 1. Amazon Associates（最快的第一个美元，申请 ~5 分钟）
+affiliate-program.amazon.com → 注册（填站点 URL 即可，无复杂 KYC）→ 拿 tracking ID（形如 `aiwatcher-20`）→ 填进 `src/lib/offers.js` 的 `AMAZON_TAG`。
+`/ai` 页 3 个书籍位**立即带佣**（图书佣金 ~4–8%，意图流量转化好）。后续 AI 硬件/外设/书籍都可挂 Amazon 链接。
 
-## 2. 高单价返佣（单价远高于展示广告，重点）
-`src/lib/offers.js` 已预留，拿到真实推广链接后把 `enabled` 改 `true`：
-- **`cloud-gpu` 云服务器/GPU 算力**：阿里云/腾讯云/火山引擎返佣，AI 站长受众精准，单价高。
-- **`ai-tool-referral` AI 工具返佣**：部分 AI 工具有推荐计划。
-- **`stock-open-account` 券商开户 CPA**：单价最高，但必须真实合规开户链接。
-- **AI 书籍**（`ai-book`/`llm-book`/`prompt-book`）：已挂 `/ai` 页，开通京东联盟后把裸搜索链接换成带跟踪的推广链接即可返佣。
+## 2. 高单价返佣（并行注册，KYC 需数天）
+拿到链接贴进 `src/lib/offers.js` 对应 `url` 并 `enabled: true`：
+- **DigitalOcean**（digitalocean.com/affiliates）：月消费 10% × 12 个月，算力受众对口 → `cloud-gpu`
+- **Semrush**（semrush.com/partners）：$200/成交，SEO/AI 内容站对口 → `ai-tool-referral`
+- 备选：Vultr（$35/推荐）、ElevenLabs（22% × 12 月）、Jasper/Copy.ai/Surfer（30–45% 循环）
+- 拿到某工具专属 affiliate 链接：`TOOL_AFFILIATE` 加一行，全站同名工具卡片自动换链，不用翻页面。
 
-> 点击已埋点（GA4 `affiliate_click` + 百度统计），可衡量转化。
+## 3. AdSense（✅ 已在线，被动收入）
+4 广告单元 + Auto Ads，`ads.txt` 正确。收入数字只在 AdSense 后台，确认站点状态「就绪」、曝光/点击正常。
 
-## 3. 百度联盟（中文流量补充，bdunion.txt 已验证）
-1. union.baidu.com → 代码位 → 复制**异步**代码（含 `document.write` 的同步代码会被拒绝）。
-2. 粘贴到 `src/lib/baidu-slots.js` 对应字段。中文用户优先出百度广告，未配置回退 AdSense。
-
-## 4. 微信群 / 知识星球（付费服务线索）
-1. 二维码放 `public/`，Vercel 设 `NEXT_PUBLIC_WECHAT_GROUP_QR` / `NEXT_PUBLIC_PLANET_QR`。
-2. `/nav` 自动出现入口，打开埋点 `lead_open`。
-
----
-
-## 流量引擎（✅ 已自动运转）
-- **每日文章 Cron**（07:00 UTC）：抓 12 源热搜 → 过滤 AI/科技/财经 → 补关键词 → OpenRouter 免费模型写 1 篇原创文（带广告位）→ 进 sitemap（SSR）。
-- **云服务保活**（06:00 UTC）+ **每日巡检**（07:30 UTC，异常才提醒）。
-- 依赖：`CRON_SECRET`、`OPENROUTER_API_KEY`（已配）。
-
-## 转化埋点（已接好）
-`src/lib/track.js` 双写 GA4 + 百度统计：`affiliate_click`、`lead_open`。在统计里设为转化即可衡量。
-
----
+## 已不适用（中文时代渠道，英文转型后放弃）
+- 百度联盟 / 京东联盟 / 微信群 / 知识星球：`baidu-slots.js`、`lead.js` 保留但不再投入。
+- 券商开户 CPA：英文券商合规复杂，暂不开（`stock-open-account` 保持 false）。
 
 ## 规模期再做（现在收益低/风险高）
-- **静态化渲染**：根布局 `cookies()` 让页面全动态；日 UV 上千后再改，省成本 + 提速。
-- **真实 13F 数据**：`/guru` 目前示例数据（已诚实标注），接 SEC/WhaleWisdom 后可做付费订阅。
-- **邮件订阅 / 推送**：沉淀回访流量，长期变现。
+- 根布局静态化（日 UV 上千后）；`/guru` 真实 13F + 付费订阅；邮件订阅沉淀回访变现。

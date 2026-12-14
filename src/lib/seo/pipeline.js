@@ -1,5 +1,6 @@
 import { generateSEOArticle, extractMetadata, generateSocialCopy } from './generator'
 import { ensureLeadingH1 } from '../articleTitle'
+import { pingIndexNow } from '../indexnow'
 import { supabase } from '../supabase'
 import { redis, isRedisConfigured } from '../redis'
 
@@ -113,6 +114,9 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
   } catch (e) {
     console.warn('[Pipeline] 社媒文案生成/保存失败(忽略):', e?.message)
   }
+
+  // IndexNow：通知 Bing/Yandex 立即抓取新文章（失败不阻塞）
+  await pingIndexNow(`https://www.zkwatcher.top${articlePath}`)
 
   return {
     success: true,
