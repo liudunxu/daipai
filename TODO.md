@@ -39,7 +39,8 @@
 - [ ] 每日巡检看 `lastCronSummary.dailyTotal` = 3（07:00 主跑 + 08:00 补位合计；Vercel cron 可能浮动几十分钟，正常）；没跑满先看 `skipped`
 - [ ] 关键词池余量看 `lastCronSummary.pendingTotal`（12/14 余 112）：第二批已执行，低于 30 再准备下一批关键词
 - [ ] 12/14 实测：质量规则生效（`models.short` 空、新文规范 H1 + ~800 词），但单篇含重试 ~126s，300s 内只落 2 篇（`time-budget` 正确拒第 3 篇）。已加 **08:00 UTC 补位 cron**（按当日已发布扣减 + 并发锁）。**今天补位跑完验证 `dailyTotal=3`**；若补位撞锁被跳过（`already-running`），把补位挪到 08:30
-- [x] 存量 14 篇重写：`rewrite-thin-articles.sql` 已于 12/14 在 Supabase 执行（14 个关键词重置 pending）。每天 3 篇按新规则自动重写，约 5 天完成（12/18–12/19）；按 keyword upsert 覆盖旧文、换新 URL、旧链接 404（未被收录，损失小）。进度看 `lastCronSummary.results` 是否轮到这些关键词
+- [x] 存量 14 篇重写：`rewrite-thin-articles.sql` 已于 12/14 在 Supabase 执行，当天已重写 2 篇（ChatGPT vs Claude / best AI tools for coding）。按 keyword upsert 覆盖旧文、换新 URL、旧链接 404（未被收录，损失小）。进度看 `lastCronSummary.results`
+- [ ] **再跑 `scripts/prioritize-rewrite-keywords.sql`**：第一批关键词 created_at 全相同，14 个重写词与 26 个未消耗词打平、顺序随机；回填 created_at 后才能保证约 5 天重写完（12/18–12/19）。应显示 UPDATE 14
 - [ ] 等 Google 收录英文内容（约 2–4 周起量）
 - [ ] GA4 把 `affiliate_click` / `lead_open` 设为转化
 
