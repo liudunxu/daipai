@@ -5,7 +5,8 @@ export async function generateMetadata({ params }) {
   const articleId = params?.keyword || ''
   const article = await getArticleById(articleId)
 
-  const title = article?.title || decodeURIComponent(articleId)
+  // getArticleById 已解析过标题（DB title → 正文 H1 → 关键词兜底）；文章不存在时给中性标题，不暴露 articleId
+  const title = article?.title || 'AI Guide'
   const description = article?.description || 'A plain-English guide'
   const canonicalUrl = `https://www.zkwatcher.top/article/${encodeURIComponent(articleId)}`
   const image = article ? firstImage(renderArticleHtml(article.content)) : ''

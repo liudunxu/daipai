@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getArticleById, renderArticleHtml, firstImage } from '../../../lib/article'
+import { ensureLeadingH1 } from '../../../lib/articleTitle'
 import { relatedDirectories } from '../../../lib/articleLinks'
 import { AdBanner } from '../../../components/Ads'
 import ArticleAdminBar from './ArticleAdminBar'
@@ -47,8 +48,9 @@ export default async function ArticlePage({ params }) {
     )
   }
 
-  const html = renderArticleHtml(article.content)
-  // 老文章正文没有 H1（标题退化成裸关键词）：补一个，保证每页恰好一个 H1
+  // 正文保证有且只有一个规范 H1：老文章缺 H1、或 H1 退化成裸关键词时按解析后的标题补/换
+  const html = renderArticleHtml(ensureLeadingH1(article.content, article.title, article.keyword))
+  // 兜底：万一正文仍无 H1（标题为空等极端情况），用 JSX 再补一个
   const hasH1 = /<h1[\s>]/i.test(html)
   const related = relatedDirectories(article.keyword)
   // Article 结构化数据：让文章页有资格出富媒体搜索结果（此前只有 canonical/OG/Twitter）
@@ -57,7 +59,7 @@ export default async function ArticlePage({ params }) {
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: article.title || article.keyword,
+    headline: article.title,
     description: article.description || '',
     // 老文章可能没有 generated_at，缺日期时不下发该字段，避免结构化数据报「缺少 datePublished」
     ...(article.generated_at

@@ -1,4 +1,5 @@
 import { generateSEOArticle, extractMetadata, generateSocialCopy } from './generator'
+import { ensureLeadingH1 } from '../articleTitle'
 import { supabase } from '../supabase'
 import { redis, isRedisConfigured } from '../redis'
 
@@ -62,6 +63,8 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
   const content = await generateSEOArticle(effectiveKeyword, userContent)
   const fixedContent = await validateAndFixImages(content, effectiveKeyword)
   const metadata = await extractMetadata(fixedContent, effectiveKeyword, userContent)
+  // 正文保证有一个规范 H1：模型漏写、或把 H1 写成裸关键词时补/换，页面 H1 与标题保持一致
+  const finalContent = ensureLeadingH1(fixedContent, metadata.title, effectiveKeyword)
 
   const articleId = generateShortId()
   const articlePath = `/article/${articleId}`
@@ -75,10 +78,10 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
       keyword: effectiveKeyword,
       title: metadata.title,
       description: metadata.description,
-      content: fixedContent,
+      content: finalContent,
       page_path: articlePath,
       generated_at: now,
-      word_count: fixedContent.length,
+      word_count: finalContent.length,
       article_id: articleId,
     }, { onConflict: 'keyword' })
 

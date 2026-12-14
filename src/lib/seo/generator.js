@@ -1,4 +1,5 @@
 import OpenAI from 'openai'
+import { resolveArticleTitle } from '../articleTitle'
 
 // 免费模型在 OpenRouter 上轮换频繁（会随时下线），不能写死：
 // 生成时动态拉取当前可用的免费模型，再按「中文能力强」优先排序尝试。
@@ -162,8 +163,12 @@ function buildGeneratePrompt(keyword, userContent) {
 - Keep paragraphs to 2-3 sentences.
 - Use **bold** for key takeaways.
 
+## Title (mandatory)
+- The VERY FIRST line of your output must be the article title as an H1: "# Your Title". Nothing before it — no preamble, no blank line, no image.
+- Write a real headline, never the bare keyword: 45-65 characters, Title Case, contains "${keyword}" phrased naturally, no surrounding quotes, no trailing period, no bold or other markdown inside the title.
+- Good: "# Best Free AI Tools You Can Start Using Today". Bad: "# best free ai tools".
+
 ## Structure
-- Title: curiosity or a clear promise (e.g. "What Is X? A Plain-English Guide"). Output it as the very first line as an H1: "# Title".
 - Intro: 1-2 sentences stating the core point and what the reader gains. Keep it under 160 characters (it becomes the meta description). Separate it from the body with a blank line.
 - Body: 3-4 sections. Each: H2 heading ("## 1. ...") -> bold core sentence -> 1-2 explanatory paragraphs (80-120 words, full sentences, concrete examples) -> 2-4 bullet points written as complete sentences -> a relevant image.
 - Conclusion: 3 bold key takeaways + one actionable suggestion. No filler.
@@ -184,15 +189,15 @@ function buildGeneratePrompt(keyword, userContent) {
 - Blank lines between paragraphs, especially around intro and conclusion.
 
 ## Output
-Output only the article, no preamble. End with a cover image line: ![cover](URL) for social sharing.`
+Output only the article, no preamble. The first line must be the "# Title" H1. End with a cover image line: ![cover](URL) for social sharing.`
 }
 
 
 export async function extractMetadata(content, keyword, userContent) {
   // 直接从正文解析标题/摘要（不再额外调 LLM，省时且稳定；正文已含 # 标题）
-  const titleMatch = content.match(/^#\s+(.+)$/m)
+  // 标题取正文 H1；模型漏写 H1 或只写了裸关键词时用关键词兜底，不再退化成裸关键词
   const firstParagraph = content.match(/^[^#\n]+$/m)
-  const title = (titleMatch?.[1] || keyword).trim()
+  const title = resolveArticleTitle({ keyword, content })
   const description = (firstParagraph?.[0] || `${keyword}专业解读`).replace(/[#*`]/g, '').trim().slice(0, 120)
   return {
     title,

@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { resolveArticleTitle } from './articleTitle'
 import { marked } from 'marked'
 
 marked.setOptions({ gfm: true, breaks: true })
@@ -14,7 +15,9 @@ export async function getArticleById(articleId) {
   if (error && error.code !== 'PGRST116') {
     console.error('读取文章失败:', error.message)
   }
-  return data || null
+  if (!data) return null
+  // 存量文章 title 可能是裸关键词（模型漏写 H1 时的退化值）：统一解析后再交给页面
+  return { ...data, title: resolveArticleTitle(data) }
 }
 
 /**
@@ -26,14 +29,17 @@ export async function getLatestArticles(limit = 6) {
   try {
     const { data, error } = await supabase
       .from('seo_articles')
-      .select('article_id, keyword, title, description, generated_at, page_path')
+      .select('article_id, keyword, title, description, generated_at, page_path, content')
       .order('generated_at', { ascending: false })
       .limit(limit)
     if (error) {
       console.error('读取最新文章失败:', error.message)
       return []
     }
-    return (data || []).filter((a) => a.page_path || a.article_id)
+    return (data || [])
+      .filter((a) => a.page_path || a.article_id)
+      // 标题同样走解析（要读正文里的 H1）；content 只用于解析，不往下传
+      .map(({ content, ...rest }) => ({ ...rest, title: resolveArticleTitle({ ...rest, content }) }))
   } catch (e) {
     console.error('读取最新文章异常:', e?.message)
     return []
