@@ -4,6 +4,7 @@ import BaiduAnalytics from '../components/BaiduAnalytics'
 import BaiduUnionScript from '../components/BaiduAd'
 import GoogleAdSense from '../components/GoogleAdSense'
 import GoogleAnalytics from '../components/GoogleAnalytics'
+import OutboundTracker from '../components/OutboundTracker'
 import { OrganizationSchema, WebSiteSchema } from '../components/SchemaMarkup'
 import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
@@ -61,6 +62,7 @@ export default function RootLayout({ children }) {
         </I18nProvider>
         <GoogleAdSense />
         <GoogleAnalytics />
+        <OutboundTracker />
         {isZh && <BaiduAnalytics />}
         {isZh && <BaiduUnionScript />}
       </body>

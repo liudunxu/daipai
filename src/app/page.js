@@ -4,6 +4,7 @@ import FAQSchema, { homePageFAQs } from '../components/FAQSchema'
 import { CollectionPageSchema, PageContentSummary } from '../components/RAGTools'
 import { popularTools } from '../lib/relatedTools'
 import HomeNews from '../components/HomeNews'
+import { AdBanner } from '../components/Ads'
 import { t } from '../lib/i18n'
 
 export async function generateMetadata() {
@@ -170,6 +171,12 @@ export default function Home() {
                 </a>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="py-2 px-5">
+          <div className="max-w-4xl mx-auto">
+            <AdBanner />
           </div>
         </section>
 

@@ -38,6 +38,7 @@ export default function AffiliateLink({ offer, className = '', children }) {
   return (
     <a
       href={data.url}
+      data-offer-id={data.id}
       target="_blank"
       rel="noopener noreferrer nofollow sponsored"
       onClick={() =>
