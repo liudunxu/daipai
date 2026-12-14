@@ -1,6 +1,7 @@
 import ShareButtons from '../../components/ShareButtons'
 import RelatedTools from '../../components/RelatedTools'
 import { AdBanner } from '../../components/Ads'
+import { toolUrl } from '../../lib/offers'
 
 const TOOLS = [
   { name: 'ElevenLabs', url: 'https://elevenlabs.io', desc: 'Widely regarded as the most natural AI voice: text-to-speech, voice cloning and dubbing in many languages. Has a free tier.', tags: ['Most natural', 'Voice cloning', 'Free tier'] },
@@ -26,7 +27,7 @@ export default function AiVoiceToolsPage() {
 
         <div className="space-y-3 mb-6">
           {TOOLS.map((t) => (
-            <a key={t.name} href={t.url} target="_blank" rel="noopener noreferrer nofollow"
+            <a key={t.name} href={toolUrl(t.name, t.url)} target="_blank" rel="noopener noreferrer nofollow"
               className="block bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 rounded-xl p-4 transition-all group">
               <div className="flex items-center justify-between gap-3 mb-1">
                 <h2 className="text-white font-bold group-hover:text-amber-300 transition-colors">{t.name}</h2>

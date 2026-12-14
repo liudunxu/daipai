@@ -6,6 +6,7 @@ export const metadata = {
 
 import Link from 'next/link'
 import { AdBanner } from '../../../components/Ads'
+import { toolUrl } from '../../../lib/offers'
 
 export default function PerplexityPage() {
   const alternatives = [
@@ -41,7 +42,7 @@ export default function PerplexityPage() {
             {alternatives.map((tool, i) => (
               <a
                 key={i}
-                href={tool.url}
+                href={toolUrl(tool.name, tool.url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`block bg-white/10 hover:bg-white/20 border border-white/10 rounded-2xl p-5 transition-all hover:scale-105 ${

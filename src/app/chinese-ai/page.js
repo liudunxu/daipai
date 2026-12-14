@@ -1,6 +1,7 @@
 import ShareButtons from '../../components/ShareButtons'
 import RelatedTools from '../../components/RelatedTools'
 import { AdBanner } from '../../components/Ads'
+import { toolUrl } from '../../lib/offers'
 
 const TOOLS = [
   {
@@ -86,7 +87,7 @@ export default function ChineseAiPage() {
 
         <div className="space-y-4 mb-6">
           {TOOLS.map((t) => (
-            <a key={t.name} href={t.url} target="_blank" rel="noopener noreferrer nofollow"
+            <a key={t.name} href={toolUrl(t.name, t.url)} target="_blank" rel="noopener noreferrer nofollow"
               className="block bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 rounded-2xl p-5 transition-all group">
               <div className="flex items-start justify-between gap-3 mb-2">
                 <div>

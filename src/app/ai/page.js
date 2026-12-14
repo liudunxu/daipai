@@ -7,6 +7,7 @@ export const metadata = {
 import Link from 'next/link'
 import { AdBanner } from '../../components/Ads'
 import AffiliateLink from '../../components/AffiliateLink'
+import { toolUrl } from '../../lib/offers'
 
 export default function AINavPage() {
   const categories = [
@@ -91,7 +92,7 @@ export default function AINavPage() {
                 item.external ? (
                   <a
                     key={j}
-                    href={item.url}
+                    href={toolUrl(item.name, item.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl p-4 transition-all hover:scale-105"

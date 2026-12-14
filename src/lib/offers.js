@@ -8,6 +8,19 @@
  * enabled:false 或 url 为空 = 该位置不渲染（不会出现空按钮）。
  * 拿到哪个渠道的链接就启用哪个，不用全开。
  */
+/**
+ * Amazon 联盟 tracking ID（拿到 Amazon Associates 的 tag 后填这里，例如 'aiwatcher-20'）。
+ * 留空时书籍链接只是普通搜索链接，没有佣金。
+ */
+export const AMAZON_TAG = ''
+
+function amazonSearch(keyword) {
+  const q = encodeURIComponent(keyword)
+  return AMAZON_TAG
+    ? `https://www.amazon.com/s?k=${q}&tag=${encodeURIComponent(AMAZON_TAG)}`
+    : `https://www.amazon.com/s?k=${q}`
+}
+
 export const OFFERS = {
   // ===== 云厂商 / 算力返佣（英文受众、单价高，优先）=====
   'cloud-gpu': {
@@ -33,23 +46,23 @@ export const OFFERS = {
     enabled: false,
   },
 
-  // ===== AI 学习书籍（京东联盟，目前为裸搜索链接，开通后替换为跟踪链接）=====
+  // ===== AI 学习书籍（Amazon 联盟：填好上面的 AMAZON_TAG 才有佣金）=====
   'ai-book': {
     label: 'AI for Beginners (book)',
-    url: 'https://search.jd.com/Search?keyword=人工智能入门',
-    platform: 'jingdong',
-    enabled: true,      // ← 拿到京东联盟跟踪链接后替换 url 才有佣金
+    url: amazonSearch('AI for beginners'),
+    platform: 'amazon',
+    enabled: true,
   },
   'llm-book': {
     label: 'Deep Learning (book)',
-    url: 'https://search.jd.com/Search?keyword=深度学习',
-    platform: 'jingdong',
+    url: amazonSearch('deep learning'),
+    platform: 'amazon',
     enabled: true,
   },
   'prompt-book': {
     label: 'Prompt Engineering (book)',
-    url: 'https://search.jd.com/Search?keyword=提示词工程',
-    platform: 'jingdong',
+    url: amazonSearch('prompt engineering'),
+    platform: 'amazon',
     enabled: true,
   },
 }
@@ -58,4 +71,18 @@ export function getOffer(id) {
   const offer = OFFERS[id]
   if (!offer || !offer.enabled || !offer.url) return null
   return { id, ...offer }
+}
+
+/**
+ * 工具外链的返佣覆盖表。
+ * 目录页/导航页的工具卡片都走 toolUrl(工具名, 官网地址)：这里登记了同名工具就自动换成返佣链接，
+ * 没登记的仍跳官网。拿到某家工具的 affiliate 链接后加一行即可，不用翻页面。
+ * 键必须和页面上显示的工具名完全一致（如 'Runway'、'Sora (OpenAI)'）。
+ */
+export const TOOL_AFFILIATE = {
+  // 'Runway': 'https://runwayml.com/?via=your-id',
+}
+
+export function toolUrl(name, fallbackUrl) {
+  return TOOL_AFFILIATE[name] || fallbackUrl
 }

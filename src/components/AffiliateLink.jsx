@@ -5,6 +5,7 @@ import { trackEvent } from '../lib/track'
 
 const platformStyles = {
   default: 'bg-blue-500 hover:bg-blue-600',
+  amazon: 'bg-orange-500 hover:bg-orange-600',
   jingdong: 'bg-red-500 hover:bg-red-600',
   taobao: 'bg-orange-500 hover:bg-orange-600',
   tmall: 'bg-cyan-500 hover:bg-cyan-600',
@@ -16,6 +17,7 @@ const platformStyles = {
 
 const platformNames = {
   default: '直达',
+  amazon: 'Amazon',
   jingdong: '京东',
   taobao: '淘宝',
   tmall: '天猫',

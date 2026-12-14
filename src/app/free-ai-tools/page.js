@@ -1,6 +1,7 @@
 import ShareButtons from '../../components/ShareButtons'
 import RelatedTools from '../../components/RelatedTools'
 import { AdBanner } from '../../components/Ads'
+import { toolUrl } from '../../lib/offers'
 
 const GROUPS = [
   {
@@ -60,7 +61,7 @@ export default function FreeAiToolsPage() {
             <h2 className="text-white font-bold text-xl mb-4">{g.cat}</h2>
             <div className="space-y-3">
               {g.tools.map((t) => (
-                <a key={t.name} href={t.url} target="_blank" rel="noopener noreferrer nofollow"
+                <a key={t.name} href={toolUrl(t.name, t.url)} target="_blank" rel="noopener noreferrer nofollow"
                   className="block bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 rounded-xl p-4 transition-all group">
                   <div className="flex items-center justify-between gap-3 mb-1">
                     <h3 className="text-white font-bold group-hover:text-emerald-300 transition-colors">{t.name}</h3>
