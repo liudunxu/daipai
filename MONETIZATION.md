@@ -11,7 +11,7 @@
 ---
 
 ## 0. 流量先行（没流量一切为零）
-- [ ] **Google Search Console（10 分钟，最高杠杆）**：search.google.com/search-console → 添加 `zkwatcher.top` → DNS 或文件验证 → 提交 `sitemap.xml` → 对首页/目录页/新文章 Request Indexing。被动等收录要 2–4 周，GSC 能显著提前。
+- [x] **Google Search Console**：DNS 验证 + sitemap 提交完成（12/14）。后台看收录状态，新文章可手动 Request Indexing 加速。
 - [x] **IndexNow**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量 URL 跑一次 `node scripts/indexnow-push.js`。
 - [ ] **人工社媒**：`/seo` 后台文章列表「社媒文案」按钮 → 按需生成 X/Reddit/HN 文案 → 一键复制，每天挑 1 篇发（不自动发帖，防封号）。
 
