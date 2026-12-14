@@ -72,7 +72,29 @@ export async function GET(request) {
   const now = new Date().toISOString()
   const today = now.split('T')[0]
 
+  // 并发锁：主 cron(07:00) 与补位 cron(08:00) 或手动触发撞车时只跑一个，
+  // 避免重复消耗关键词/免费模型额度。Redis 故障时放行，保持原有可用性。
   try {
+    const locked = await redis.set('seo:cron:lock', now, { nx: true, ex: maxDuration + 20 })
+    if (!locked) {
+      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'already-running' })
+      return NextResponse.json({ success: true, skipped: 'another cron run in progress' })
+    }
+  } catch (e) { /* 忽略锁错误，继续生成 */ }
+
+  try {
+    // 0) 每日目标按「今天(UTC)已发布篇数」扣减：主跑 + 补位合计不超 DAILY_COUNT。
+    // 单篇含重试约 2 分钟，300s 内常只落 2 篇，08:00 补位 cron 负责补齐第 3 篇。
+    const { count: doneToday } = await supabase
+      .from('seo_articles')
+      .select('article_id', { count: 'exact', head: true })
+      .gte('generated_at', `${today}T00:00:00.000Z`)
+    const remaining = DAILY_COUNT - (doneToday || 0)
+    if (remaining <= 0) {
+      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'daily-target-met', doneToday, dailyTotal: doneToday })
+      return NextResponse.json({ success: true, skipped: 'daily target met', doneToday })
+    }
+
     // 1) 热搜发现：补充 AI 相关热点关键词（去重、每次最多 5 个，失败不阻塞）
     let addedTrends = 0
     let trendDiag = ''
@@ -106,16 +128,16 @@ export async function GET(request) {
       trendDiag = `异常: ${e?.message}`
     }
 
-    // 2) 取最早的若干 pending 关键词（多取 SPARE 个用于失败补位），跑满 DAILY_COUNT 篇即停
+    // 2) 取最早的若干 pending 关键词（多取 SPARE 个用于失败补位），跑满剩余篇数即停
     const { data: pending, error } = await supabase
       .from('seo_keywords')
       .select('keyword')
       .eq('status', 'pending')
       .order('created_at', { ascending: true })
-      .limit(DAILY_COUNT + SPARE)
+      .limit(remaining + SPARE)
 
     if (error) {
-      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'db-error', error: sanitizeError(error.message) })
+      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'db-error', error: sanitizeError(error.message), dailyTotal: doneToday || 0 })
       return NextResponse.json({ success: false, error: error.message }, { status: 500 })
     }
 
@@ -126,7 +148,7 @@ export async function GET(request) {
       .eq('status', 'pending')
 
     if (!pending || pending.length === 0) {
-      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'no-pending-keywords', pendingTotal: pendingTotal ?? 0 })
+      await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'no-pending-keywords', pendingTotal: pendingTotal ?? 0, dailyTotal: doneToday || 0 })
       return NextResponse.json({ success: true, skipped: 'no pending keywords', addedTrends })
     }
 
@@ -137,7 +159,7 @@ export async function GET(request) {
     let consecutiveFailures = 0
 
     for (const row of pending) {
-      if (results.filter(r => r.success).length >= DAILY_COUNT) break
+      if (results.filter(r => r.success).length >= remaining) break
       if (!canStartAnother({ elapsedMs: Date.now() - startedAt, durations, maxDurationMs: MAX_DURATION_MS })) {
         console.warn('[SEO Cron] 剩余时间不够再跑一篇，剩余关键词留到明天')
         skipped = 'time-budget'
@@ -164,13 +186,15 @@ export async function GET(request) {
     }
 
     const generated = results.filter(r => r.success).length
-    if (!skipped && generated < DAILY_COUNT) skipped = 'keywords-exhausted'
+    if (!skipped && generated < remaining) skipped = 'keywords-exhausted'
 
     await saveSummary({
       target: DAILY_COUNT,
       generated,
       attempted: results.length,
       skipped,
+      doneBefore: doneToday || 0,
+      dailyTotal: (doneToday || 0) + generated,
       pendingTotal: pendingTotal ?? null,
       addedTrends,
       trendDiag,
@@ -184,7 +208,7 @@ export async function GET(request) {
       models: getModelRunStats(),
     })
 
-    return NextResponse.json({ success: generated > 0, generated, target: DAILY_COUNT, addedTrends, trendDiag, skipped, results })
+    return NextResponse.json({ success: generated > 0, generated, target: remaining, dailyTarget: DAILY_COUNT, dailyTotal: (doneToday || 0) + generated, addedTrends, trendDiag, skipped, results })
   } catch (error) {
     console.error('[SEO Cron] 生成失败:', error)
     await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'exception', error: sanitizeError(error?.message) })

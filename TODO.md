@@ -6,8 +6,8 @@
 ---
 
 ## 🤖 已全自动 / 已完成（勿重复做）
-- **内容引擎**：每天 ~07:00 UTC `/api/seo/cron` 生成**每日 3 篇**英文文章（`SEO_DAILY_COUNT` 可调；**自适应时间预算**按本次实测单篇耗时决定能否再开一篇，不超 300s 函数上限；单篇失败由备用关键词补位，连续失败 2 次即停；免费模型按本次实测表现排序，成功过的优先），自动发布+sitemap+SSR；每篇自动配 X/Reddit/HN 社媒文案存 Redis（文章页管理栏一键复制）
-- **运行摘要**：`/api/health` 的 `lastCronSummary` 直接给出上次 cron 的生成篇数 / 跳过原因（`time-budget`·`consecutive-failures`·`keywords-exhausted`·`no-pending-keywords`）/ 关键词余量 `pendingTotal` / 模型表现（ok·fail·short），巡检不用翻 Vercel 日志
+- **内容引擎**：每天 07:00 UTC 主跑 + 08:00 UTC 补位 `/api/seo/cron`，合计**每日 3 篇**英文文章（`SEO_DAILY_COUNT` 可调；按「今天已发布篇数」扣减目标，补位只补缺口；Redis 并发锁防撞车；**自适应时间预算**按本次实测单篇耗时决定能否再开一篇，不超 300s 函数上限；单篇失败由备用关键词补位，连续失败 2 次即停；免费模型按本次实测表现排序，成功过的优先），自动发布+sitemap+SSR；每篇自动配 X/Reddit/HN 社媒文案存 Redis（文章页管理栏一键复制）
+- **运行摘要**：`/api/health` 的 `lastCronSummary` 直接给出上次 cron 的生成篇数 / **当日累计 `dailyTotal`** / 跳过原因（`time-budget`·`consecutive-failures`·`keywords-exhausted`·`no-pending-keywords`·`daily-target-met`·`already-running`）/ 关键词余量 `pendingTotal` / 模型表现（ok·fail·short），巡检不用翻 Vercel 日志
 - **文章质量**：提示词强制首行 H1 标题 + 正文 600–900 词（每节 ≥150 词）；正文低于 500 词视为偏短，自动换下一个免费模型重试（都不达标取最长）；单请求超时 25s→40s，避免长文被误杀
 - **关键词燃料**：`english-keywords.sql` + `english-keywords-2.sql`（~100 个英文长尾）已在 Supabase 执行
 - **引流**：已发 Reddit / X / Hacker News
@@ -36,9 +36,9 @@
 > 拿到链接发我，我填好、构建、上线、验证。
 
 ## 🟡 观察 / 等待
-- [ ] 每日巡检确认文章数 +3、`lastCronRun` 为当天（Vercel cron 可能浮动几十分钟，正常）；没跑满先看 `lastCronSummary.skipped`
-- [ ] 关键词池余量看 `lastCronSummary.pendingTotal`：低于 30 就去 Supabase 跑 `scripts/english-keywords-2.sql`（+65 个英文长尾）
-- [ ] 12/15 复核：12/14 巡检发现 12/9–12/13 实际每天只落 2 篇（疑似旧 210s 预算卡掉第 3 篇），已改自适应预算 + 模型实测排序，次日看 `lastCronSummary` 验证是否稳定 3 篇、`models.short` 是否为空
+- [ ] 每日巡检看 `lastCronSummary.dailyTotal` = 3（07:00 主跑 + 08:00 补位合计；Vercel cron 可能浮动几十分钟，正常）；没跑满先看 `skipped`
+- [ ] 关键词池余量看 `lastCronSummary.pendingTotal`（12/14 余 112）：第二批已执行，低于 30 再准备下一批关键词
+- [ ] 12/14 实测：质量规则生效（`models.short` 空、新文规范 H1 + ~800 词），但单篇含重试 ~126s，300s 内只落 2 篇（`time-budget` 正确拒第 3 篇）。已加 **08:00 UTC 补位 cron**（按当日已发布扣减 + 并发锁）。**今天补位跑完验证 `dailyTotal=3`**；若补位撞锁被跳过（`already-running`），把补位挪到 08:30
 - [x] 存量 14 篇重写：`rewrite-thin-articles.sql` 已于 12/14 在 Supabase 执行（14 个关键词重置 pending）。每天 3 篇按新规则自动重写，约 5 天完成（12/18–12/19）；按 keyword upsert 覆盖旧文、换新 URL、旧链接 404（未被收录，损失小）。进度看 `lastCronSummary.results` 是否轮到这些关键词
 - [ ] 等 Google 收录英文内容（约 2–4 周起量）
 - [ ] GA4 把 `affiliate_click` / `lead_open` 设为转化
