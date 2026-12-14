@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { getArticleById, renderArticleHtml } from '../../../lib/article'
+import { relatedDirectories } from '../../../lib/articleLinks'
 import { AdBanner } from '../../../components/Ads'
 import ArticleAdminBar from './ArticleAdminBar'
 
@@ -47,6 +48,9 @@ export default async function ArticlePage({ params }) {
   }
 
   const html = renderArticleHtml(article.content)
+  // 老文章正文没有 H1（标题退化成裸关键词）：补一个，保证每页恰好一个 H1
+  const hasH1 = /<h1[\s>]/i.test(html)
+  const related = relatedDirectories(article.keyword)
   const dateText = article.generated_at
     ? new Date(article.generated_at).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
     : ''
@@ -57,6 +61,9 @@ export default async function ArticlePage({ params }) {
       <article className="max-w-[680px] mx-auto">
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           <div className="px-6 py-5">
+            {!hasH1 && (
+              <h1 className="text-[21px] font-bold text-[#333] mb-4 leading-[1.4]">{article.title}</h1>
+            )}
             <div
               className="article-content text-[#3e3e3e] text-[16px] leading-[1.8]"
               style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}
@@ -72,6 +79,22 @@ export default async function ArticlePage({ params }) {
         </div>
 
         <AdBanner placement="article" className="mt-6" />
+
+        <nav aria-label="Related directories" className="mt-6 bg-white rounded-lg shadow-sm p-5">
+          <h2 className="text-sm font-bold text-[#333] mb-3">Explore more AI tools</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {related.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="flex items-center gap-2 p-3 rounded-lg border border-[#eee] hover:border-[#576b95] text-sm text-[#333] transition-colors"
+              >
+                <span>{item.emoji}</span>
+                <span className="font-medium">{item.name}</span>
+              </Link>
+            ))}
+          </div>
+        </nav>
 
         <ArticleAdminBar articleId={articleId} keyword={article.keyword} />
       </article>
