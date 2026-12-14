@@ -31,11 +31,11 @@ async function getAvailableFreeModels() {
 
 // 本次函数调用内的模型实测表现：成功过的优先再试，失败过的排到最后。
 // 只调整尝试顺序，不改变可用模型集合——避免每次调用都先在慢/挂掉的模型上白等一个 25s 超时。
-const runStats = { ok: {}, fail: {} }
+const runStats = { ok: {}, fail: {}, short: {} }
 
-/** 本次运行的模型成败统计（cron 写运行摘要用） */
+/** 本次运行的模型表现统计（cron 写运行摘要用） */
 export function getModelRunStats() {
-  return { ok: { ...runStats.ok }, fail: { ...runStats.fail } }
+  return { ok: { ...runStats.ok }, fail: { ...runStats.fail }, short: { ...runStats.short } }
 }
 
 /**
@@ -46,7 +46,7 @@ export function orderModels(available, stats = runStats) {
   let models = [...available].sort((a, b) => (PREFER_CN.test(b) ? 1 : 0) - (PREFER_CN.test(a) ? 1 : 0))
   const preferred = process.env.OPENROUTER_MODEL
   if (preferred && available.includes(preferred)) models = [preferred, ...models.filter(m => m !== preferred)]
-  const score = (m) => (stats.ok[m] ? 2 : 0) - (stats.fail[m] ? 1 : 0)
+  const score = (m) => (stats.ok[m] ? 2 : 0) - (stats.fail[m] ? 1 : 0) - (stats.short?.[m] ? 1 : 0)
   return models.sort((a, b) => score(b) - score(a))
 }
 
@@ -60,7 +60,7 @@ function getOpenRouterClient() {
     openrouterClient = new OpenAI({
       apiKey: process.env.OPENROUTER_API_KEY,
       baseURL: 'https://openrouter.ai/api/v1',
-      timeout: 25000,   // 单请求 25s 超时，避免慢模型拖垮整个函数
+      timeout: 40000,   // 单请求 40s 超时：600-900 词正文在免费模型上常需 20-35s，25s 会误杀正常输出
       maxRetries: 0,    // 关 SDK 自动重试，交由下方多模型兜底
       defaultHeaders: {
         'HTTP-Referer': 'https://www.zkwatcher.top',
@@ -72,14 +72,26 @@ function getOpenRouterClient() {
   return openrouterClient
 }
 
-// 依次尝试当前可用的免费模型（中文强的优先），返回首个成功结果；全部失败则抛出真实错误。
-async function callOpenRouter(prompt, maxTokens) {
+// 文章正文最少词数：低于此值视为「偏短」，换下一个模型再试；都不达标就返回最长的那份。
+// 巡检抽检发现免费模型常只写 270-450 词（提示词要求 600-900），薄内容对 SEO 不利。
+const MIN_ARTICLE_WORDS = 500
+
+function countWords(text) {
+  return String(text || '').trim().split(/\s+/).filter(Boolean).length
+}
+
+/**
+ * 依次尝试当前可用的免费模型，返回首个成功结果；全部失败则抛出真实错误。
+ * minWords > 0 时，结果偏短不算成功：继续试下一个模型，并把该模型记为 short（本次运行内排后）。
+ */
+async function callOpenRouter(prompt, maxTokens, { minWords = 0 } = {}) {
   const client = getOpenRouterClient()
   if (!client) return null
   const available = await getAvailableFreeModels()
   if (available.length === 0) throw new Error('OpenRouter 当前无可用免费模型')
   const models = orderModels(available)
   let lastErr
+  let best = null // 偏短但可用的结果，兜底用
   for (const model of models.slice(0, 3)) {
     try {
       const completion = await client.chat.completions.create({
@@ -89,18 +101,25 @@ async function callOpenRouter(prompt, maxTokens) {
       })
       const text = completion.choices?.[0]?.message?.content
       if (text) {
-        runStats.ok[model] = (runStats.ok[model] || 0) + 1
-        console.log('[Generator] OpenRouter 成功:', model)
-        return text
+        if (!minWords || countWords(text) >= minWords) {
+          runStats.ok[model] = (runStats.ok[model] || 0) + 1
+          console.log('[Generator] OpenRouter 成功:', model)
+          return text
+        }
+        runStats.short[model] = (runStats.short[model] || 0) + 1
+        if (!best || countWords(text) > countWords(best)) best = text
+        console.warn('[Generator] 内容偏短，换下一个模型:', model, countWords(text), '词')
+      } else {
+        // 返回空内容同样记为失败，下次调用排后
+        runStats.fail[model] = (runStats.fail[model] || 0) + 1
       }
-      // 返回空内容同样记为失败，下次调用排后
-      runStats.fail[model] = (runStats.fail[model] || 0) + 1
     } catch (e) {
       runStats.fail[model] = (runStats.fail[model] || 0) + 1
       lastErr = e
       console.warn('[Generator] 模型失败:', model, e?.message)
     }
   }
+  if (best) return best
   throw new Error(`OpenRouter 免费模型均失败: ${lastErr?.message || 'unknown'}`)
 }
 
@@ -109,7 +128,7 @@ async function callOpenRouter(prompt, maxTokens) {
  */
 export async function generateSEOArticle(keyword, userContent) {
   const prompt = buildGeneratePrompt(keyword, userContent)
-  const text = await callOpenRouter(prompt, 3000)
+  const text = await callOpenRouter(prompt, 3000, { minWords: MIN_ARTICLE_WORDS })
   if (text) return text
   throw new Error('未配置 OPENROUTER_API_KEY，无法生成文章')
 }
@@ -144,9 +163,9 @@ function buildGeneratePrompt(keyword, userContent) {
 - Use **bold** for key takeaways.
 
 ## Structure
-- Title: curiosity or a clear promise (e.g. "What Is X? A Plain-English Guide").
+- Title: curiosity or a clear promise (e.g. "What Is X? A Plain-English Guide"). Output it as the very first line as an H1: "# Title".
 - Intro: 1-2 sentences stating the core point and what the reader gains. Keep it under 160 characters (it becomes the meta description). Separate it from the body with a blank line.
-- Body: 3-4 sections. Each: H2 heading ("## 1. ...") -> bold core sentence -> 2-4 bullet points -> a relevant image.
+- Body: 3-4 sections. Each: H2 heading ("## 1. ...") -> bold core sentence -> 1-2 explanatory paragraphs (80-120 words, full sentences, concrete examples) -> 2-4 bullet points written as complete sentences -> a relevant image.
 - Conclusion: 3 bold key takeaways + one actionable suggestion. No filler.
 
 ## Images (important)
@@ -155,7 +174,7 @@ function buildGeneratePrompt(keyword, userContent) {
 - Format: ![alt](URL "Source: xxx")
 
 ## SEO
-1. Length: 600-900 words.
+1. Length: 600-900 words of body text. Hard requirement: every body section is at least 150 words. Do not stop early, summarize, or cut sections short.
 2. Use "${keyword}" naturally 5-8 times; put it in the title, first 100 words, and a subheading.
 3. Be factually accurate.
 4. Write for an English-speaking (US/global) audience.
