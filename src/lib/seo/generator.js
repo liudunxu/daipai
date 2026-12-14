@@ -32,11 +32,12 @@ async function getAvailableFreeModels() {
 
 // 本次函数调用内的模型实测表现：成功过的优先再试，失败过的排到最后。
 // 只调整尝试顺序，不改变可用模型集合——避免每次调用都先在慢/挂掉的模型上白等一个 25s 超时。
-const runStats = { ok: {}, fail: {}, short: {} }
+// err 记录每个模型最近一次失败原因（cron 脱敏后写摘要），不翻 Vercel 日志也能诊断。
+const runStats = { ok: {}, fail: {}, short: {}, err: {} }
 
 /** 本次运行的模型表现统计（cron 写运行摘要用） */
 export function getModelRunStats() {
-  return { ok: { ...runStats.ok }, fail: { ...runStats.fail }, short: { ...runStats.short } }
+  return { ok: { ...runStats.ok }, fail: { ...runStats.fail }, short: { ...runStats.short }, err: { ...runStats.err } }
 }
 
 /**
@@ -113,9 +114,11 @@ async function callOpenRouter(prompt, maxTokens, { minWords = 0 } = {}) {
       } else {
         // 返回空内容同样记为失败，下次调用排后
         runStats.fail[model] = (runStats.fail[model] || 0) + 1
+        runStats.err[model] = 'empty content'
       }
     } catch (e) {
       runStats.fail[model] = (runStats.fail[model] || 0) + 1
+      runStats.err[model] = String(e?.message || 'unknown').slice(0, 160)
       lastErr = e
       console.warn('[Generator] 模型失败:', model, e?.message)
     }
@@ -239,7 +242,8 @@ Return STRICT JSON only (no markdown fences, no commentary) with exactly these k
   "redditBody": "A casual first-person Reddit self-post body, 2-4 sentences: what the article covers and who it helps, then the link on its own line. Sound like a real person sharing, not an ad.",
   "hnTitle": "A factual Hacker News title, max 80 characters, no marketing language, no emoji."
 }`
-    const text = await callOpenRouter(prompt, 500)
+    // 1500 而非 500：带推理的免费模型会把小额度烧在思考上导致正文空返回
+    const text = await callOpenRouter(prompt, 1500)
     if (!text) return fallback
     const jsonStr = text.replace(/```(?:json)?/gi, '').trim()
     const start = jsonStr.indexOf('{')

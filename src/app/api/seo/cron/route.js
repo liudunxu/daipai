@@ -188,6 +188,10 @@ export async function GET(request) {
     const generated = results.filter(r => r.success).length
     if (!skipped && generated < remaining) skipped = 'keywords-exhausted'
 
+    // 模型失败原因对外暴露前同样脱敏
+    const modelStats = getModelRunStats()
+    for (const m of Object.keys(modelStats.err)) modelStats.err[m] = sanitizeError(modelStats.err[m])
+
     await saveSummary({
       target: DAILY_COUNT,
       generated,
@@ -205,7 +209,7 @@ export async function GET(request) {
         pagePath: r.pagePath,
         error: r.success ? undefined : sanitizeError(r.error),
       })),
-      models: getModelRunStats(),
+      models: modelStats,
     })
 
     return NextResponse.json({ success: generated > 0, generated, target: remaining, dailyTarget: DAILY_COUNT, dailyTotal: (doneToday || 0) + generated, addedTrends, trendDiag, skipped, results })
