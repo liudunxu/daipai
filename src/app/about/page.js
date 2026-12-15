@@ -4,12 +4,12 @@ export const metadata = {
 }
 
 export default function AboutPage() {
-  // 统计数据
+  // 统计数据（真实口径：每日3篇/9个目录页/7个互动页，见 TODO.md）
   const stats = [
-    { label: 'Online Tools', value: '43+', icon: '🛠️' },
-    { label: 'Categories', value: '5', icon: '📂' },
-    { label: 'Daily Visits', value: '1000+', icon: '👥' },
-    { label: 'Global Reach', value: 'Worldwide', icon: '🌍' },
+    { label: 'New Guides Daily', value: '3', icon: '📰' },
+    { label: 'Tool Directories', value: '9', icon: '🗂️' },
+    { label: 'Interactive Tools', value: '7', icon: '🎮' },
+    { label: 'Weekly Newsletter', value: 'Free', icon: '📬' },
   ]
 
   // 联系方式
@@ -22,9 +22,9 @@ export default function AboutPage() {
     },
     {
       name: 'GitHub',
-      value: 'openclaw',
+      value: 'ai_watcher_web',
       icon: '🐙',
-      href: 'https://github.com/openclaw',
+      href: 'https://github.com/liudunxu/ai_watcher_web',
     },
   ]
 

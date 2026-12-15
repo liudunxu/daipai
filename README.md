@@ -1,4 +1,4 @@
-# AI观察 / AIWatcher
+# AIWatcher (ai_watcher_web)
 
 > **AIWatcher** — plain-English AI guides, tool directories and interactive AI explainers, published daily.
 > Live site: **https://www.zkwatcher.top** · [Latest guides](https://www.zkwatcher.top) · [All tools](https://www.zkwatcher.top/nav)
@@ -25,6 +25,7 @@ npm run build    # 生产构建
 
 ## 自动化
 - **文章引擎**：每日 07:00 + 08:00 UTC 双跑（`/api/seo/cron`）→ 每日 3 篇 AI 原创文章，发布即推 IndexNow
+- **每周 newsletter**：周一 09:00 UTC（`/api/newsletter`）→ 近 7 天文章摘要发给订阅者（Resend，未配 key 自动跳过）
 - **云服务保活**：每日 06:00 UTC（`/api/health`）
 - **每日巡检**：09:15 UTC 检查文章/云服务/广告位
 
@@ -34,6 +35,7 @@ npm run build    # 生产构建
 - [CLAUDE.md](CLAUDE.md) — 开发规范
 
 ## 变现配置
-- 广告位：`src/lib/monetization.js`（AdSense）、`src/lib/baidu-slots.js`（百度联盟）
-- 返佣链接：`src/lib/offers.js`
-- 微信群/星球：`src/lib/lead.js`
+- 广告位：`src/lib/monetization.js`（AdSense）
+- 返佣链接：`src/lib/offers.js`（含 `AMAZON_TAG` / `TOOL_AFFILIATE`）
+- 周报邮件：`src/lib/newsletter.js`（Resend）
+- 已停用（中文时代渠道）：`src/lib/baidu-slots.js`（百度联盟）、`src/lib/lead.js`（微信群/星球）

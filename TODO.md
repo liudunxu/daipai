@@ -12,7 +12,7 @@
 - **关键词燃料**：`english-keywords.sql` + `english-keywords-2.sql`（~100 个英文长尾）已在 Supabase 执行
 - **引流**：已发 Reddit / X / Hacker News
 - **云服务保活**：每日 06:00 UTC `/api/health`，报告 `lastCronRun`；**已验证在跑**（lastCronResult=authed）
-- **每日巡检**：07:30 UTC 检查文章数/云服务/广告位/Cron，异常才提醒
+- **每日巡检**：09:15 UTC 检查文章数/云服务/广告位/Cron，异常才提醒
 - **广告**：AdSense 4 广告位 + Auto Ads，`ads.txt` 正确
 - **英文化**：全站页面/新闻源（TechCrunch/Verge/VentureBeat 等）/文章/404/RSS/内链，默认 locale=en
 - **IndexNow 加速收录**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量已推 `scripts/indexnow-push.js`

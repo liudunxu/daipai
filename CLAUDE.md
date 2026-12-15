@@ -1,7 +1,7 @@
 # 项目规范
 
 ## 项目概述
-Next.js 14 + Tailwind CSS 的 **AI 主题资讯/工具站「AI观察 / AIWatcher」**。
+Next.js 14 + Tailwind CSS 的 **AI 主题资讯/工具站「AIWatcher」**（repo: `ai_watcher_web`）。
 **网址**: https://www.zkwatcher.top
 
 内容聚焦人工智能：AI 资讯（每日自动生成）、AI 工具（导航/提示词/对比/绘画/周报）、AI 财经、AI 互动游戏。
