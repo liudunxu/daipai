@@ -1,6 +1,6 @@
 /**
  * SEO 引擎自检：node scripts/seo-selfcheck.js
- * 不联网、不碰 DB：验证时间预算 / 标题兜底链 / 模型排序 / 返佣配置守卫。
+ * 不联网、不碰 DB：验证时间预算 / 标题兜底链 / 模型排序 / AI 新闻筛选 / 返佣配置守卫。
  */
 import assert from 'node:assert'
 
@@ -47,7 +47,15 @@ process.env.OPENROUTER_MODEL = 'plain/model'
 assert.equal(orderModels(available, empty)[0], 'plain/model')
 delete process.env.OPENROUTER_MODEL
 
-// 4) 返佣守卫：未启用/空链接/不存在 → null（不渲染空按钮）；工具覆盖表换链
+// 4) AI 新闻筛选：中文产品发布不能漏掉，普通公司/财经新闻不能混入
+const { isRelevantTopic } = await import('../src/lib/seo/trends.js')
+assert.equal(isRelevantTopic('阿里发布世界模型HappyOyster1.5'), true)
+assert.equal(isRelevantTopic('字节Seed3D 3.0上线：AI 3D生成再提速'), true)
+assert.equal(isRelevantTopic('Alibaba unveils a new world model'), true)
+assert.equal(isRelevantTopic('斥资6亿元 阿里在杭州拿下5幅地'), false)
+assert.equal(isRelevantTopic('Global stock markets close higher'), false)
+
+// 5) 返佣守卫：未启用/空链接/不存在 → null（不渲染空按钮）；工具覆盖表换链
 const { OFFERS, getOffer, toolUrl, TOOL_AFFILIATE } = await import('../src/lib/offers.js')
 assert.equal(getOffer('cloud-gpu'), null)
 assert.equal(getOffer('no-such-id'), null)
@@ -59,4 +67,4 @@ TOOL_AFFILIATE['Runway'] = 'https://runwayml.com/?via=test'
 try { assert.equal(toolUrl('Runway', 'https://runwayml.com'), 'https://runwayml.com/?via=test') }
 finally { delete TOOL_AFFILIATE['Runway'] }
 
-console.log('✅ seo self-check passed (budget / title / model order / offers)')
+console.log('✅ seo self-check passed (budget / title / model order / AI news filter / offers)')

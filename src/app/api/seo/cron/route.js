@@ -43,7 +43,7 @@ async function saveSummary(summary) {
 /**
  * 每日 SEO 文章自动生成（由 vercel.json 的 cron 触发）。
  *
- * 流程：抓热搜 → 过滤 AI/科技/财经话题 → 去重补进关键词队列 → 生成最多 DAILY_COUNT 篇原创科普文。
+ * 流程：抓新闻 → 过滤中英文 AI 话题 → 热点优先、关键词补位 → 生成最多 DAILY_COUNT 篇英文原创分析。
  * 成本与安全护栏：
  * - 仅当配置 CRON_SECRET 且请求携带正确 Bearer 才执行。
  * - 没配 LLM key 直接跳过，不产生费用；单篇失败换备用关键词补位，连续失败 2 次即停。
@@ -104,15 +104,32 @@ export async function GET(request) {
       return NextResponse.json({ success: true, skipped: 'daily target met', doneToday })
     }
 
-    // 1) 热搜发现：补充 AI 相关热点关键词（去重、每次最多 5 个，失败不阻塞）
+    // 1) 新闻发现：AI 相关中英文标题优先生成；同时入队，失败时下轮可重试。
     let addedTrends = 0
     let trendDiag = ''
+    let newsCandidates = []
     try {
       const trends = await fetchTrendingTopics({ limit: 20 })
       if (trends.length) {
-        const { data: existing } = await supabase.from('seo_keywords').select('keyword')
-        const existingSet = new Set((existing || []).map(k => k.keyword))
+        const { data: existing } = await supabase.from('seo_keywords').select('keyword,status')
+        const existingRows = existing || []
+        const existingSet = new Set(existingRows.map(k => k.keyword))
         const fresh = trends.filter(t => !existingSet.has(t.title)).slice(0, 5)
+        const freshTitles = new Set(fresh.map(t => t.title))
+        const pendingTitles = new Set(existingRows.filter(k => k.status === 'pending').map(k => k.keyword))
+        newsCandidates = trends
+          .filter(t => freshTitles.has(t.title) || pendingTitles.has(t.title))
+          .slice(0, remaining + SPARE)
+          .map(t => ({
+            keyword: t.title,
+            userContent: [
+              `News headline: ${t.title}`,
+              `Source: ${t.source}`,
+              t.url ? `Original report: ${t.url}` : '',
+              t.publishedAt ? `Published: ${new Date(t.publishedAt).toISOString()}` : '',
+              'Write an original English analysis, not a translation. Treat only the headline as confirmed. Focus on what the announcement means, the underlying technology, and what to watch next. Never invent specifications, benchmarks, dates, prices, quotes, or availability; explicitly identify undisclosed details. Include the original report link once.',
+            ].filter(Boolean).join('\n'),
+          }))
         if (fresh.length) {
           const { error: insErr } = await supabase.from('seo_keywords').insert(
             fresh.map(t => ({
@@ -127,13 +144,13 @@ export async function GET(request) {
           if (!insErr) addedTrends = fresh.length
           else trendDiag = `insert失败: ${insErr.message}`
         } else {
-          trendDiag = `抓到${trends.length}个热搜但全部已存在`
+          trendDiag = `抓到${trends.length}个AI新闻但全部已存在`
         }
       } else {
-        trendDiag = '未抓到相关热搜'
+        trendDiag = '未抓到相关AI新闻'
       }
     } catch (e) {
-      console.warn('[SEO Cron] 热搜发现失败(忽略):', e?.message)
+      console.warn('[SEO Cron] 新闻发现失败(忽略):', e?.message)
       trendDiag = `异常: ${e?.message}`
     }
 
@@ -156,7 +173,14 @@ export async function GET(request) {
       .select('keyword', { count: 'exact', head: true })
       .eq('status', 'pending')
 
-    if (!pending || pending.length === 0) {
+    // 最新新闻排前，存量关键词补位；同一条新闻只进队列一次。
+    const queue = [...newsCandidates]
+    const queuedTitles = new Set(queue.map(row => row.keyword))
+    for (const row of pending || []) {
+      if (!queuedTitles.has(row.keyword)) queue.push(row)
+    }
+
+    if (queue.length === 0) {
       await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'no-pending-keywords', pendingTotal: pendingTotal ?? 0, dailyTotal: doneToday || 0 })
       return NextResponse.json({ success: true, skipped: 'no pending keywords', addedTrends })
     }
@@ -167,7 +191,7 @@ export async function GET(request) {
     let skipped = null
     let consecutiveFailures = 0
 
-    for (const row of pending) {
+    for (const row of queue) {
       if (results.filter(r => r.success).length >= remaining) break
       if (!canStartAnother({ elapsedMs: Date.now() - startedAt, durations, maxDurationMs: MAX_DURATION_MS })) {
         console.warn('[SEO Cron] 剩余时间不够再跑一篇，剩余关键词留到明天')
@@ -177,7 +201,7 @@ export async function GET(request) {
       const t0 = Date.now()
       try {
         console.log('[SEO Cron] 开始生成:', row.keyword)
-        const result = await generateAndSaveArticle({ keyword: row.keyword })
+        const result = await generateAndSaveArticle({ keyword: row.keyword, userContent: row.userContent })
         console.log('[SEO Cron] 生成完成:', result.pagePath)
         results.push(result)
         durations.push(Date.now() - t0)
