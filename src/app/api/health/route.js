@@ -60,6 +60,14 @@ export async function GET() {
     result.lastCronSummary = null
   }
 
+  // 每周 newsletter 运行摘要（发送数/跳过原因），同上
+  try {
+    const nl = await redis.get('newsletter:last')
+    result.lastNewsletter = typeof nl === 'string' ? JSON.parse(nl) : (nl || null)
+  } catch (e) {
+    result.lastNewsletter = null
+  }
+
   const healthy = result.supabase === 'ok' && result.redis === 'ok'
   return NextResponse.json(result, {
     status: healthy ? 200 : 503,

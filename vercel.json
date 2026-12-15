@@ -11,6 +11,10 @@
     {
       "path": "/api/seo/cron",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/newsletter",
+      "schedule": "0 9 * * 1"
     }
   ],
   "functions": {

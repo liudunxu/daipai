@@ -36,24 +36,27 @@ export default function SubscribeForm() {
   if (status === 'done') return <p className="text-sm text-green-700">{message}</p>
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="you@example.com"
-        aria-label="Email address"
-        className="flex-1 px-3 py-2 rounded-lg border border-[#ddd] text-sm text-[#333]"
-      />
-      <button
-        type="submit"
-        disabled={status === 'loading'}
-        className="px-4 py-2 rounded-lg bg-[#576b95] text-white text-sm font-medium hover:opacity-90 disabled:opacity-50"
-      >
-        {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
-      </button>
-      {status === 'error' && <p className="text-xs text-red-600 sm:basis-full">{message}</p>}
-    </form>
+    <div>
+      <p className="text-xs text-gray-500 mb-1">Weekly AI digest — no spam, unsubscribe anytime.</p>
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
+        <input
+          type="email"
+          required
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          placeholder="you@example.com"
+          aria-label="Email address"
+          className="flex-1 px-3 py-2 rounded-lg border border-[#ddd] text-sm text-[#333]"
+        />
+        <button
+          type="submit"
+          disabled={status === 'loading'}
+          className="px-4 py-2 rounded-lg bg-[#576b95] text-white text-sm font-medium hover:opacity-90 disabled:opacity-50"
+        >
+          {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
+        </button>
+        {status === 'error' && <p className="text-xs text-red-600 sm:basis-full">{message}</p>}
+      </form>
+    </div>
   )
 }

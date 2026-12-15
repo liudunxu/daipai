@@ -18,7 +18,7 @@
 - **IndexNow 加速收录**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量已推 `scripts/indexnow-push.js`
 - **9 个 SEO 目录页**：`/chinese-ai` `/free-ai-tools` `/ai-art-tools` `/ai-coding-tools` `/ai-assistants` `/ai-voice-tools` `/ai-video-tools` `/ai-productivity-tools` `/ai-search-tools`
 - **7 个互动页**：AI 替代指数/图灵测试/AI 井字棋/提示词生成器/大模型对比/绘画提示词库/周报生成器
-- **邮件订阅**：`subscribers.sql` 已跑；文章页订阅表单已上线（12/15 补，此前只有 API 没有入口）；**发信还需配邮件服务**（Resend 免费 3000 封/月），订阅名单先在 Supabase 攒着
+- **邮件订阅**：`subscribers.sql` 已跑；文章页订阅表单已上线（12/15 补，此前只有 API 没有入口）；**周报代码已就绪**（`/api/newsletter` 每周一 09:00 UTC 发近 7 天文章摘要，含退订链接；未配 key 自动跳过不发），待配 Resend + service-role 启用
 - **移动端**：防横向溢出/图片自适应/触控优化
 - 环境变量已配：`CRON_SECRET`、`OPENROUTER_API_KEY`；文章用 OpenRouter **动态选当前可用免费模型**（勿写死模型名）
 
@@ -34,12 +34,18 @@
   - `cloud-gpu`（DO/Vultr）、`ai-tool-referral`（Semrush/ElevenLabs 等）、`stock-open-account`（暂不开，英文券商合规复杂）
   - 书籍位（`ai-book`/`llm-book`/`prompt-book`）现为 Amazon 搜索链接，填 `AMAZON_TAG` 即带佣
 - [ ] **查 AdSense 后台**：确认曝光/收入、网站「就绪」。收入数字只在 AdSense 后台，代码看不到。
+- [ ] **执行第三批关键词 SQL**：`scripts/english-keywords-3.sql`（~93 个**商业意图**词：pricing / vs / alternatives / best-for / GPU cloud），Supabase → SQL Editor 粘贴执行，去重安全。这类词排名后广告单价/返佣转化远高于资讯词。
+- [ ] **启用每周 newsletter**（代码已就绪，只差 key）：
+  1. resend.com 注册（免费 3000 封/月）→ Domains 验证 `zkwatcher.top`（按提示加 DNS 记录）→ 创建 API Key
+  2. Supabase → Settings → API 复制 `service_role` key（服务端读订阅列表用，**绝不放前端/NEXT_PUBLIC**）
+  3. Vercel 加 3 个环境变量：`RESEND_API_KEY`、`NEWSLETTER_FROM`（如 `AIWatcher <weekly@zkwatcher.top>`）、`SUPABASE_SERVICE_ROLE_KEY`（服务端变量即时生效，无需重新构建）
+  4. 手动测试：`curl -H "Authorization: Bearer $CRON_SECRET" "https://www.zkwatcher.top/api/newsletter?force=1"`；此后每周一 09:00 UTC 自动发，`/api/health` 的 `lastNewsletter` 看发送数/跳过原因
 
 > 拿到链接发我，我填好、构建、上线、验证。
 
 ## 🟡 观察 / 等待
 - [ ] 每日巡检看 `lastCronSummary.dailyTotal` = 3（07:00 主跑 + 08:00 补位合计；Vercel cron 可能浮动几十分钟，正常）；没跑满先看 `skipped`
-- [ ] 关键词池余量看 `lastCronSummary.pendingTotal`（12/14 余 112）：第二批已执行，低于 30 再准备下一批关键词
+- [ ] 关键词池余量看 `lastCronSummary.pendingTotal`（12/14 余 112）：第二批已执行；**第三批 ~93 商业意图词 SQL 已生成待执行**（`scripts/english-keywords-3.sql`），执行后约再续 30 天燃料
 - [x] 12/14 补位验证通过（端到端）：手动触发补位跑 `doneBefore:2 → generated:1 → dailyTotal:3`，关键词正是回填后的 `how to use ChatGPT`（重写优先级生效，12/18 左右 14 篇重写完）。**08:00 定时补位也自动触发**（08:56 UTC，漂移 ~56 分钟），正确报 `daily-target-met` 跳过——Vercel 双 cron 注册、扣减、去重全部验证。失败原因已可见：gemma 系 `429 Provider returned error`（共享免费池限流，多模型兜底已覆盖）、nemotron 系偶发 `empty content`。社媒文案仍走模板兜底，max_tokens 已提到 3000 观察明天是否恢复 LLM 文案
 - [x] 存量 14 篇重写：`rewrite-thin-articles.sql` 已于 12/14 在 Supabase 执行，当天已重写 2 篇（ChatGPT vs Claude / best AI tools for coding）。按 keyword upsert 覆盖旧文、换新 URL、旧链接 404（未被收录，损失小）。进度看 `lastCronSummary.results`
 - [x] 重写优先级回填 SQL 已执行并验证：12/14 补位跑取到的正是 `how to use ChatGPT`，14 篇约 12/18 重写完
