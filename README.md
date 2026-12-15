@@ -1,5 +1,8 @@
 # AI观察 / AIWatcher
 
+> **AIWatcher** — plain-English AI guides, tool directories and interactive AI explainers, published daily.
+> Live site: **https://www.zkwatcher.top** · [Latest guides](https://www.zkwatcher.top) · [All tools](https://www.zkwatcher.top/nav)
+
 > 聚焦人工智能的技术、工具与财经资讯平台。
 
 **线上**: https://www.zkwatcher.top
@@ -21,9 +24,9 @@ npm run build    # 生产构建
 ```
 
 ## 自动化
-- **文章引擎**：每日 07:00 UTC Cron 抓热搜 → 生成 AI 原创文章（`/api/seo/cron`）
+- **文章引擎**：每日 07:00 + 08:00 UTC 双跑（`/api/seo/cron`）→ 每日 3 篇 AI 原创文章，发布即推 IndexNow
 - **云服务保活**：每日 06:00 UTC（`/api/health`）
-- **每日巡检**：07:30 UTC 检查文章/云服务/广告位
+- **每日巡检**：09:15 UTC 检查文章/云服务/广告位
 
 ## 关键文档
 - [MONETIZATION.md](MONETIZATION.md) — 变现接入清单（广告/返佣/订阅）

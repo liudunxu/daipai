@@ -3,6 +3,7 @@ import { getArticleById, renderArticleHtml, firstImage } from '../../../lib/arti
 import { ensureLeadingH1 } from '../../../lib/articleTitle'
 import { relatedDirectories } from '../../../lib/articleLinks'
 import { AdBanner } from '../../../components/Ads'
+import SubscribeForm from '../../../components/SubscribeForm'
 import ArticleAdminBar from './ArticleAdminBar'
 
 // ISR：正文服务端渲染，爬虫可直接读到内容（此前是 'use client' + useEffect，正文对爬虫为空）
@@ -78,7 +79,7 @@ export default async function ArticlePage({ params }) {
   // 标题/摘要来自 LLM，转义 < 防止 JSON 里出现 </script> 截断脚本
   const articleSchemaJson = JSON.stringify(articleSchema).replace(/</g, '\\u003c')
   const dateText = article.generated_at
-    ? new Date(article.generated_at).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
+    ? new Date(article.generated_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
     : ''
 
   return (
@@ -104,6 +105,12 @@ export default async function ArticlePage({ params }) {
             </div>
           </div>
         </div>
+
+        <section className="mt-6 bg-white rounded-lg shadow-sm p-5">
+          <h2 className="text-sm font-bold text-[#333] mb-1">Get new AI guides by email</h2>
+          <p className="text-xs text-[#999] mb-3">Join the list and never miss a new plain-English guide.</p>
+          <SubscribeForm />
+        </section>
 
         <AdBanner placement="article" className="mt-6" />
 

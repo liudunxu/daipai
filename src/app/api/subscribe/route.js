@@ -11,7 +11,7 @@ export async function POST(request) {
     const { email } = await request.json()
     const clean = (email || '').trim().toLowerCase()
     if (!EMAIL_RE.test(clean)) {
-      return NextResponse.json({ success: false, error: '邮箱格式不正确' }, { status: 400 })
+      return NextResponse.json({ success: false, error: 'Invalid email address' }, { status: 400 })
     }
 
     const { error } = await supabase
@@ -21,11 +21,11 @@ export async function POST(request) {
     // 23505 = unique_violation（已订阅），视为成功
     if (error && error.code !== '23505') {
       console.error('订阅失败:', error.message)
-      return NextResponse.json({ success: false, error: '订阅失败，请稍后再试' }, { status: 500 })
+      return NextResponse.json({ success: false, error: 'Subscription failed, please try again' }, { status: 500 })
     }
 
-    return NextResponse.json({ success: true, message: '订阅成功' })
+    return NextResponse.json({ success: true, message: 'Subscribed' })
   } catch (e) {
-    return NextResponse.json({ success: false, error: '请求无效' }, { status: 400 })
+    return NextResponse.json({ success: false, error: 'Invalid request' }, { status: 400 })
   }
 }

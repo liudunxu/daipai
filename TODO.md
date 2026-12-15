@@ -18,7 +18,7 @@
 - **IndexNow 加速收录**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量已推 `scripts/indexnow-push.js`
 - **9 个 SEO 目录页**：`/chinese-ai` `/free-ai-tools` `/ai-art-tools` `/ai-coding-tools` `/ai-assistants` `/ai-voice-tools` `/ai-video-tools` `/ai-productivity-tools` `/ai-search-tools`
 - **7 个互动页**：AI 替代指数/图灵测试/AI 井字棋/提示词生成器/大模型对比/绘画提示词库/周报生成器
-- **邮件订阅**：`subscribers.sql` 已跑，页脚表单可用
+- **邮件订阅**：`subscribers.sql` 已跑；文章页订阅表单已上线（12/15 补，此前只有 API 没有入口）；**发信还需配邮件服务**（Resend 免费 3000 封/月），订阅名单先在 Supabase 攒着
 - **移动端**：防横向溢出/图片自适应/触控优化
 - 环境变量已配：`CRON_SECRET`、`OPENROUTER_API_KEY`；文章用 OpenRouter **动态选当前可用免费模型**（勿写死模型名）
 
