@@ -43,6 +43,14 @@ src/
 - `NEXT_PUBLIC_*` 环境变量改动须**重新构建**（不是 redeploy）；纯服务端变量即时生效。
 - `service_role` key 只放服务端环境变量，**绝不放前端/NEXT_PUBLIC**。
 
+## 验证命令（改完必跑，全过才算完成）
+- `npm run lint` — ESLint（next/core-web-vitals）
+- `npm run check` — 离线自检：newsletter + SEO 引擎（时间预算/标题兜底/模型排序/返佣守卫），不联网不碰 DB
+- `npm run build` — push 前必须通过
+- CI（`.github/workflows/ci.yml`）在 push/PR 自动跑以上全部
+- 新增非平凡逻辑：往对应 `scripts/*-selfcheck.js` 补断言（纯 node:assert，不引测试框架）
+- 环境变量模板见 `.env.example`（本地复制为 `.env.local`）
+
 ## 内容引擎（/api/seo/cron）
 - 每日 07:00 主跑 + 08:00 补位，合计**每日 3 篇**（`SEO_DAILY_COUNT` 可调）；补位按「当日已发布」扣减目标，Redis 并发锁防撞车，自适应时间预算（不超 300s 函数上限）。
 - OpenRouter **动态选取当前可用免费模型，勿写死模型名**（免费模型会轮换下线）；跨运行模型记忆（Redis 48h），成功过的优先。

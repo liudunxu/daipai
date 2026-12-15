@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # selfcheck 直接 import src/lib 的 ESM .js（package.json 无 type:module），
+          # 需要 Node ≥23 的默认模块语法检测；不设 .nvmrc 以免改变 Vercel 的 Node 版本
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run build

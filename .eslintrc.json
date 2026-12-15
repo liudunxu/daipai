@@ -1,0 +1,7 @@
+{
+  "extends": "next/core-web-vitals",
+  "rules": {
+    // JSX 文本里的引号/撇号对 React 安全；全站内容页约百处，逐处转义只增噪音
+    "react/no-unescaped-entities": "off"
+  }
+}

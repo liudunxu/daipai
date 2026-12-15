@@ -1,5 +1,5 @@
 import OpenAI from 'openai'
-import { resolveArticleTitle } from '../articleTitle'
+import { resolveArticleTitle } from '../articleTitle.js'
 
 // 免费模型在 OpenRouter 上轮换频繁（会随时下线），不能写死：
 // 生成时动态拉取当前可用的免费模型，再按「中文能力强」优先排序尝试。
