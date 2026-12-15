@@ -1,0 +1,74 @@
+# 项目规范
+
+> 所有 AI coding agent（OpenCode / Claude Code / Codex 等）的**单一事实来源**。
+> CLAUDE.md 通过 `@AGENTS.md` 引用本文件，只维护这一份，勿在两处重复写规则。
+
+## 项目概述
+Next.js 14 + Tailwind CSS 的**英文 AI 站「AIWatcher」**（repo: `ai_watcher_web`）。
+**网址**: https://www.zkwatcher.top
+
+面向 Google/Bing 海外高 CPC 流量：AI 资讯（每日自动生成）、AI 工具目录/提示词/对比/绘画/周报、AI 财经、AI 互动游戏。
+已从中文转型英文（默认 locale=en，middleware 强制）。**勿新增**玄学命理/娱乐/生活工具类页面；中文时代渠道（百度联盟/微信群/知识星球）代码保留但不再投入。
+
+## 技术栈
+Next.js 14 (App Router) · Tailwind CSS 3.4 · Supabase · Upstash Redis · OpenRouter（免费模型）· Resend（周报，待配 key）· Vercel
+
+## 目录结构
+```
+src/
+├── app/
+│   ├── page.js            # 首页
+│   ├── nav/               # 导航页（所有页面入口）
+│   ├── ai/ prompt/ ai-compare/ draw-prompts/ prompt-generator/ weekly-report/ maic/ llm-leaderboard/
+│   ├── ai-quiz/ turing-test/ ai-tictactoe/   # AI 互动
+│   ├── stock/ guru/       # AI 财经
+│   ├── nvidia/ alibaba/ harness/ claude-code-leak/ news/openclaw/ github-rank/  # AI 资讯
+│   ├── chinese-ai/ free-ai-tools/ ai-art-tools/ ai-coding-tools/ ai-assistants/
+│   │   ai-voice-tools/ ai-video-tools/ ai-productivity-tools/ ai-search-tools/  # 9 个 SEO 目录页
+│   ├── article/[keyword]/ # SEO 文章（SSR）
+│   ├── seo/               # 文章管理后台（noindex，含社媒文案按需生成）
+│   ├── about/ contact/ features/ privacy/ terms/ share/  # 静态页
+│   ├── feed.xml/ sitemap.js robots.txt       # RSS / SEO
+│   └── api/               # news/ seo/ stock/ subscribe/ newsletter/ health/ og-image
+├── components/            # SiteHeader/ SiteFooter/ RelatedTools/ Ads/ SubscribeForm/ ShareButtons 等
+└── lib/                   # supabase/ redis/ i18n/ offers/ monetization/ track/ newsletter/ indexnow/
+                           # seo/（auth/budget/generator/pipeline/trends）· wechat/（遗留）
+```
+
+## 开发规范
+- **新增/删除页面必须同步更新 `/nav`**（及首页/页头页脚/relatedTools/sitemap）。
+- 组件 PascalCase，放 `src/components/`；页面用 Tailwind。
+- **改完自动 git commit**（`feat/fix/refactor/docs/perf:` 前缀）。
+- **push 前必须 `npm run build` 通过**。
+- `NEXT_PUBLIC_*` 环境变量改动须**重新构建**（不是 redeploy）；纯服务端变量即时生效。
+- `service_role` key 只放服务端环境变量，**绝不放前端/NEXT_PUBLIC**。
+
+## 内容引擎（/api/seo/cron）
+- 每日 07:00 主跑 + 08:00 补位，合计**每日 3 篇**（`SEO_DAILY_COUNT` 可调）；补位按「当日已发布」扣减目标，Redis 并发锁防撞车，自适应时间预算（不超 300s 函数上限）。
+- OpenRouter **动态选取当前可用免费模型，勿写死模型名**（免费模型会轮换下线）；跨运行模型记忆（Redis 48h），成功过的优先。
+- 质量：首行 H1 标题 + 正文 600–900 词；低于 500 词视为偏短，自动换模型重试。
+- 发布即推 IndexNow（Bing/Yandex）+ sitemap + SSR。
+- 社媒文案（X/Reddit/HN）在 `/seo` 后台按需生成 + 一键复制，**人工发布，不自动发帖**（防封号）。
+- 可观测性：`/api/health` 的 `lastCronSummary`（`dailyTotal` / `skipped` 原因 / `pendingTotal` 关键词余量 / 模型表现），巡检不用翻 Vercel 日志。
+
+## 自动化（Vercel Cron，见 vercel.json）
+- `/api/health` 每日 06:00 UTC：云服务保活 + 报告 `lastCronRun` / `lastCronSummary` / `lastNewsletter`
+- `/api/seo/cron` 每日 07:00 + 08:00 UTC：见上节
+- `/api/newsletter` 每周一 09:00 UTC：近 7 天文章摘要发订阅者（Resend，未配 key 自动跳过）
+- 外部定时巡检 09:15 UTC：检查文章/云服务/广告位，异常才提醒（非 Vercel cron）
+- 环境变量：`CRON_SECRET`、`OPENROUTER_API_KEY` 已配；newsletter 待配 `RESEND_API_KEY`、`NEWSLETTER_FROM`、`SUPABASE_SERVICE_ROLE_KEY`
+
+## 变现（详见 MONETIZATION.md）
+- 返佣链接：`lib/offers.js`（`AMAZON_TAG` / `TOOL_AFFILIATE` 工具覆盖表，改一处全站生效）
+- 广告位：`lib/monetization.js`（AdSense）；埋点：`lib/track.js`（GA4 `affiliate_click` / `lead_open`）
+- 周报邮件：`lib/newsletter.js`（Resend）
+- 已停用：`lib/baidu-slots.js`、`lib/lead.js`（中文时代渠道，保留不投入）
+
+## 合规与边界
+- 财经内容须带"不构成投资建议"免责；热搜仅作灵感写**原创**，不复制来源正文；不热链外部图片。
+- 不代用户注册账号（返佣/收款/KYC 须本人）；不机器自动发帖到 Reddit/X/HN。
+
+## 关键文档
+- `README.md` — 项目简介与快速开始
+- `MONETIZATION.md` — 变现接入清单（按来钱快慢排序）
+- `TODO.md` — 「下次运行直接照做」行动清单（含已全自动项，勿重复做）

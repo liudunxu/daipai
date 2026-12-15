@@ -32,7 +32,7 @@ npm run build    # 生产构建
 ## 关键文档
 - [MONETIZATION.md](MONETIZATION.md) — 变现接入清单（广告/返佣/订阅）
 - [TODO.md](TODO.md) — 待办与已完成
-- [CLAUDE.md](CLAUDE.md) — 开发规范
+- [AGENTS.md](AGENTS.md) — 开发规范（单一事实来源，CLAUDE.md 引用它）
 
 ## 变现配置
 - 广告位：`src/lib/monetization.js`（AdSense）
