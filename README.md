@@ -19,7 +19,9 @@ Next.js 14 (App Router) · Tailwind CSS · Supabase · Upstash Redis · OpenRout
 ## 快速开始
 ```bash
 npm install
+cp .env.example .env.local   # 可选：按需填值，页面空值可跑
 npm run dev      # 本地开发
+npm run check    # 离线自检（不联网不碰 DB）
 npm run build    # 生产构建
 ```
 

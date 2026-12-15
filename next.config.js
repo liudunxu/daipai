@@ -7,7 +7,7 @@ const nextConfig = {
   poweredByHeader: false,
 
   // SEO 优化配置
-  trailingSlash: false, // 百度推荐不带斜杠的 URL
+  trailingSlash: false, // 不带尾斜杠的规范 URL（SEO）
 
   // 预渲染优化
   experimental: {

@@ -2,7 +2,7 @@ import OpenAI from 'openai'
 import { resolveArticleTitle } from '../articleTitle.js'
 
 // 免费模型在 OpenRouter 上轮换频繁（会随时下线），不能写死：
-// 生成时动态拉取当前可用的免费模型，再按「中文能力强」优先排序尝试。
+// 生成时动态拉取当前可用的免费模型，再按 PREFER_CN 偏好列表排序尝试（英文站沿用该开源模型偏好，勿因命名误改逻辑）。
 // 排除图像/音频/视觉类，只保留文本模型。
 const NON_TEXT = /lyria|whisper|tts|audio|vision|-vl\b|omni|embed|image/i
 const PREFER_CN = /baidu|ernie|qwen|deepseek|glm|zhipu|moonshot|kimi|gemma|llama|nemotron|mistral|yi-/i
@@ -41,7 +41,7 @@ export function getModelRunStats() {
 }
 
 /**
- * 排列尝试顺序：中文能力强的优先 → 环境变量指定的模型 → 本次实测表现加权。
+ * 排列尝试顺序：PREFER_CN 偏好模型优先 → 环境变量指定的模型 → 本次实测表现加权。
  * 排序稳定，同分保持原有偏好顺序。stats 可注入，便于单测。
  */
 export function orderModels(available, stats = runStats) {

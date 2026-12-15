@@ -41,7 +41,9 @@ src/
 - **改完自动 git commit**（`feat/fix/refactor/docs/perf:` 前缀）。
 - **push 前必须 `npm run build` 通过**。
 - `NEXT_PUBLIC_*` 环境变量改动须**重新构建**（不是 redeploy）；纯服务端变量即时生效。
-- `service_role` key 只放服务端环境变量，**绝不放前端/NEXT_PUBLIC**。
+- `service_role` key 只放服务端环境变量，**绝不放前端/NEXT_PUBLIC**；密钥/.env.local 绝不提交。
+- 依赖升级须 lint+check+build 全过；**勿升 Next 大版本、勿跑 `npm audit fix --force`**（破坏性升级）。
+- `seo_keywords`/`seo_articles` 是生产数据：SQL 只用 `scripts/*.sql` 的追加/去重安全脚本，**禁止 DELETE/TRUNCATE**。
 
 ## 验证命令（改完必跑，全过才算完成）
 - `npm run lint` — ESLint（next/core-web-vitals）
@@ -50,6 +52,12 @@ src/
 - CI（`.github/workflows/ci.yml`）在 push/PR 自动跑以上全部
 - 新增非平凡逻辑：往对应 `scripts/*-selfcheck.js` 补断言（纯 node:assert，不引测试框架）
 - 环境变量模板见 `.env.example`（本地复制为 `.env.local`）
+
+## 本地开发与线上操作
+- 本地：`npm install` → `npm run dev`；env 可全空（页面有降级），需要时复制 `.env.example` 为 `.env.local` 填值。
+- 看线上状态（公开接口）：`curl https://www.zkwatcher.top/api/health` → supabase/redis 状态 + `lastCronSummary` / `lastNewsletter`。
+- 手动触发 cron（**仅用户要求时**）：`curl -H "Authorization: Bearer $CRON_SECRET" https://www.zkwatcher.top/api/seo/cron`；安全——Redis 锁 + `daily-target-met` 自动跳过。newsletter 同理 `/api/newsletter?force=1`。
+- **线上触发会写真实数据**（发文章/发邮件）：agent 默认只在本地跑 lint/check/build，不擅自操作生产。
 
 ## 内容引擎（/api/seo/cron）
 - 每日 07:00 主跑 + 08:00 补位，合计**每日 3 篇**（`SEO_DAILY_COUNT` 可调）；补位按「当日已发布」扣减目标，Redis 并发锁防撞车，自适应时间预算（不超 300s 函数上限）。
