@@ -51,6 +51,8 @@ export function normalizeGdelt(data) {
   return (data?.articles || []).map(article => ({
     title: cleanText(article.title),
     source: cleanText(article.domain) || 'GDELT',
+    // group 用于来源轮转：GDELT 每条来自不同域名，按域名分桶会把它拆成几十个「来源」而挤掉别人
+    group: 'GDELT',
     url: String(article.url || ''),
     publishedAt: parseGdeltDate(article.seendate),
     heat: 'via GDELT',
@@ -109,4 +111,47 @@ async function fetchGithubTopics() {
   }))
 }
 
-export const EXTERNAL_SOURCES = [fetchHackerNewsTopics, fetchArxivTopics, fetchGdeltTopics, fetchGithubTopics]
+// Google News RSS：按 AI 实体查英文新闻，反映「英文世界正在聊什么」，比中文热榜更贴近本站受众。
+// 公开 RSS、无需 Key；查询词必须按实体写——实测泛词（artificial intelligence）返回的多是同行评审、高校、网络安全类泛科普。
+const GOOGLE_NEWS_QUERIES = [
+  'ChatGPT OR OpenAI when:2d',
+  'Anthropic OR Claude when:2d',
+  'Gemini OR "Google AI" when:2d',
+  '"AI agent" OR "AI coding" when:2d',
+]
+
+export function parseGoogleNewsFeed(xml) {
+  return String(xml || '').split(/<item(?:\s[^>]*)?>/).slice(1).map(item => {
+    const rawTitle = cleanText(decodeXml(xmlTag(item, 'title')))
+    const publisher = cleanText(decodeXml(xmlTag(item, 'source')))
+    // Google News 标题固定以「 - 媒体名」结尾，去掉后才是干净标题
+    const title = publisher && rawTitle.endsWith(' - ' + publisher)
+      ? rawTitle.slice(0, -(publisher.length + 3)).trim()
+      : rawTitle
+    return {
+      title,
+      source: publisher || 'Google News',
+      // 同一来源的几十条来自不同媒体，分组名固定，轮转时才算一个来源
+      group: 'Google News',
+      url: cleanText(decodeXml(xmlTag(item, 'link'))),
+      publishedAt: Date.parse(xmlTag(item, 'pubDate')) || null,
+      heat: 'via Google News',
+    }
+  }).filter(item => item.title && item.url)
+}
+
+async function fetchGoogleNewsTopics() {
+  const feeds = await Promise.allSettled(GOOGLE_NEWS_QUERIES.map(async query => {
+    const params = new URLSearchParams({ q: query, hl: 'en-US', gl: 'US', ceid: 'US:en' })
+    const res = await fetch('https://news.google.com/rss/search?' + params, {
+      headers: { 'User-Agent': USER_AGENT },
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) return []
+    return parseGoogleNewsFeed(await res.text())
+  }))
+  return feeds.flatMap(feed => (feed.status === 'fulfilled' ? feed.value : []))
+}
+
+export const EXTERNAL_SOURCES = [fetchHackerNewsTopics, fetchArxivTopics, fetchGdeltTopics, fetchGithubTopics, fetchGoogleNewsTopics]

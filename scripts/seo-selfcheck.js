@@ -1,6 +1,6 @@
 /**
  * SEO 引擎自检：node scripts/seo-selfcheck.js
- * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / API 持久化 / 免费 API 解析 / 实时检索 / 返佣守卫。
+ * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / API 持久化 / 免费 API 解析 / 实时检索 / 搜索型选题 / 每日配比 / 返佣守卫。
  */
 import assert from 'node:assert'
 
@@ -217,6 +217,7 @@ const originalPrimaryKey = process.env.OPENROUTER_API_KEY
 const originalExtraKeys = process.env.OPENROUTER_API_KEYS
 const originalTavilyKey = process.env.TAVILY_API_KEY
 const completionKeys = []
+const tavilyQueries = []
 let completionPrompt = ''
 process.env.OPENROUTER_API_KEY = 'test-primary'
 process.env.OPENROUTER_API_KEYS = 'test-secondary'
@@ -228,6 +229,7 @@ globalThis.fetch = async (input, init) => {
     const body = JSON.parse(init.body)
     assert.equal(body.search_depth, 'basic')
     assert.equal(body.auto_parameters, false)
+    tavilyQueries.push(body.query)
     return Response.json({ results: [{ title: 'Live research', url: 'https://example.com/report', content: 'Tavily research snippet' }] })
   }
   if (url === 'https://openrouter.ai/api/v1/models') {
@@ -255,6 +257,17 @@ try {
   const accounts = getAccountRunStats()
   assert.equal(accounts.limited['account-1'], 402)
   assert.equal(accounts.ok['account-2'], 1)
+
+  // 搜索型选题：意图检索走 targetQuery，提示词点明「读者搜的是什么」
+  assert.deepEqual(tavilyQueries, ['quality test'])
+  assert.equal(await generateSEOArticle('OpenAI launches GPT-5.2 with a new reasoning mode', '', { targetQuery: 'GPT-5.2' }), qualityArticle)
+  assert.deepEqual(tavilyQueries, ['quality test', 'OpenAI launches GPT-5.2 with a new reasoning mode', 'GPT-5.2'])
+  assert.ok(completionPrompt.includes('Target search query'))
+  assert.ok(completionPrompt.includes('GPT-5.2'))
+  // 没有搜索型短语、关键词又是整句英文标题：只当话题，不要求整句重复 5-8 次
+  assert.equal(await generateSEOArticle('Google launches a brand new AI model that writes code better than humans'), qualityArticle)
+  assert.ok(completionPrompt.includes('never a phrase to repeat verbatim'))
+  assert.ok(!completionPrompt.includes('naturally 5-8 times'))
 } finally {
   globalThis.fetch = originalFetch
   if (originalPrimaryKey === undefined) delete process.env.OPENROUTER_API_KEY
@@ -265,9 +278,56 @@ try {
   else process.env.TAVILY_API_KEY = originalTavilyKey
 }
 
+// 9) 英文搜索侧选题：Google News RSS 解析、搜索型短语、来源轮转、每日配比
+const { parseGoogleNewsFeed } = await import('../src/lib/seo/sources.js')
+const gn = parseGoogleNewsFeed(`<rss><channel><title>Google News</title><item><title>OpenAI ships GPT-5.2 &amp; a new agent - The Verge</title><link>https://news.google.com/rss/articles/ABC</link><pubDate>Tue, 16 Dec 2026 08:00:00 GMT</pubDate><source url="https://theverge.com">The Verge</source></item></rss>`)
+assert.equal(gn.length, 1)
+assert.equal(gn[0].title, 'OpenAI ships GPT-5.2 & a new agent') // 去掉「 - 媒体名」后缀并解实体
+assert.equal(gn[0].source, 'The Verge')
+assert.equal(gn[0].group, 'Google News')
+assert.equal(gn[0].url, 'https://news.google.com/rss/articles/ABC')
+assert.equal(gn[0].publishedAt, Date.parse('Tue, 16 Dec 2026 08:00:00 GMT'))
+assert.equal(parseGoogleNewsFeed('').length, 0)
+assert.equal(parseGoogleNewsFeed('<item><title>Bare headline</title><link>https://x.test/a</link></item>')[0].title, 'Bare headline')
+
+const { toSearchPhrase } = await import('../src/lib/seo/intent.js')
+assert.equal(toSearchPhrase('OpenAI launches GPT-5.2 with a new reasoning mode'), 'GPT-5.2')
+assert.equal(toSearchPhrase("Anthropic's Claude 4.5 Sonnet beats GPT-5 on coding"), 'Claude 4.5 Sonnet')
+assert.equal(toSearchPhrase('Google unveils Gemini 3 for developers'), 'Gemini 3')
+assert.equal(toSearchPhrase('OpenAI hires a new CFO'), 'OpenAI')
+assert.equal(toSearchPhrase('阿里发布世界模型HappyOyster1.5'), 'HappyOyster1.5')
+assert.equal(toSearchPhrase('Why AI agents are overhyped'), '') // 抽不出实体就别硬凑
+assert.equal(toSearchPhrase(''), '')
+
+const { interleaveBySource, parseNewsnowTime } = await import('../src/lib/seo/trends.js')
+assert.equal(parseNewsnowTime({ pubDate: 1797417785000 }), 1797417785000) // 毫秒数字（财联社）
+assert.equal(parseNewsnowTime({ pubDate: '2026-12-16 18:35:19' }), Date.parse('2026-12-16 18:35:19')) // 字符串（IT之家）
+assert.equal(parseNewsnowTime({ extra: { date: 1797417785000 } }), 1797417785000)
+assert.equal(parseNewsnowTime({}), null) // GitHub 榜单本身没有日期
+const mixed = interleaveBySource([
+  { title: 'a1', source: 'A', publishedAt: 5 },
+  { title: 'a2', source: 'A', publishedAt: 4 },
+  { title: 'a3', source: 'A', publishedAt: 2 },
+  { title: 'b1', source: 'The Verge', group: 'Google News', publishedAt: 3 },
+], 3)
+assert.deepEqual(mixed.map(item => item.title), ['a1', 'b1', 'a2']) // 量大的一方不能把别人挤掉
+assert.deepEqual(interleaveBySource([{ title: 'x', source: 'A' }], 5).map(item => item.title), ['x'])
+
+const { dailyNewsQuota, buildDailyQueue } = await import('../src/lib/seo/mix.js')
+assert.equal(dailyNewsQuota({ perDay: 1, doneToday: 0, remaining: 3 }), 1)
+assert.equal(dailyNewsQuota({ perDay: 1, doneToday: 1, remaining: 2 }), 0)
+assert.equal(dailyNewsQuota({ perDay: 2, doneToday: 1, remaining: 1 }), 1)
+assert.equal(dailyNewsQuota({ perDay: 1, doneToday: 0, remaining: 0 }), 0)
+const queue = buildDailyQueue({
+  newsCandidates: [{ keyword: 'news1' }, { keyword: 'news2' }],
+  pending: [{ keyword: 'kw1' }, { keyword: 'news1' }, { keyword: 'kw2' }],
+  newsQuota: 1, remaining: 3, spare: 1,
+})
+assert.deepEqual(queue.map(row => row.keyword), ['news1', 'kw1', 'kw2']) // 配额外的热点不进队，重复的只进一次
+
 for (const name of storageEnvNames) {
   if (originalStorageEnv[name] === undefined) delete process.env[name]
   else process.env[name] = originalStorageEnv[name]
 }
 
-console.log('✅ seo self-check passed (budget / title / model quality / account failover / API persistence / free APIs / research / offers)')
+console.log('✅ seo self-check passed (budget / title / model quality / account failover / API persistence / free APIs / research / search intent / mix / offers)')

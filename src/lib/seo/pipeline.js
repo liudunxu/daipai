@@ -51,7 +51,7 @@ async function validateAndFixImages(content, keyword) {
  * 生成并保存一篇 SEO 文章（generate 路由与每日 Cron 共用）。
  * @returns {{success, keyword, articleId, metadata, contentLength, pagePath}}
  */
-export async function generateAndSaveArticle({ keyword, userContent }) {
+export async function generateAndSaveArticle({ keyword, userContent, targetQuery }) {
   let effectiveKeyword = keyword
   if (!effectiveKeyword && userContent) {
     effectiveKeyword = userContent.slice(0, 50).replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, ' ').trim() || '主题文章'
@@ -60,7 +60,7 @@ export async function generateAndSaveArticle({ keyword, userContent }) {
     throw new Error('关键词或内容不能都为空')
   }
 
-  const content = await generateSEOArticle(effectiveKeyword, userContent)
+  const content = await generateSEOArticle(effectiveKeyword, userContent, { targetQuery })
   const fixedContent = await validateAndFixImages(content, effectiveKeyword)
   const metadata = await extractMetadata(fixedContent, effectiveKeyword, userContent)
   // 正文保证有一个规范 H1：模型漏写、或把 H1 写成裸关键词时补/换，页面 H1 与标题保持一致

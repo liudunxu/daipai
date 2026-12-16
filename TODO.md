@@ -10,7 +10,8 @@
 - **运行摘要**：`/api/health` 的 `lastCronSummary` 直接给出上次 cron 的生成篇数 / **当日累计 `dailyTotal`** / 跳过原因（`time-budget`·`consecutive-failures`·`keywords-exhausted`·`no-pending-keywords`·`daily-target-met`·`already-running`）/ 关键词余量 `pendingTotal` / 模型表现（ok·fail·short·quality）/ 账号切换（accounts，仅序号），巡检不用翻 Vercel 日志
 - **API 持久化代码**：Redis 保存 7 天模型评分快照和按错误类型过期的账号冷却；Supabase `api_call_logs` 保存脱敏调用记录，调度读取近 7 天历史；存储失败自动降级，不保存密钥、提示词或正文。service-role 与建表已配置
 - **文章质量**：提示词强制首行 H1 标题 + 正文 600–900 词（每节 ≥150 词）；正文低于 500 词视为偏短，自动换下一个免费模型重试（都不达标取最长）；单请求超时 25s→40s，避免长文被误杀
-- **免费内容 API**：Hacker News / arXiv / GDELT / GitHub 无需新 Key，已接入每日选题；GitHub 热榜改为 API 实时新 AI 项目榜（静态旧榜仅作降级）；Tavily Basic 复用现有 Key，为每篇生成补充实时来源（约 90 credits/月，免费额度 1000/月）
+- **免费内容 API**：Google News RSS（按 AI 实体查英文新闻，英文搜索侧信号）/ Hacker News / arXiv / GDELT / GitHub 无需新 Key，已接入每日选题并按来源轮转取题；GitHub 热榜改为 API 实时新 AI 项目榜（静态旧榜仅作降级）；Tavily Basic 复用现有 Key，为每篇生成补充实时来源（约 90 credits/月，免费额度 1000/月）
+- **搜索型选题 + 每日配比**：热点文章每日最多 1 篇（`SEO_NEWS_PER_DAY`，0 = 关闭），其余发存量搜索意图关键词；新闻选题先抽「读者会搜的实体词」，再按该词加一次 Tavily 意图检索，提示词点明读者搜的是什么。抽不出实体就退回「标题即话题」，整句英文标题不再要求重复 5-8 次
 - **关键词燃料**：`english-keywords.sql` + `english-keywords-2.sql`（~100 个英文长尾）已在 Supabase 执行
 - **引流**：已发 Reddit / X / Hacker News
 - **云服务保活**：每日 06:00 UTC `/api/health`，报告 `lastCronRun`；**已验证在跑**（lastCronResult=authed）

@@ -3,6 +3,8 @@ import { supabase } from '../../../../lib/supabase'
 import { redis } from '../../../../lib/redis'
 import { generateAndSaveArticle } from '../../../../lib/seo/pipeline'
 import { fetchTrendingTopics } from '../../../../lib/seo/trends'
+import { toSearchPhrase } from '../../../../lib/seo/intent'
+import { buildDailyQueue, dailyNewsQuota } from '../../../../lib/seo/mix'
 import { canStartAnother } from '../../../../lib/seo/budget'
 import { getAccountRunStats, getModelRunStats, getOpenRouterApiKeys } from '../../../../lib/seo/generator'
 
@@ -11,6 +13,9 @@ export const maxDuration = 300
 
 // 每日生成篇数：默认 3，可用 SEO_DAILY_COUNT 覆盖（上限 5，防函数超时/费用失控）
 const DAILY_COUNT = Math.min(Math.max(parseInt(process.env.SEO_DAILY_COUNT || '3', 10) || 3, 1), 5)
+// 每日热点文章上限：默认 1 篇，其余用存量搜索意图关键词补齐（SEO_NEWS_PER_DAY 可调，0 = 关闭热点）
+const parsedNewsPerDay = parseInt(process.env.SEO_NEWS_PER_DAY ?? '', 10)
+const NEWS_PER_DAY = Number.isNaN(parsedNewsPerDay) ? 1 : Math.min(Math.max(parsedNewsPerDay, 0), DAILY_COUNT)
 // 失败补位：多取 1 个备用关键词，单篇失败时当天仍能补满篇数（失败的关键词保持 pending，明天自动重试）
 const SPARE = 1
 // 连续失败上限：免费模型整体不可用时及时止损，不白跑到底
@@ -43,7 +48,8 @@ async function saveSummary(summary) {
 /**
  * 每日 SEO 文章自动生成（由 vercel.json 的 cron 触发）。
  *
- * 流程：抓新闻/论文/开源项目 → 过滤 AI 话题 → 热点优先、关键词补位 → 生成最多 DAILY_COUNT 篇英文原创分析。
+ * 流程：抓新闻/论文/开源项目 → 过滤 AI 话题 → 热点（每日上限 NEWS_PER_DAY）优先、搜索意图关键词补位
+ * → 生成最多 DAILY_COUNT 篇英文原创分析。
  * 成本与安全护栏：
  * - 仅当配置 CRON_SECRET 且请求携带正确 Bearer 才执行。
  * - 没配 LLM key 直接跳过，不产生费用；单篇失败换备用关键词补位，连续失败 2 次即停。
@@ -95,24 +101,39 @@ export async function GET(request) {
       return NextResponse.json({ success: true, skipped: 'daily target met', doneToday })
     }
 
-    // 1) 内容发现：AI 新闻、论文和开源项目优先生成；同时入队，失败时下轮可重试。
+    // 1) 每日热点配额：热点最多 NEWS_PER_DAY 篇，其余用存量搜索意图关键词补齐。
+    // 按「今天已发布的热点篇数」扣减，主跑 + 补位合计不超上限。
+    const { count: newsDoneToday, error: newsCountError } = await supabase
+      .from('seo_keywords')
+      .select('keyword', { count: 'exact', head: true })
+      .eq('category', 'AI热点')
+      .eq('status', 'done')
+      .gte('generated_at', `${today}T00:00:00.000Z`)
+    if (newsCountError) console.warn('[SEO Cron] 统计今日热点篇数失败(忽略):', newsCountError.message)
+    const newsQuota = dailyNewsQuota({ perDay: NEWS_PER_DAY, doneToday: newsDoneToday || 0, remaining })
+
+    // 2) 内容发现：英文搜索侧信号（Google News）优先，AI 相关性过滤后入队；失败的关键词留 pending 下轮重试。
     let addedTrends = 0
     let trendDiag = ''
     let newsCandidates = []
     try {
-      const trends = await fetchTrendingTopics({ limit: 20 })
-      if (trends.length) {
+      // 配额用完就不抓热点（省时间预算），本轮只发存量搜索意图关键词
+      const trends = newsQuota > 0 ? await fetchTrendingTopics({ limit: 20 }) : []
+      if (!newsQuota) trendDiag = NEWS_PER_DAY === 0 ? '已关闭热点选题' : '今日热点配额已用完'
+      else if (trends.length) {
         const { data: existing } = await supabase.from('seo_keywords').select('keyword,status')
         const existingRows = existing || []
         const existingSet = new Set(existingRows.map(k => k.keyword))
-        const fresh = trends.filter(t => !existingSet.has(t.title)).slice(0, 5)
+        // 只入队今天用得上的条数：多入的会堆在 pending 里变成旧新闻
+        const fresh = trends.filter(t => !existingSet.has(t.title)).slice(0, newsQuota)
         const freshTitles = new Set(fresh.map(t => t.title))
         const pendingTitles = new Set(existingRows.filter(k => k.status === 'pending').map(k => k.keyword))
         newsCandidates = trends
           .filter(t => freshTitles.has(t.title) || pendingTitles.has(t.title))
-          .slice(0, remaining + SPARE)
           .map(t => ({
             keyword: t.title,
+            // 读者会搜的搜索型短语；抽不出实体则为空，退回「标题即话题」
+            targetQuery: toSearchPhrase(t.title),
             userContent: [
               `News headline: ${t.title}`,
               `Source: ${t.source}`,
@@ -147,7 +168,7 @@ export async function GET(request) {
       trendDiag = `异常: ${e?.message}`
     }
 
-    // 2) 取最早的若干 pending 关键词（多取 SPARE 个用于失败补位），跑满剩余篇数即停
+    // 3) 取最早的若干 pending 关键词（多取 SPARE 个用于失败补位），跑满剩余篇数即停
     const { data: pending, error } = await supabase
       .from('seo_keywords')
       .select('keyword')
@@ -166,12 +187,8 @@ export async function GET(request) {
       .select('keyword', { count: 'exact', head: true })
       .eq('status', 'pending')
 
-    // 最新新闻排前，存量关键词补位；同一条新闻只进队列一次。
-    const queue = [...newsCandidates]
-    const queuedTitles = new Set(queue.map(row => row.keyword))
-    for (const row of pending || []) {
-      if (!queuedTitles.has(row.keyword)) queue.push(row)
-    }
+    // 热点排前（受每日配额限制），存量搜索意图关键词按原有顺序补位；同一条只进队列一次。
+    const queue = buildDailyQueue({ newsCandidates, pending: pending || [], newsQuota, remaining, spare: SPARE })
 
     if (queue.length === 0) {
       await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'no-pending-keywords', pendingTotal: pendingTotal ?? 0, dailyTotal: doneToday || 0 })
@@ -194,7 +211,7 @@ export async function GET(request) {
       const t0 = Date.now()
       try {
         console.log('[SEO Cron] 开始生成:', row.keyword)
-        const result = await generateAndSaveArticle({ keyword: row.keyword, userContent: row.userContent })
+        const result = await generateAndSaveArticle({ keyword: row.keyword, userContent: row.userContent, targetQuery: row.targetQuery })
         console.log('[SEO Cron] 生成完成:', result.pagePath)
         results.push(result)
         durations.push(Date.now() - t0)
@@ -228,6 +245,9 @@ export async function GET(request) {
       pendingTotal: pendingTotal ?? null,
       addedTrends,
       trendDiag,
+      newsPerDay: NEWS_PER_DAY,
+      newsDoneToday: newsDoneToday || 0,
+      newsQuota,
       durationMs: Date.now() - startedAt,
       results: results.map(r => ({
         keyword: r.keyword,
@@ -240,7 +260,7 @@ export async function GET(request) {
       preferredModel: process.env.OPENROUTER_MODEL || null,
     })
 
-    return NextResponse.json({ success: generated > 0, generated, target: remaining, dailyTarget: DAILY_COUNT, dailyTotal: (doneToday || 0) + generated, addedTrends, trendDiag, skipped, results })
+    return NextResponse.json({ success: generated > 0, generated, target: remaining, dailyTarget: DAILY_COUNT, dailyTotal: (doneToday || 0) + generated, addedTrends, trendDiag, newsQuota, skipped, results })
   } catch (error) {
     console.error('[SEO Cron] 生成失败:', error)
     await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'exception', error: sanitizeError(error?.message) })
