@@ -26,7 +26,7 @@ npm run build    # 生产构建
 ```
 
 ## 自动化
-- **文章引擎**：每日 07:00 + 08:00 UTC 双跑（`/api/seo/cron`）→ 每日 3 篇 AI 原创文章，发布即推 IndexNow
+- **文章引擎**：每日 07:00 + 08:00 UTC 双跑（`/api/seo/cron`）→ 每日 3 篇 AI 原创文章；选题来自聚合新闻、Hacker News、arXiv、GDELT、GitHub，Tavily 提供实时检索，发布即推 IndexNow
 - **每周 newsletter**：周一 09:00 UTC（`/api/newsletter`）→ 近 7 天文章摘要发给订阅者（Resend，未配 key 自动跳过）
 - **云服务保活**：每日 06:00 UTC（`/api/health`）
 - **每日巡检**：09:15 UTC 检查文章/云服务/广告位

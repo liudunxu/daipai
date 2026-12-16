@@ -1,6 +1,7 @@
+import { EXTERNAL_SOURCES } from './sources.js'
+
 // Trending-topic discovery for the ENGLISH AI site.
-// Pulls public aggregator feeds and keeps AI-related Chinese or English headlines.
-// Headlines inspire ORIGINAL English analysis (never copies source text).
+// Aggregator feeds + Hacker News + arXiv + GDELT + GitHub; headlines inspire ORIGINAL analysis.
 
 const NEWSNOW = 'https://newsnow.busiyi.world/api/s'
 const SOURCES = ['github-trending-today', 'ithome', '36kr', 'coolapk', 'wallstreetcn', 'cls-hot', 'cls-telegraph']
@@ -37,14 +38,17 @@ async function fetchSource(id) {
  * Fetch and filter AI topics. Parallel; a failing source is skipped.
  */
 export async function fetchTrendingTopics({ limit = 25 } = {}) {
-  const results = await Promise.allSettled(SOURCES.map(fetchSource))
+  const results = await Promise.allSettled([
+    ...SOURCES.map(fetchSource),
+    ...EXTERNAL_SOURCES.map(fetchTopics => fetchTopics()),
+  ])
   const topics = new Map()
   for (const r of results) {
     if (r.status !== 'fulfilled') continue
     for (const item of r.value) {
       const title = item.title
-      if (!title || title.length < 6 || title.length > 80) continue
-      if (!isRelevantTopic(title)) continue
+      if (!title || title.length < 6 || title.length > 160) continue
+      if (!item.relevant && !isRelevantTopic(title)) continue
       if (!topics.has(title)) topics.set(title, item)
     }
   }

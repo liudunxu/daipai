@@ -1,26 +1,29 @@
 import Link from 'next/link'
 import { AdBanner } from '../../components/Ads'
+import { buildGithubRanking, fetchTrendingAiRepos } from '../../lib/github'
+
+export const revalidate = 3600
 
 export const metadata = {
-  title: 'GitHub Trending - Weekly Top Open Source Projects',
-  description: 'Track the most popular open-source projects on GitHub every week, including bytedance/deer-flow, Claude coding guides, and more — with star counts and growth trends. Data from OpenGithubs/github-weekly-rank.',
-  keywords: ['GitHub trending', 'open source projects', 'GitHub weekly ranking', 'deer-flow', 'Claude', 'AI projects', 'open source software'],
+  title: 'GitHub AI Trends - New Open Source Projects',
+  description: 'Discover new AI repositories on GitHub, ranked by stars with live data from the GitHub Search API.',
+  keywords: ['GitHub trending', 'open source projects', 'AI repositories', 'LLM projects', 'AI agents', 'open source software'],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://www.zkwatcher.top/github-rank',
     siteName: 'AIWatcher',
-    title: 'GitHub Weekly Trending Top 20',
-    description: 'Track the most popular open-source projects on GitHub every week — AI, dev tools, agent frameworks, and more.',
+    title: 'GitHub New AI Projects',
+    description: 'Live AI repository rankings from the GitHub Search API.',
   },
   twitter: {
     card: 'summary',
-    title: 'GitHub Weekly Trending Top 20',
-    description: 'The GitHub open-source weekly ranking — discover this week\'s hottest projects.',
+    title: 'GitHub New AI Projects',
+    description: 'Discover new AI repositories and open-source projects on GitHub.',
   },
 }
 
-// 写死的最新数据 (2026.03.24-2026.03.29)
+// GitHub API 不可用时的静态兜底，保留原周期与来源，避免伪装成实时数据。
 const RANKING_DATA = {
   fileName: '20260330.md',
   title: 'GitHub Weekly Open Source Rankings',
@@ -79,8 +82,9 @@ const RANKING_DATA = {
   lastUpdated: '2026-03-30',
 }
 
-export default function GitHubRankPage() {
-  const data = RANKING_DATA
+export default async function GitHubRankPage() {
+  const repos = await fetchTrendingAiRepos()
+  const data = repos.length ? buildGithubRanking(repos) : RANKING_DATA
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 md:p-8">
@@ -88,10 +92,10 @@ export default function GitHubRankPage() {
         {/* 标题 */}
         <header className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">
-            🏆 GitHub Weekly Trending
+            🏆 {data.dynamic ? 'GitHub New AI Projects' : 'GitHub Weekly Trending'}
           </h1>
           <p className="text-white/60">
-            Track the most popular open-source projects on GitHub each week
+            {data.dynamic ? 'New AI repositories ranked by current GitHub stars' : 'Track the most popular open-source projects on GitHub each week'}
           </p>
           <p className="text-white/40 text-sm mt-2">
             📅 {data.period}
@@ -101,7 +105,7 @@ export default function GitHubRankPage() {
         {/* Top 3 展示 */}
         <div className="mb-8">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            🏅 Top 3 Stars of the Week
+            🏅 {data.dynamic ? 'Top 3 New AI Repositories' : 'Top 3 Stars of the Week'}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {data.top3.map((project) => (
@@ -128,7 +132,9 @@ export default function GitHubRankPage() {
                 </p>
                 <div className="flex items-center gap-4 text-sm mb-3">
                   <span className="text-yellow-400">⭐ {project.stars}</span>
-                  <span className="text-green-400">+{project.weeklyGrowth.toLocaleString()}</span>
+                  {project.weeklyGrowth === null
+                    ? <span className="text-sky-300">{project.language}</span>
+                    : <span className="text-green-400">+{project.weeklyGrowth.toLocaleString()}</span>}
                 </div>
                 <p className="text-white/50 text-xs line-clamp-2">
                   {project.description}
@@ -142,7 +148,7 @@ export default function GitHubRankPage() {
         <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 overflow-hidden">
           <div className="p-4 border-b border-white/10">
             <h2 className="text-lg font-bold text-white">
-              📊 Full Top 20 Rankings
+              📊 {data.dynamic ? 'Top 20 New AI Repositories' : 'Full Top 20 Rankings'}
             </h2>
           </div>
           <div className="divide-y divide-white/5">
@@ -177,9 +183,9 @@ export default function GitHubRankPage() {
                   <span className="text-yellow-400 whitespace-nowrap">
                     ⭐ {project.stars}
                   </span>
-                  <span className="text-green-400 whitespace-nowrap">
-                    {project.weeklyGrowth}
-                  </span>
+                  {project.weeklyGrowth === null
+                    ? <span className="text-sky-300 whitespace-nowrap">{project.language}</span>
+                    : <span className="text-green-400 whitespace-nowrap">{project.weeklyGrowth}</span>}
                 </div>
               </a>
             ))}
@@ -192,6 +198,14 @@ export default function GitHubRankPage() {
             Data Sources
           </p>
           <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href="https://docs.github.com/en/rest/search/search#search-repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 bg-white/10 rounded-lg text-white/60 hover:bg-white/20 transition-all text-sm"
+            >
+              🐙 GitHub Search API
+            </a>
             <a
               href="https://github.com/OpenGithubs/github-weekly-rank"
               target="_blank"
@@ -214,10 +228,10 @@ export default function GitHubRankPage() {
         {/* 提示 */}
         <div className="mt-6 p-4 bg-white/5 rounded-xl text-center">
           <p className="text-white/50 text-xs">
-            💡 Rankings combine total star counts and weekly star growth
+            💡 {data.dynamic ? 'Repositories created in the last 30 days, ranked by total stars' : 'Rankings combine total star counts and weekly star growth'}
           </p>
           <p className="text-white/30 text-xs mt-1">
-            Updated every Monday · Last updated: {data.lastUpdated}
+            {data.dynamic ? 'Refreshed hourly' : 'Updated every Monday'} · Last updated: {data.lastUpdated.slice(0, 10)}
           </p>
         </div>
 
