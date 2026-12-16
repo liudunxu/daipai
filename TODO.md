@@ -8,7 +8,7 @@
 ## 🤖 已全自动 / 已完成（勿重复做）
 - **内容引擎**：每天 07:00 UTC 主跑 + 08:00 UTC 补位 `/api/seo/cron`，合计**每日 3 篇**英文文章（`SEO_DAILY_COUNT` 可调；按「今天已发布篇数」扣减目标，补位只补缺口；Redis 并发锁防撞车；**自适应时间预算**按本次实测单篇耗时决定能否再开一篇，不超 300s 函数上限；单篇失败由备用关键词补位，连续失败 2 次即停；免费模型按历史与本次实测成功次数及 H1/篇幅/结构质量分排序，成功且质量高的优先；`OPENROUTER_API_KEYS` 可配额外 Key，额度/平台限流自动切换），自动发布+sitemap+SSR+IndexNow 推送；X/Reddit/HN 社媒文案在 `/seo` 后台「社媒文案」按钮按需生成+一键复制（不占 cron 预算）
 - **运行摘要**：`/api/health` 的 `lastCronSummary` 直接给出上次 cron 的生成篇数 / **当日累计 `dailyTotal`** / 跳过原因（`time-budget`·`consecutive-failures`·`keywords-exhausted`·`no-pending-keywords`·`daily-target-met`·`already-running`）/ 关键词余量 `pendingTotal` / 模型表现（ok·fail·short·quality）/ 账号切换（accounts，仅序号），巡检不用翻 Vercel 日志
-- **API 持久化代码**：Redis 保存 7 天模型评分快照和按错误类型过期的账号冷却；Supabase `api_call_logs` 保存脱敏调用记录，调度读取近 7 天历史；存储失败自动降级，不保存密钥、提示词或正文。首次启用需完成下方服务配置
+- **API 持久化代码**：Redis 保存 7 天模型评分快照和按错误类型过期的账号冷却；Supabase `api_call_logs` 保存脱敏调用记录，调度读取近 7 天历史；存储失败自动降级，不保存密钥、提示词或正文。service-role 与建表已配置
 - **文章质量**：提示词强制首行 H1 标题 + 正文 600–900 词（每节 ≥150 词）；正文低于 500 词视为偏短，自动换下一个免费模型重试（都不达标取最长）；单请求超时 25s→40s，避免长文被误杀
 - **免费内容 API**：Hacker News / arXiv / GDELT / GitHub 无需新 Key，已接入每日选题；GitHub 热榜改为 API 实时新 AI 项目榜（静态旧榜仅作降级）；Tavily Basic 复用现有 Key，为每篇生成补充实时来源（约 90 credits/月，免费额度 1000/月）
 - **关键词燃料**：`english-keywords.sql` + `english-keywords-2.sql`（~100 个英文长尾）已在 Supabase 执行
@@ -20,15 +20,9 @@
 - **IndexNow 加速收录**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量已推 `scripts/indexnow-push.js`
 - **9 个 SEO 目录页**：`/chinese-ai` `/free-ai-tools` `/ai-art-tools` `/ai-coding-tools` `/ai-assistants` `/ai-voice-tools` `/ai-video-tools` `/ai-productivity-tools` `/ai-search-tools`
 - **7 个互动页**：AI 替代指数/图灵测试/AI 井字棋/提示词生成器/大模型对比/绘画提示词库/周报生成器
-- **邮件订阅**：`subscribers.sql` 已跑；文章页订阅表单已上线（12/15 补，此前只有 API 没有入口）；**周报代码已就绪**（`/api/newsletter` 每周一 09:00 UTC 发近 7 天文章摘要，含退订链接；未配 key 自动跳过不发），待配 Resend + service-role 启用
+- **邮件订阅**：`subscribers.sql` 已跑；文章页订阅表单已上线（12/15 补，此前只有 API 没有入口）；**周报代码已就绪**（`/api/newsletter` 每周一 09:00 UTC 发近 7 天文章摘要，含退订链接；未配 key 自动跳过不发），待配 Resend 启用（service-role 已配）
 - **移动端**：防横向溢出/图片自适应/触控优化
 - 环境变量已配：`CRON_SECRET`、`OPENROUTER_API_KEY`、`TAVILY_API_KEY`；可选 `OPENROUTER_API_KEYS` 配额外 Key、`GITHUB_TOKEN` 提高 GitHub 限额；文章用 OpenRouter **动态选当前可用免费模型**（勿写死模型名）
-
----
-
-## 🔴 启用 Supabase API 调用日志
-- [ ] 在 Supabase → SQL Editor 执行 `scripts/api-call-logs.sql`（仅新增日志表、索引并启用 RLS，可重复执行）
-- [ ] 在 Supabase → Settings → API 获取 `service_role` key，配置为 Vercel Production 服务端变量 `SUPABASE_SERVICE_ROLE_KEY`；不要加 `NEXT_PUBLIC_` 前缀。配置后新部署自动启用，未配置期间 Redis 评分与账号冷却仍可用
 
 ---
 
@@ -45,9 +39,8 @@
 - [ ] **执行第三批关键词 SQL**：`scripts/english-keywords-3.sql`（~93 个**商业意图**词：pricing / vs / alternatives / best-for / GPU cloud），Supabase → SQL Editor 粘贴执行，去重安全。这类词排名后广告单价/返佣转化远高于资讯词。
 - [ ] **启用每周 newsletter**（代码已就绪，只差 key）：
   1. resend.com 注册（免费 3000 封/月）→ Domains 验证 `zkwatcher.top`（按提示加 DNS 记录）→ 创建 API Key
-  2. Supabase → Settings → API 复制 `service_role` key（服务端读订阅列表用，**绝不放前端/NEXT_PUBLIC**）
-  3. Vercel 加 3 个环境变量：`RESEND_API_KEY`、`NEWSLETTER_FROM`（如 `AIWatcher <weekly@zkwatcher.top>`）、`SUPABASE_SERVICE_ROLE_KEY`（服务端变量即时生效，无需重新构建）
-  4. 手动测试：`curl -H "Authorization: Bearer $CRON_SECRET" "https://www.zkwatcher.top/api/newsletter?force=1"`；此后每周一 09:00 UTC 自动发，`/api/health` 的 `lastNewsletter` 看发送数/跳过原因
+  2. Vercel 加 2 个环境变量：`RESEND_API_KEY`、`NEWSLETTER_FROM`（如 `AIWatcher <weekly@zkwatcher.top>`）；`SUPABASE_SERVICE_ROLE_KEY` 已配，无需重复添加
+  3. 手动测试：`curl -H "Authorization: Bearer $CRON_SECRET" "https://www.zkwatcher.top/api/newsletter?force=1"`；此后每周一 09:00 UTC 自动发，`/api/health` 的 `lastNewsletter` 看发送数/跳过原因
 
 > 拿到链接发我，我填好、构建、上线、验证。
 
