@@ -321,12 +321,32 @@ Output only the article, no preamble. The first line must be the "# Title" H1. E
 }
 
 
+/**
+ * Meta description：取正文首段，按句/词边界截断，不在半个词或半个句子上硬切。
+ * 首段缺失时用英文兜底（此前是中文「专业解读」，英文站不该出现）。
+ * @param {string} intro 正文首段
+ * @param {string} keyword
+ * @param {number} [maxChars=155] 提示词要求首段 <160 字符，留 5 字余量
+ */
+export function buildMetaDescription(intro, keyword, maxChars = 155) {
+  const clean = String(intro || '').replace(/[#*`]/g, '').replace(/\s+/g, ' ').trim()
+  if (!clean) return `${keyword} — a plain-English guide`.trim()
+  if (clean.length <= maxChars) return clean
+  const cut = clean.slice(0, maxChars)
+  // 优先在句末收尾；句末太靠前（描述会过短）就退到词边界
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '))
+  if (sentenceEnd >= maxChars * 0.5) return cut.slice(0, sentenceEnd + 1).trim()
+  const wordEnd = cut.lastIndexOf(' ')
+  return `${(wordEnd > 0 ? cut.slice(0, wordEnd) : cut).replace(/[,;:—–-]+$/, '').trim()}…`
+}
+
 export async function extractMetadata(content, keyword, userContent) {
   // 直接从正文解析标题/摘要（不再额外调 LLM，省时且稳定；正文已含 # 标题）
   // 标题取正文 H1；模型漏写 H1 或只写了裸关键词时用关键词兜底，不再退化成裸关键词
-  const firstParagraph = content.match(/^[^#\n]+$/m)
+  // 首段取第一条既不是标题、也不是图片/表格的正文行（模型偶尔把封面图写在最前面）
+  const firstParagraph = content.match(/^(?![!|])[^#\n]+$/m)
   const title = resolveArticleTitle({ keyword, content })
-  const description = (firstParagraph?.[0] || `${keyword}专业解读`).replace(/[#*`]/g, '').trim().slice(0, 120)
+  const description = buildMetaDescription(firstParagraph?.[0], keyword)
   return {
     title,
     description,

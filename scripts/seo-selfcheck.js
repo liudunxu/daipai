@@ -45,7 +45,7 @@ assert.equal(ensureLeadingH1('# Good\n\nbody', 'Other', kw), '# Good\n\nbody')
 assert.equal(ensureLeadingH1(`<h1>${kw}</h1>x`, 'A & B', kw), '<h1>A &amp; B</h1>x')
 
 // 3) 模型与账号：质量/实测表现排序；Key 去重；仅账号限制触发换 Key
-const { orderModels, scoreArticleQuality, getOpenRouterApiKeys, shouldSwitchAccount, generateSEOArticle, getAccountRunStats } =
+const { orderModels, scoreArticleQuality, getOpenRouterApiKeys, shouldSwitchAccount, generateSEOArticle, getAccountRunStats, buildMetaDescription } =
   await import('../src/lib/seo/generator.js')
 const available = ['plain/model', 'qwen/qwen-72b']
 const empty = { ok: {}, fail: {}, short: {} }
@@ -60,6 +60,18 @@ assert.equal(orderModels(available, qualityStats)[0], 'plain/model')
 const qualityArticle = `# Good Title\n\n## One\n${Array(600).fill('word').join(' ')}\n\n## Two\n\n## Three`
 assert.equal(scoreArticleQuality(qualityArticle), 4)
 assert.equal(scoreArticleQuality('short'), 0)
+// meta description：不在半个词/半个句子上硬切；首段缺失用英文兜底
+assert.equal(buildMetaDescription('Short intro that fits.', 'kw'), 'Short intro that fits.')
+assert.equal(buildMetaDescription('', 'best free ai tools'), 'best free ai tools — a plain-English guide')
+const longIntro = 'Learning how to use Claude AI takes minutes, but mastering its nuances unlocks a powerful thinking partner for work and creativity. The second sentence keeps going well past the limit so it has to be cut somewhere sensible.'
+const sentenceCut = buildMetaDescription(longIntro, 'kw')
+assert.ok(sentenceCut.length <= 156)
+assert.ok(sentenceCut.endsWith('.')) // 在句末收尾
+assert.ok(!sentenceCut.includes('second sentence'))
+const wordCut = buildMetaDescription('word '.repeat(60).trim(), 'kw')
+assert.ok(wordCut.length <= 156)
+assert.ok(wordCut.endsWith('…')) // 没有句末可收时退到词边界
+assert.ok(!wordCut.includes('word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word'))
 assert.deepEqual(getOpenRouterApiKeys({
   OPENROUTER_API_KEY: ' primary ',
   OPENROUTER_API_KEYS: 'second,primary\nthird',
