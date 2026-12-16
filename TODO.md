@@ -6,8 +6,9 @@
 ---
 
 ## 🤖 已全自动 / 已完成（勿重复做）
-- **内容引擎**：每天 07:00 UTC 主跑 + 08:00 UTC 补位 `/api/seo/cron`，合计**每日 3 篇**英文文章（`SEO_DAILY_COUNT` 可调；按「今天已发布篇数」扣减目标，补位只补缺口；Redis 并发锁防撞车；**自适应时间预算**按本次实测单篇耗时决定能否再开一篇，不超 300s 函数上限；单篇失败由备用关键词补位，连续失败 2 次即停；免费模型按本次实测成功次数与 H1/篇幅/结构质量分排序，成功且质量高的优先；`OPENROUTER_API_KEYS` 可配额外 Key，额度/平台限流自动切换），自动发布+sitemap+SSR+IndexNow 推送；X/Reddit/HN 社媒文案在 `/seo` 后台「社媒文案」按钮按需生成+一键复制（不占 cron 预算）
+- **内容引擎**：每天 07:00 UTC 主跑 + 08:00 UTC 补位 `/api/seo/cron`，合计**每日 3 篇**英文文章（`SEO_DAILY_COUNT` 可调；按「今天已发布篇数」扣减目标，补位只补缺口；Redis 并发锁防撞车；**自适应时间预算**按本次实测单篇耗时决定能否再开一篇，不超 300s 函数上限；单篇失败由备用关键词补位，连续失败 2 次即停；免费模型按历史与本次实测成功次数及 H1/篇幅/结构质量分排序，成功且质量高的优先；`OPENROUTER_API_KEYS` 可配额外 Key，额度/平台限流自动切换），自动发布+sitemap+SSR+IndexNow 推送；X/Reddit/HN 社媒文案在 `/seo` 后台「社媒文案」按钮按需生成+一键复制（不占 cron 预算）
 - **运行摘要**：`/api/health` 的 `lastCronSummary` 直接给出上次 cron 的生成篇数 / **当日累计 `dailyTotal`** / 跳过原因（`time-budget`·`consecutive-failures`·`keywords-exhausted`·`no-pending-keywords`·`daily-target-met`·`already-running`）/ 关键词余量 `pendingTotal` / 模型表现（ok·fail·short·quality）/ 账号切换（accounts，仅序号），巡检不用翻 Vercel 日志
+- **API 持久化代码**：Redis 保存 7 天模型评分快照和按错误类型过期的账号冷却；Supabase `api_call_logs` 保存脱敏调用记录，调度读取近 7 天历史；存储失败自动降级，不保存密钥、提示词或正文。首次启用需完成下方服务配置
 - **文章质量**：提示词强制首行 H1 标题 + 正文 600–900 词（每节 ≥150 词）；正文低于 500 词视为偏短，自动换下一个免费模型重试（都不达标取最长）；单请求超时 25s→40s，避免长文被误杀
 - **免费内容 API**：Hacker News / arXiv / GDELT / GitHub 无需新 Key，已接入每日选题；GitHub 热榜改为 API 实时新 AI 项目榜（静态旧榜仅作降级）；Tavily Basic 复用现有 Key，为每篇生成补充实时来源（约 90 credits/月，免费额度 1000/月）
 - **关键词燃料**：`english-keywords.sql` + `english-keywords-2.sql`（~100 个英文长尾）已在 Supabase 执行
@@ -25,7 +26,13 @@
 
 ---
 
-## 🔴 唯一剩余动作（决定返佣能否收到钱，必须用户本人）
+## 🔴 启用 Supabase API 调用日志
+- [ ] 在 Supabase → SQL Editor 执行 `scripts/api-call-logs.sql`（仅新增日志表、索引并启用 RLS，可重复执行）
+- [ ] 在 Supabase → Settings → API 获取 `service_role` key，配置为 Vercel Production 服务端变量 `SUPABASE_SERVICE_ROLE_KEY`；不要加 `NEXT_PUBLIC_` 前缀。配置后新部署自动启用，未配置期间 Redis 评分与账号冷却仍可用
+
+---
+
+## 🔴 返佣剩余动作（决定返佣能否收到钱，必须用户本人）
 - [ ] **注册返佣账号并拿推广链接**（身份/收款/KYC 须本人，AI 无法代注册），按来钱快慢：
   1. **Amazon Associates**（affiliate-program.amazon.com）— 最快，~5 分钟申请无复杂 KYC；拿 tracking ID 填 `offers.js` 的 `AMAZON_TAG`，3 个书籍位立即带佣
   2. **DigitalOcean**（digitalocean.com/affiliates）— 月消费 10% × 12 个月，算力受众对口

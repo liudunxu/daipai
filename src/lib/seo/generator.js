@@ -1,6 +1,13 @@
 import OpenAI from 'openai'
 import { resolveArticleTitle } from '../articleTitle.js'
 import { searchTavily } from './research.js'
+import {
+  getAccountCooldownSeconds,
+  getPersistentApiState,
+  mergeModelStats,
+  recordApiCall,
+  setAccountCooldown,
+} from './telemetry.js'
 
 // 免费模型在 OpenRouter 上轮换频繁（会随时下线），不能写死：
 // 生成时动态拉取当前可用的免费模型，再按 PREFER_CN 偏好列表排序尝试（英文站沿用该开源模型偏好，勿因命名误改逻辑）。
@@ -35,7 +42,7 @@ async function getAvailableFreeModels() {
 // err 记录每个模型最近一次失败原因（cron 脱敏后写摘要），不翻 Vercel 日志也能诊断。
 const runStats = { ok: {}, fail: {}, short: {}, quality: {}, err: {} }
 const accountRunStats = { ok: {}, fail: {}, limited: {} }
-const limitedAccounts = new Set()
+const limitedAccounts = new Map()
 let activeAccount = 0
 
 /** 本次运行的模型表现统计（cron 写运行摘要用） */
@@ -65,7 +72,7 @@ export function scoreArticleQuality(text) {
 }
 
 /**
- * 排列尝试顺序：PREFER_CN 偏好模型优先 → 环境变量指定的模型 → 本次实测质量加权。
+ * 排列尝试顺序：PREFER_CN 偏好模型优先 → 环境变量指定的模型 → 历史与本次实测质量加权。
  * 排序稳定，同分保持原有偏好顺序。stats 可注入，便于单测。
  */
 export function orderModels(available, stats = runStats) {
@@ -138,14 +145,19 @@ async function callOpenRouter(prompt, maxTokens, { minWords = 0 } = {}) {
   if (accounts.length === 0) return null
   const available = await getAvailableFreeModels()
   if (available.length === 0) throw new Error('OpenRouter 当前无可用免费模型')
-  const models = orderModels(available)
+  const persistent = await getPersistentApiState(accounts.map(account => account.id))
+  for (const [accountId, until] of persistent.limitedAccounts) limitedAccounts.set(accountId, until)
+  const models = orderModels(available, mergeModelStats(persistent.stats, runStats))
   let lastErr
   let best = null // 偏短但可用的结果，兜底用
   for (const model of models.slice(0, 3)) {
     for (let offset = 0; offset < accounts.length; offset++) {
       const accountIndex = (activeAccount + offset) % accounts.length
       const account = accounts[accountIndex]
-      if (limitedAccounts.has(account.id)) continue
+      const limitedUntil = limitedAccounts.get(account.id)
+      if (limitedUntil && limitedUntil > Date.now()) continue
+      if (limitedUntil) limitedAccounts.delete(account.id)
+      const startedAt = Date.now()
       try {
         const completion = await account.client.chat.completions.create({
           model,
@@ -154,29 +166,45 @@ async function callOpenRouter(prompt, maxTokens, { minWords = 0 } = {}) {
         })
         const text = completion.choices?.[0]?.message?.content
         if (text) {
+          const words = countWords(text)
+          const isShort = minWords > 0 && words < minWords
+          const qualityScore = minWords > 0 ? scoreArticleQuality(text) : 0
+          await recordApiCall({
+            accountSlot: account.id, model, outcome: isShort ? 'short' : 'success', httpStatus: 200,
+            qualityScore, latencyMs: Date.now() - startedAt,
+          })
           activeAccount = accountIndex
           accountRunStats.ok[account.id] = (accountRunStats.ok[account.id] || 0) + 1
-          if (!minWords || countWords(text) >= minWords) {
+          if (!isShort) {
             runStats.ok[model] = (runStats.ok[model] || 0) + 1
-            if (minWords) runStats.quality[model] = (runStats.quality[model] || 0) + scoreArticleQuality(text)
+            if (minWords) runStats.quality[model] = (runStats.quality[model] || 0) + qualityScore
             console.log('[Generator] OpenRouter 成功:', model, account.id)
             return text
           }
           runStats.short[model] = (runStats.short[model] || 0) + 1
-          if (!best || countWords(text) > countWords(best)) best = text
-          console.warn('[Generator] 内容偏短，换下一个模型:', model, account.id, countWords(text), '词')
+          if (!best || words > countWords(best)) best = text
+          console.warn('[Generator] 内容偏短，换下一个模型:', model, account.id, words, '词')
         } else {
           // 返回空内容同样记为模型失败，下次调用排后；账号仍然可用。
           runStats.fail[model] = (runStats.fail[model] || 0) + 1
           runStats.err[model] = 'empty content'
+          await recordApiCall({
+            accountSlot: account.id, model, outcome: 'error', httpStatus: 200,
+            error: 'empty content', latencyMs: Date.now() - startedAt,
+          })
         }
       } catch (e) {
         runStats.fail[model] = (runStats.fail[model] || 0) + 1
         runStats.err[model] = String(e?.message || 'unknown').slice(0, 160)
         accountRunStats.fail[account.id] = (accountRunStats.fail[account.id] || 0) + 1
         lastErr = e
+        await recordApiCall({
+          accountSlot: account.id, model, outcome: 'error', httpStatus: e?.status || e?.error?.code,
+          error: e?.message, latencyMs: Date.now() - startedAt,
+        })
         if (shouldSwitchAccount(e)) {
-          limitedAccounts.add(account.id)
+          limitedAccounts.set(account.id, Date.now() + getAccountCooldownSeconds(e) * 1000)
+          await setAccountCooldown(account.id, e)
           accountRunStats.limited[account.id] = Number(e?.status || e?.error?.code) || 'limited'
           console.warn('[Generator] 账号受限，换下一个 Key:', account.id, model, e?.message)
           continue

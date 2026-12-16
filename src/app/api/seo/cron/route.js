@@ -82,15 +82,6 @@ export async function GET(request) {
     }
   } catch (e) { /* 忽略锁错误，继续生成 */ }
 
-  // 跨运行模型记忆：上次运行成功最多的模型本次先试，省掉冷启动在挂掉模型上的试错。
-  // 显式配置的 OPENROUTER_MODEL 优先；模型已下线/不再免费时 orderModels 会自动忽略。
-  if (!process.env.OPENROUTER_MODEL) {
-    try {
-      const lastOk = await redis.get('seo:model:lastok')
-      if (lastOk) process.env.OPENROUTER_MODEL = lastOk
-    } catch (e) { /* 忽略 */ }
-  }
-
   try {
     // 0) 每日目标按「今天(UTC)已发布篇数」扣减：主跑 + 补位合计不超 DAILY_COUNT。
     // 单篇含重试约 2 分钟，300s 内常只落 2 篇，08:00 补位 cron 负责补齐第 3 篇。
@@ -226,13 +217,6 @@ export async function GET(request) {
     // 模型失败原因对外暴露前同样脱敏
     const modelStats = getModelRunStats()
     for (const m of Object.keys(modelStats.err)) modelStats.err[m] = sanitizeError(modelStats.err[m])
-
-    // 成功次数优先、质量分打破平局，写回 Redis（48h 有效），供下次运行先试
-    const topOk = Object.entries(modelStats.ok)
-      .sort((a, b) => b[1] - a[1] || (modelStats.quality[b[0]] || 0) - (modelStats.quality[a[0]] || 0))[0]?.[0]
-    if (topOk) {
-      try { await redis.set('seo:model:lastok', topOk, { ex: 48 * 3600 }) } catch (e) { /* 忽略 */ }
-    }
 
     await saveSummary({
       target: DAILY_COUNT,

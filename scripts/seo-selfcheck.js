@@ -1,8 +1,16 @@
 /**
  * SEO 引擎自检：node scripts/seo-selfcheck.js
- * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / 免费 API 解析 / 实时检索 / 返佣守卫。
+ * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / API 持久化 / 免费 API 解析 / 实时检索 / 返佣守卫。
  */
 import assert from 'node:assert'
+
+// 即使终端已导出云服务变量，自检也不能访问真实存储。
+const storageEnvNames = [
+  'NEXT_PUBLIC_SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY',
+  'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN',
+]
+const originalStorageEnv = Object.fromEntries(storageEnvNames.map(name => [name, process.env[name]]))
+for (const name of storageEnvNames) delete process.env[name]
 
 // 1) 时间预算：估算取平均但有下限；已用+估算+收尾余量 不超上限才开新篇
 const { estimateArticleMs, canStartAnother, MIN_ESTIMATE_MS, DEFAULT_ESTIMATE_MS } =
@@ -67,7 +75,88 @@ process.env.OPENROUTER_MODEL = 'plain/model'
 assert.equal(orderModels(available, empty)[0], 'plain/model')
 delete process.env.OPENROUTER_MODEL
 
-// 4) AI 新闻筛选：中文产品发布不能漏掉，普通公司/财经新闻不能混入
+// 4) API 持久化：历史评分聚合、脱敏日志、Redis 缓存、账号 TTL 冷却与故障降级
+const {
+  getAccountCooldownSeconds, getAccountCooldowns, loadModelStats, recordApiCall,
+  sanitizeApiError, setAccountCooldown,
+} = await import('../src/lib/seo/telemetry.js')
+const redisData = new Map()
+const fakeRedis = {
+  async get(key) { return redisData.get(key) ?? null },
+  async set(key, value, options) { redisData.set(key, { value, options }) },
+}
+// 模拟 Upstash 自动反序列化字符串；保留冷却时间的原始字符串。
+const redisClient = {
+  async get(key) {
+    const item = await fakeRedis.get(key)
+    if (!item) return null
+    return key.startsWith('seo:model:stats') ? JSON.parse(item.value) : item.value
+  },
+  async set(key, value, options) { await fakeRedis.set(key, value, options) },
+}
+const historyRows = [
+  { model: 'plain/model', outcome: 'success', quality_score: 4 },
+  { model: 'plain/model', outcome: 'short', quality_score: 0 },
+  { model: 'qwen/qwen-72b', outcome: 'error', quality_score: 0 },
+]
+const insertedLogs = []
+const fakeAdmin = {
+  from(table) {
+    assert.equal(table, 'api_call_logs')
+    return {
+      select() { return this },
+      eq(field, value) { assert.equal(field, 'provider'); assert.equal(value, 'openrouter'); return this },
+      gte(field, value) { assert.equal(field, 'created_at'); assert.ok(!Number.isNaN(Date.parse(value))); return this },
+      order() { return this },
+      async limit(count) { return { data: historyRows.slice(0, count), error: null } },
+      async insert(row) { insertedLogs.push(row); return { error: null } },
+    }
+  },
+}
+const now = new Date('2026-12-16T08:00:00.000Z')
+const historicalStats = await loadModelStats({ redisClient, adminClient: fakeAdmin, now })
+assert.equal(historicalStats.ok['plain/model'], 1)
+assert.equal(historicalStats.quality['plain/model'], 4)
+assert.equal(historicalStats.short['plain/model'], 1)
+assert.equal(historicalStats.fail['qwen/qwen-72b'], 1)
+assert.equal(orderModels(available, historicalStats)[0], 'plain/model')
+assert.equal(redisData.get('seo:model:stats').options.ex, 7 * 86400)
+await recordApiCall({
+  accountSlot: 'account-1', model: 'plain/model', outcome: 'error', httpStatus: 402,
+  error: 'Bearer sk-or-v1-testsecretvalue', latencyMs: 1234,
+}, { redisClient, adminClient: fakeAdmin })
+assert.equal(insertedLogs.length, 1)
+assert.equal(insertedLogs[0].http_status, 402)
+assert.equal(insertedLogs[0].latency_ms, 1234)
+assert.ok(!insertedLogs[0].error.includes('testsecretvalue'))
+assert.ok(!sanitizeApiError('sk-or-v1-testsecretvalue').includes('testsecretvalue'))
+assert.equal((await loadModelStats({ redisClient, adminClient: fakeAdmin, now })).fail['plain/model'], 1)
+assert.equal(getAccountCooldownSeconds({ status: 402 }), 86400)
+assert.equal(getAccountCooldownSeconds({ status: 429, headers: new Headers({ 'Retry-After': '120' }) }), 120)
+assert.equal(getAccountCooldownSeconds({ status: 500 }), 0)
+await setAccountCooldown('account-1', { status: 402 }, { redisClient, now: now.getTime() })
+const cooledDown = await getAccountCooldowns(['account-1', 'account-2'], { redisClient, now: now.getTime() })
+assert.ok(cooledDown.has('account-1'))
+assert.ok(!cooledDown.has('account-2'))
+assert.equal((await getAccountCooldowns(['account-1'], {
+  redisClient, now: now.getTime() + 86401_000,
+})).size, 0)
+const originalWarn = console.warn
+console.warn = () => {}
+try {
+  const degraded = await loadModelStats({
+    redisClient: { async get() { throw new Error('Redis unavailable') } }, adminClient: null,
+  })
+  assert.deepEqual(degraded, { ok: {}, fail: {}, short: {}, quality: {} })
+  await recordApiCall({ model: 'plain/model', outcome: 'success' }, {
+    redisClient: null,
+    adminClient: { from() { return { async insert() { return { error: new Error('Supabase unavailable') } } } } },
+  })
+} finally {
+  console.warn = originalWarn
+}
+
+// 5) AI 新闻筛选：中文产品发布不能漏掉，普通公司/财经新闻不能混入
 const { isRelevantTopic } = await import('../src/lib/seo/trends.js')
 assert.equal(isRelevantTopic('阿里发布世界模型HappyOyster1.5'), true)
 assert.equal(isRelevantTopic('字节Seed3D 3.0上线：AI 3D生成再提速'), true)
@@ -75,7 +164,7 @@ assert.equal(isRelevantTopic('Alibaba unveils a new world model'), true)
 assert.equal(isRelevantTopic('斥资6亿元 阿里在杭州拿下5幅地'), false)
 assert.equal(isRelevantTopic('Global stock markets close higher'), false)
 
-// 5) 免费内容 API：解析 HN / arXiv / GDELT / GitHub，过滤非法研究链接
+// 6) 免费内容 API：解析 HN / arXiv / GDELT / GitHub，过滤非法研究链接
 const { parseArxivFeed, normalizeHackerNews, normalizeGdelt, parseGdeltDate } =
   await import('../src/lib/seo/sources.js')
 const papers = parseArxivFeed(`<feed><entry><title>A &amp; B</title><id>http://arxiv.org/abs/1234.5678</id><published>2026-12-15T00:00:00Z</published><summary>A &lt; B &amp; C</summary></entry></feed>`)
@@ -110,7 +199,7 @@ assert.equal(ranking.top3[0].stars, '12.3K')
 assert.equal(ranking.top3[0].weeklyGrowth, null)
 assert.ok(ranking.period.includes('Nov 16, 2026'))
 
-// 6) 返佣守卫：未启用/空链接/不存在 → null（不渲染空按钮）；工具覆盖表换链
+// 7) 返佣守卫：未启用/空链接/不存在 → null（不渲染空按钮）；工具覆盖表换链
 const { OFFERS, getOffer, toolUrl, TOOL_AFFILIATE } = await import('../src/lib/offers.js')
 assert.equal(getOffer('cloud-gpu'), null)
 assert.equal(getOffer('no-such-id'), null)
@@ -122,7 +211,7 @@ TOOL_AFFILIATE['Runway'] = 'https://runwayml.com/?via=test'
 try { assert.equal(toolUrl('Runway', 'https://runwayml.com'), 'https://runwayml.com/?via=test') }
 finally { delete TOOL_AFFILIATE['Runway'] }
 
-// 7) 检索 + 多 Key 端到端（mock fetch）：Tavily 资料进入提示词，主 Key 402 后换 Key 成功
+// 8) 检索 + 多 Key 端到端（mock fetch）：Tavily 资料进入提示词，主 Key 402 后换 Key 成功
 const originalFetch = globalThis.fetch
 const originalPrimaryKey = process.env.OPENROUTER_API_KEY
 const originalExtraKeys = process.env.OPENROUTER_API_KEYS
@@ -176,4 +265,9 @@ try {
   else process.env.TAVILY_API_KEY = originalTavilyKey
 }
 
-console.log('✅ seo self-check passed (budget / title / model quality / account failover / free APIs / research / offers)')
+for (const name of storageEnvNames) {
+  if (originalStorageEnv[name] === undefined) delete process.env[name]
+  else process.env[name] = originalStorageEnv[name]
+}
+
+console.log('✅ seo self-check passed (budget / title / model quality / account failover / API persistence / free APIs / research / offers)')
