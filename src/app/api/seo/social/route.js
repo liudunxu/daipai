@@ -5,7 +5,7 @@ import { getArticleById } from '../../../../lib/article'
 import { generateSocialCopy } from '../../../../lib/seo/generator'
 
 export const dynamic = 'force-dynamic'
-// 最坏 3 次模型尝试 × 40s 超时 + 余量，60s 会被强杀
+// 最多 3 次模型尝试 × 40s 超时 + 余量；账号受限会换 Key，限流响应通常即时返回
 export const maxDuration = 150
 
 async function authCheck(request) {

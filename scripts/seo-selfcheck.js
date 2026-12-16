@@ -1,6 +1,6 @@
 /**
  * SEO 引擎自检：node scripts/seo-selfcheck.js
- * 不联网、不碰 DB：验证时间预算 / 标题兜底链 / 模型排序 / AI 新闻筛选 / 返佣配置守卫。
+ * 不联网、不碰 DB：验证时间预算 / 标题兜底链 / 模型质量排序 / 多 Key 切换 / AI 新闻筛选 / 返佣配置守卫。
  */
 import assert from 'node:assert'
 
@@ -36,13 +36,33 @@ assert.equal(ensureLeadingH1(`# ${kw}\n\nbody`, 'Real T', kw), '# Real T\n\nbody
 assert.equal(ensureLeadingH1('# Good\n\nbody', 'Other', kw), '# Good\n\nbody')
 assert.equal(ensureLeadingH1(`<h1>${kw}</h1>x`, 'A & B', kw), '<h1>A &amp; B</h1>x')
 
-// 3) 模型排序：中文能力优先 → 实测成功加权 → 失败/偏短降权 → 环境变量指定最优先
-const { orderModels } = await import('../src/lib/seo/generator.js')
+// 3) 模型与账号：质量/实测表现排序；Key 去重；仅账号限制触发换 Key
+const { orderModels, scoreArticleQuality, getOpenRouterApiKeys, shouldSwitchAccount, generateSEOArticle, getAccountRunStats } =
+  await import('../src/lib/seo/generator.js')
 const available = ['plain/model', 'qwen/qwen-72b']
 const empty = { ok: {}, fail: {}, short: {} }
 assert.deepEqual(orderModels(available, empty), ['qwen/qwen-72b', 'plain/model'])
 assert.equal(orderModels(available, { ok: { 'plain/model': 1 }, fail: {}, short: {} })[0], 'plain/model')
 assert.deepEqual(orderModels(available, { ok: {}, fail: { 'qwen/qwen-72b': 1 }, short: {} }), ['plain/model', 'qwen/qwen-72b'])
+const qualityStats = {
+  ok: { 'plain/model': 1, 'qwen/qwen-72b': 1 }, fail: {}, short: {},
+  quality: { 'plain/model': 4, 'qwen/qwen-72b': 1 },
+}
+assert.equal(orderModels(available, qualityStats)[0], 'plain/model')
+const qualityArticle = `# Good Title\n\n## One\n${Array(600).fill('word').join(' ')}\n\n## Two\n\n## Three`
+assert.equal(scoreArticleQuality(qualityArticle), 4)
+assert.equal(scoreArticleQuality('short'), 0)
+assert.deepEqual(getOpenRouterApiKeys({
+  OPENROUTER_API_KEY: ' primary ',
+  OPENROUTER_API_KEYS: 'second,primary\nthird',
+}), ['primary', 'second', 'third'])
+assert.equal(shouldSwitchAccount({ status: 401 }), true)
+assert.equal(shouldSwitchAccount({ status: 402 }), true)
+assert.equal(shouldSwitchAccount({ status: 403, error: { metadata: { limit_source: 'openrouter_key_limit' } } }), true)
+assert.equal(shouldSwitchAccount({ status: 403 }), false)
+assert.equal(shouldSwitchAccount({ status: 429, headers: new Headers({ 'X-RateLimit-Limit': '50' }) }), true)
+assert.equal(shouldSwitchAccount({ status: 429 }), false)
+assert.equal(shouldSwitchAccount({ status: 500 }), false)
 process.env.OPENROUTER_MODEL = 'plain/model'
 assert.equal(orderModels(available, empty)[0], 'plain/model')
 delete process.env.OPENROUTER_MODEL
@@ -67,4 +87,43 @@ TOOL_AFFILIATE['Runway'] = 'https://runwayml.com/?via=test'
 try { assert.equal(toolUrl('Runway', 'https://runwayml.com'), 'https://runwayml.com/?via=test') }
 finally { delete TOOL_AFFILIATE['Runway'] }
 
-console.log('✅ seo self-check passed (budget / title / model order / AI news filter / offers)')
+// 6) 多 Key 端到端（mock fetch，不联网）：主 Key 402 → 同模型换第二个 Key → 成功返回
+const originalFetch = globalThis.fetch
+const originalPrimaryKey = process.env.OPENROUTER_API_KEY
+const originalExtraKeys = process.env.OPENROUTER_API_KEYS
+const completionKeys = []
+process.env.OPENROUTER_API_KEY = 'test-primary'
+process.env.OPENROUTER_API_KEYS = 'test-secondary'
+globalThis.fetch = async (input, init) => {
+  const url = input instanceof Request ? input.url : String(input)
+  if (url === 'https://openrouter.ai/api/v1/models') {
+    return Response.json({ data: [{ id: 'qwen/qwen-72b', pricing: { prompt: '0', completion: '0' } }] })
+  }
+  if (url === 'https://openrouter.ai/api/v1/chat/completions') {
+    const key = new Headers(init?.headers).get('authorization')?.replace('Bearer ', '')
+    completionKeys.push(key)
+    if (key === 'test-primary') {
+      return Response.json({ error: { code: 402, message: 'Insufficient credits' } }, { status: 402 })
+    }
+    return Response.json({
+      id: 'chatcmpl-test', object: 'chat.completion', created: 0, model: 'qwen/qwen-72b',
+      choices: [{ index: 0, message: { role: 'assistant', content: qualityArticle }, finish_reason: 'stop' }],
+    })
+  }
+  throw new Error(`unexpected fetch: ${url}`)
+}
+try {
+  assert.equal(await generateSEOArticle('quality test'), qualityArticle)
+  assert.deepEqual(completionKeys, ['test-primary', 'test-secondary'])
+  const accounts = getAccountRunStats()
+  assert.equal(accounts.limited['account-1'], 402)
+  assert.equal(accounts.ok['account-2'], 1)
+} finally {
+  globalThis.fetch = originalFetch
+  if (originalPrimaryKey === undefined) delete process.env.OPENROUTER_API_KEY
+  else process.env.OPENROUTER_API_KEY = originalPrimaryKey
+  if (originalExtraKeys === undefined) delete process.env.OPENROUTER_API_KEYS
+  else process.env.OPENROUTER_API_KEYS = originalExtraKeys
+}
+
+console.log('✅ seo self-check passed (budget / title / model quality / account failover / AI news filter / offers)')

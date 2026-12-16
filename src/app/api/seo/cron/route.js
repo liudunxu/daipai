@@ -4,7 +4,7 @@ import { redis } from '../../../../lib/redis'
 import { generateAndSaveArticle } from '../../../../lib/seo/pipeline'
 import { fetchTrendingTopics } from '../../../../lib/seo/trends'
 import { canStartAnother } from '../../../../lib/seo/budget'
-import { getModelRunStats } from '../../../../lib/seo/generator'
+import { getAccountRunStats, getModelRunStats, getOpenRouterApiKeys } from '../../../../lib/seo/generator'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -64,9 +64,9 @@ export async function GET(request) {
   // 记录本次运行时间，便于巡检确认定时任务是否真的在跑
   try { await redis.set('seo:cron:lastrun', new Date().toISOString()); await redis.set('seo:cron:lastresult', 'authed') } catch (e) { /* 忽略 */ }
 
-  if (!process.env.OPENROUTER_API_KEY) {
+  if (getOpenRouterApiKeys().length === 0) {
     await saveSummary({ target: DAILY_COUNT, generated: 0, skipped: 'no-llm-key' })
-    return NextResponse.json({ success: true, skipped: 'no OPENROUTER_API_KEY configured' })
+    return NextResponse.json({ success: true, skipped: 'no OPENROUTER_API_KEY / OPENROUTER_API_KEYS configured' })
   }
 
   const now = new Date().toISOString()
@@ -225,8 +225,9 @@ export async function GET(request) {
     const modelStats = getModelRunStats()
     for (const m of Object.keys(modelStats.err)) modelStats.err[m] = sanitizeError(modelStats.err[m])
 
-    // 本次成功最多的模型写回 Redis（48h 有效），供下次运行先试
-    const topOk = Object.entries(modelStats.ok).sort((a, b) => b[1] - a[1])[0]?.[0]
+    // 成功次数优先、质量分打破平局，写回 Redis（48h 有效），供下次运行先试
+    const topOk = Object.entries(modelStats.ok)
+      .sort((a, b) => b[1] - a[1] || (modelStats.quality[b[0]] || 0) - (modelStats.quality[a[0]] || 0))[0]?.[0]
     if (topOk) {
       try { await redis.set('seo:model:lastok', topOk, { ex: 48 * 3600 }) } catch (e) { /* 忽略 */ }
     }
@@ -249,6 +250,7 @@ export async function GET(request) {
         error: r.success ? undefined : sanitizeError(r.error),
       })),
       models: modelStats,
+      accounts: getAccountRunStats(),
       preferredModel: process.env.OPENROUTER_MODEL || null,
     })
 

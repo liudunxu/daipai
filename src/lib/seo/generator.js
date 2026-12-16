@@ -30,48 +30,93 @@ async function getAvailableFreeModels() {
   }
 }
 
-// 本次函数调用内的模型实测表现：成功过的优先再试，失败过的排到最后。
-// 只调整尝试顺序，不改变可用模型集合——避免每次调用都先在慢/挂掉的模型上白等一个 25s 超时。
+// 本次函数调用内的模型实测表现：成功且结构完整的优先，失败/偏短的排后。
 // err 记录每个模型最近一次失败原因（cron 脱敏后写摘要），不翻 Vercel 日志也能诊断。
-const runStats = { ok: {}, fail: {}, short: {}, err: {} }
+const runStats = { ok: {}, fail: {}, short: {}, quality: {}, err: {} }
+const accountRunStats = { ok: {}, fail: {}, limited: {} }
+const limitedAccounts = new Set()
+let activeAccount = 0
 
 /** 本次运行的模型表现统计（cron 写运行摘要用） */
 export function getModelRunStats() {
-  return { ok: { ...runStats.ok }, fail: { ...runStats.fail }, short: { ...runStats.short }, err: { ...runStats.err } }
+  return {
+    ok: { ...runStats.ok },
+    fail: { ...runStats.fail },
+    short: { ...runStats.short },
+    quality: { ...runStats.quality },
+    err: { ...runStats.err },
+  }
+}
+
+/** 只暴露 account-1 等序号，不把 API Key 写进日志或健康接口。 */
+export function getAccountRunStats() {
+  return { ok: { ...accountRunStats.ok }, fail: { ...accountRunStats.fail }, limited: { ...accountRunStats.limited } }
+}
+
+/** 文章质量只奖励可自动验证的硬指标：H1、600-900 词、至少 3 个正文小节。 */
+export function scoreArticleQuality(text) {
+  const content = String(text || '')
+  const words = countWords(content)
+  const sections = (content.match(/^## /gm) || []).length
+  return (/^# \S/.test(content) ? 1 : 0)
+    + (words >= 600 && words <= 900 ? 2 : words >= 500 ? 1 : 0)
+    + (sections >= 3 ? 1 : 0)
 }
 
 /**
- * 排列尝试顺序：PREFER_CN 偏好模型优先 → 环境变量指定的模型 → 本次实测表现加权。
+ * 排列尝试顺序：PREFER_CN 偏好模型优先 → 环境变量指定的模型 → 本次实测质量加权。
  * 排序稳定，同分保持原有偏好顺序。stats 可注入，便于单测。
  */
 export function orderModels(available, stats = runStats) {
   let models = [...available].sort((a, b) => (PREFER_CN.test(b) ? 1 : 0) - (PREFER_CN.test(a) ? 1 : 0))
   const preferred = process.env.OPENROUTER_MODEL
   if (preferred && available.includes(preferred)) models = [preferred, ...models.filter(m => m !== preferred)]
-  const score = (m) => (stats.ok[m] ? 2 : 0) - (stats.fail[m] ? 1 : 0) - (stats.short?.[m] ? 1 : 0)
+  const score = (m) => (stats.ok[m] || 0) * 2 + (stats.quality?.[m] || 0)
+    - (stats.fail[m] || 0) - (stats.short?.[m] || 0)
   return models.sort((a, b) => score(b) - score(a))
+}
+
+/** 主 Key 保持兼容；额外 Key 用逗号或空白分隔，去重后按配置顺序使用。 */
+export function getOpenRouterApiKeys(env = process.env) {
+  return [...new Set([env.OPENROUTER_API_KEY, ...(env.OPENROUTER_API_KEYS || '').split(/[\s,]+/)]
+    .map(key => key?.trim()).filter(Boolean))]
+}
+
+function getErrorHeader(error, name) {
+  const headers = error?.headers
+  if (!headers) return null
+  return typeof headers.get === 'function' ? headers.get(name) : headers[name] || headers[name.toLowerCase()]
+}
+
+/** 只有账号/Key 限制才换账号；上游模型 429 没有 OpenRouter 限流头，应换模型。 */
+export function shouldSwitchAccount(error) {
+  const status = Number(error?.status || error?.error?.code)
+  if (status === 401 || status === 402) return true
+  if (status === 403) return Boolean(error?.error?.metadata?.limit_source)
+  return status === 429 && Boolean(getErrorHeader(error, 'x-ratelimit-limit'))
 }
 
 // 懒加载客户端：缺少 API key 时不在模块加载期 new OpenAI()，
 // 否则 build / serverless 冷启动会因 "Missing credentials" 直接崩溃。
-let openrouterClient
+const openrouterClients = new Map()
 
-function getOpenRouterClient() {
-  if (!process.env.OPENROUTER_API_KEY) return null
-  if (!openrouterClient) {
-    openrouterClient = new OpenAI({
-      apiKey: process.env.OPENROUTER_API_KEY,
-      baseURL: 'https://openrouter.ai/api/v1',
-      timeout: 40000,   // 单请求 40s 超时：600-900 词正文在免费模型上常需 20-35s，25s 会误杀正常输出
-      maxRetries: 0,    // 关 SDK 自动重试，交由下方多模型兜底
-      defaultHeaders: {
-        'HTTP-Referer': 'https://www.zkwatcher.top',
-        // HTTP 头只能是 ASCII，不能含中文（否则 ByteString 报错）
-        'X-Title': 'AIWatcher SEO Article Generator',
-      },
-    })
-  }
-  return openrouterClient
+function getOpenRouterAccounts() {
+  return getOpenRouterApiKeys().map((key, index) => {
+    if (!openrouterClients.has(key)) {
+      openrouterClients.set(key, new OpenAI({
+        apiKey: key,
+        baseURL: 'https://openrouter.ai/api/v1',
+        timeout: 40000,   // 单请求 40s 超时：600-900 词正文在免费模型上常需 20-35s，25s 会误杀正常输出
+        maxRetries: 0,    // 关 SDK 自动重试，交由下方多账号、多模型兜底
+        defaultHeaders: {
+          'HTTP-Referer': 'https://www.zkwatcher.top',
+          // HTTP 头只能是 ASCII，不能含中文（否则 ByteString 报错）
+          'X-Title': 'AIWatcher SEO Article Generator',
+        },
+      }))
+    }
+    return { id: `account-${index + 1}`, client: openrouterClients.get(key) }
+  })
 }
 
 // 文章正文最少词数：低于此值视为「偏短」，换下一个模型再试；都不达标就返回最长的那份。
@@ -85,42 +130,60 @@ function countWords(text) {
 /**
  * 依次尝试当前可用的免费模型，返回首个成功结果；全部失败则抛出真实错误。
  * minWords > 0 时，结果偏短不算成功：继续试下一个模型，并把该模型记为 short（本次运行内排后）。
+ * 账号额度/平台限流错误换 Key 重试同一模型；模型自身错误直接换下一个模型。
  */
 async function callOpenRouter(prompt, maxTokens, { minWords = 0 } = {}) {
-  const client = getOpenRouterClient()
-  if (!client) return null
+  const accounts = getOpenRouterAccounts()
+  if (accounts.length === 0) return null
   const available = await getAvailableFreeModels()
   if (available.length === 0) throw new Error('OpenRouter 当前无可用免费模型')
   const models = orderModels(available)
   let lastErr
   let best = null // 偏短但可用的结果，兜底用
   for (const model of models.slice(0, 3)) {
-    try {
-      const completion = await client.chat.completions.create({
-        model,
-        messages: [{ role: 'user', content: prompt }],
-        max_tokens: maxTokens,
-      })
-      const text = completion.choices?.[0]?.message?.content
-      if (text) {
-        if (!minWords || countWords(text) >= minWords) {
-          runStats.ok[model] = (runStats.ok[model] || 0) + 1
-          console.log('[Generator] OpenRouter 成功:', model)
-          return text
+    for (let offset = 0; offset < accounts.length; offset++) {
+      const accountIndex = (activeAccount + offset) % accounts.length
+      const account = accounts[accountIndex]
+      if (limitedAccounts.has(account.id)) continue
+      try {
+        const completion = await account.client.chat.completions.create({
+          model,
+          messages: [{ role: 'user', content: prompt }],
+          max_tokens: maxTokens,
+        })
+        const text = completion.choices?.[0]?.message?.content
+        if (text) {
+          activeAccount = accountIndex
+          accountRunStats.ok[account.id] = (accountRunStats.ok[account.id] || 0) + 1
+          if (!minWords || countWords(text) >= minWords) {
+            runStats.ok[model] = (runStats.ok[model] || 0) + 1
+            if (minWords) runStats.quality[model] = (runStats.quality[model] || 0) + scoreArticleQuality(text)
+            console.log('[Generator] OpenRouter 成功:', model, account.id)
+            return text
+          }
+          runStats.short[model] = (runStats.short[model] || 0) + 1
+          if (!best || countWords(text) > countWords(best)) best = text
+          console.warn('[Generator] 内容偏短，换下一个模型:', model, account.id, countWords(text), '词')
+        } else {
+          // 返回空内容同样记为模型失败，下次调用排后；账号仍然可用。
+          runStats.fail[model] = (runStats.fail[model] || 0) + 1
+          runStats.err[model] = 'empty content'
         }
-        runStats.short[model] = (runStats.short[model] || 0) + 1
-        if (!best || countWords(text) > countWords(best)) best = text
-        console.warn('[Generator] 内容偏短，换下一个模型:', model, countWords(text), '词')
-      } else {
-        // 返回空内容同样记为失败，下次调用排后
+      } catch (e) {
         runStats.fail[model] = (runStats.fail[model] || 0) + 1
-        runStats.err[model] = 'empty content'
+        runStats.err[model] = String(e?.message || 'unknown').slice(0, 160)
+        accountRunStats.fail[account.id] = (accountRunStats.fail[account.id] || 0) + 1
+        lastErr = e
+        if (shouldSwitchAccount(e)) {
+          limitedAccounts.add(account.id)
+          accountRunStats.limited[account.id] = Number(e?.status || e?.error?.code) || 'limited'
+          console.warn('[Generator] 账号受限，换下一个 Key:', account.id, model, e?.message)
+          continue
+        }
+        console.warn('[Generator] 模型失败:', model, account.id, e?.message)
       }
-    } catch (e) {
-      runStats.fail[model] = (runStats.fail[model] || 0) + 1
-      runStats.err[model] = String(e?.message || 'unknown').slice(0, 160)
-      lastErr = e
-      console.warn('[Generator] 模型失败:', model, e?.message)
+      // 有文本但偏短、空内容、模型错误都不需要换账号，直接尝试下一个模型。
+      break
     }
   }
   if (best) return best
@@ -134,7 +197,7 @@ export async function generateSEOArticle(keyword, userContent) {
   const prompt = buildGeneratePrompt(keyword, userContent)
   const text = await callOpenRouter(prompt, 3000, { minWords: MIN_ARTICLE_WORDS })
   if (text) return text
-  throw new Error('未配置 OPENROUTER_API_KEY，无法生成文章')
+  throw new Error('未配置 OPENROUTER_API_KEY / OPENROUTER_API_KEYS，无法生成文章')
 }
 
 /**

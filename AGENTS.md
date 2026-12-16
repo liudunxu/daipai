@@ -47,7 +47,7 @@ src/
 
 ## 验证命令（改完必跑，全过才算完成）
 - `npm run lint` — ESLint（next/core-web-vitals）
-- `npm run check` — 离线自检：newsletter + SEO 引擎（时间预算/标题兜底/模型排序/返佣守卫），不联网不碰 DB
+- `npm run check` — 离线自检：newsletter + SEO 引擎（时间预算/标题兜底/模型质量/多 Key 切换/返佣守卫），不联网不碰 DB
 - `npm run build` — push 前必须通过
 - CI（`.github/workflows/ci.yml`）在 push/PR 自动跑以上全部
 - 新增非平凡逻辑：往对应 `scripts/*-selfcheck.js` 补断言（纯 node:assert，不引测试框架）
@@ -61,7 +61,8 @@ src/
 
 ## 内容引擎（/api/seo/cron）
 - 每日 07:00 主跑 + 08:00 补位，合计**每日 3 篇**（`SEO_DAILY_COUNT` 可调）；补位按「当日已发布」扣减目标，Redis 并发锁防撞车，自适应时间预算（不超 300s 函数上限）。
-- OpenRouter **动态选取当前可用免费模型，勿写死模型名**（免费模型会轮换下线）；跨运行模型记忆（Redis 48h），成功过的优先。
+- OpenRouter **动态选取当前可用免费模型，勿写死模型名**（免费模型会轮换下线）；按成功次数及 H1/篇幅/结构质量分排序，跨运行模型记忆（Redis 48h），成功且质量高的优先。
+- 多 Key：`OPENROUTER_API_KEY` 保留主 Key，可选 `OPENROUTER_API_KEYS` 配置额外已有 Key（逗号/空白分隔）；401/402、预算 403、OpenRouter 平台 429 自动换 Key，模型自身错误换模型；健康摘要 `accounts` 只暴露账号序号。
 - 质量：首行 H1 标题 + 正文 600–900 词；低于 500 词视为偏短，自动换模型重试。
 - 发布即推 IndexNow（Bing/Yandex）+ sitemap + SSR。
 - 社媒文案（X/Reddit/HN）在 `/seo` 后台按需生成 + 一键复制，**人工发布，不自动发帖**（防封号）。
@@ -72,7 +73,7 @@ src/
 - `/api/seo/cron` 每日 07:00 + 08:00 UTC：见上节
 - `/api/newsletter` 每周一 09:00 UTC：近 7 天文章摘要发订阅者（Resend，未配 key 自动跳过）
 - 外部定时巡检 09:15 UTC：检查文章/云服务/广告位，异常才提醒（非 Vercel cron）
-- 环境变量：`CRON_SECRET`、`OPENROUTER_API_KEY` 已配；newsletter 待配 `RESEND_API_KEY`、`NEWSLETTER_FROM`、`SUPABASE_SERVICE_ROLE_KEY`
+- 环境变量：`CRON_SECRET`、`OPENROUTER_API_KEY` 已配，`OPENROUTER_API_KEYS` 可选；newsletter 待配 `RESEND_API_KEY`、`NEWSLETTER_FROM`、`SUPABASE_SERVICE_ROLE_KEY`
 
 ## 变现（详见 MONETIZATION.md）
 - 返佣链接：`lib/offers.js`（`AMAZON_TAG` / `TOOL_AFFILIATE` 工具覆盖表，改一处全站生效）
