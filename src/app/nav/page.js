@@ -108,6 +108,7 @@ export default function NavPage() {
         { name: isZh ? 'AI替代指数测试' : 'AI Replacement Quiz', url: '/ai-quiz', desc: isZh ? '你的工作会被 AI 取代吗' : 'Will AI replace your job?' },
         { name: isZh ? '图灵测试挑战' : 'Turing Test', url: '/turing-test', desc: isZh ? '你能分辨 AI 和人类吗' : 'AI or human?' },
         { name: isZh ? 'AI井字棋' : 'AI Tic-Tac-Toe', url: '/ai-tictactoe', desc: isZh ? '挑战不可战胜的 AI' : 'Beat the unbeatable AI' },
+        { name: isZh ? 'AI决策每日题' : 'AI Decision Puzzle', url: '/ai-decision', desc: isZh ? '决策模型每天解一题' : 'Daily decision-model puzzle' },
       ],
     },
     {

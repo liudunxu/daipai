@@ -12,6 +12,7 @@
 - **文章质量**：提示词强制首行 H1 标题 + 正文 600–900 词（每节 ≥150 词）；正文低于 500 词视为偏短，自动换下一个免费模型重试（都不达标取最长）；单请求超时 25s→40s，避免长文被误杀
 - **免费内容 API**：Google News RSS（按 AI 实体查英文新闻，英文搜索侧信号）/ Hacker News / arXiv / GDELT / GitHub 无需新 Key，已接入每日选题并按来源轮转取题；GitHub 热榜改为 API 实时新 AI 项目榜（静态旧榜仅作降级）；Tavily Basic 复用现有 Key，为每篇生成补充实时来源（约 90 credits/月，免费额度 1000/月）
 - **搜索型选题 + 每日配比**：热点文章每日最多 1 篇（`SEO_NEWS_PER_DAY`，0 = 关闭），其余发存量搜索意图关键词；新闻选题先抽「读者会搜的实体词」，再按该词加一次 Tavily 意图检索，提示词点明读者搜的是什么。抽不出实体就退回「标题即话题」，整句英文标题不再要求重复 5-8 次
+- **决策模型**：每篇文章一次多问发布前评审（候选标题/编造风险/商业意图/返佣位），额度不足或失败自动跳过；`/ai-decision` 每日 09:30 UTC 生成一道唯一最优解井字棋题并保存两个免费决策模型的投票与概率，页面展示近 14 天成绩
 - **关键词燃料**：`english-keywords.sql` + `english-keywords-2.sql`（~100 个英文长尾）已在 Supabase 执行
 - **引流**：已发 Reddit / X / Hacker News
 - **云服务保活**：每日 06:00 UTC `/api/health`，报告 `lastCronRun`；**已验证在跑**（lastCronResult=authed）
@@ -20,7 +21,7 @@
 - **英文化**：全站页面/新闻源（TechCrunch/Verge/VentureBeat 等）/文章/404/RSS/内链，默认 locale=en
 - **IndexNow 加速收录**：新文章发布自动推 Bing/Yandex（ChatGPT 搜索用 Bing 索引）；存量已推 `scripts/indexnow-push.js`
 - **9 个 SEO 目录页**：`/chinese-ai` `/free-ai-tools` `/ai-art-tools` `/ai-coding-tools` `/ai-assistants` `/ai-voice-tools` `/ai-video-tools` `/ai-productivity-tools` `/ai-search-tools`
-- **7 个互动页**：AI 替代指数/图灵测试/AI 井字棋/提示词生成器/大模型对比/绘画提示词库/周报生成器
+- **8 个互动页**：AI 替代指数/图灵测试/AI 井字棋/AI 决策每日题/提示词生成器/大模型对比/绘画提示词库/周报生成器
 - **邮件订阅**：`subscribers.sql` 已跑；文章页订阅表单已上线（12/15 补，此前只有 API 没有入口）；**周报代码已就绪**（`/api/newsletter` 每周一 09:00 UTC 发近 7 天文章摘要，含退订链接；未配 key 自动跳过不发），待配 Resend 启用（service-role 已配）
 - **移动端**：防横向溢出/图片自适应/触控优化
 - 环境变量已配：`CRON_SECRET`、`OPENROUTER_API_KEY`、`TAVILY_API_KEY`；可选 `OPENROUTER_API_KEYS` 配额外 Key、`GITHUB_TOKEN` 提高 GitHub 限额；文章用 OpenRouter **动态选当前可用免费模型**（勿写死模型名）

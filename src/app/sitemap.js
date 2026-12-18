@@ -56,6 +56,7 @@ export default async function sitemap() {
     { url: `${baseUrl}/ai-quiz`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/turing-test`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/ai-tictactoe`, lastModified: weekly, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/ai-decision`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
 
     // 静态页面
     { url: `${baseUrl}/features`, lastModified: monthly, changeFrequency: 'monthly', priority: 0.4 },

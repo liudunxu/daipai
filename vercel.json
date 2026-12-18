@@ -15,6 +15,10 @@
     {
       "path": "/api/newsletter",
       "schedule": "0 9 * * 1"
+    },
+    {
+      "path": "/api/decision/daily",
+      "schedule": "30 9 * * *"
     }
   ],
   "functions": {

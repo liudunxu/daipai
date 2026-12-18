@@ -67,6 +67,7 @@ function SiteHeader() {
         { name: isZh ? 'AI替代指数测试' : 'AI Replacement Quiz', url: '/ai-quiz' },
         { name: isZh ? '图灵测试挑战' : 'Turing Test', url: '/turing-test' },
         { name: isZh ? 'AI井字棋' : 'AI Tic-Tac-Toe', url: '/ai-tictactoe' },
+        { name: isZh ? 'AI决策每日题' : 'AI Decision Puzzle', url: '/ai-decision' },
       ],
     },
     {

@@ -317,7 +317,7 @@ function buildGeneratePrompt(keyword, userContent, research = '', targetQuery = 
 - Blank lines between paragraphs, especially around intro and conclusion.
 
 ## Output
-Output only the article, no preamble. The first line must be the "# Title" H1.`
+Output only the article plus the titles line below, no preamble. The first line must be the "# Title" H1. The very last line must list 3 headline options — the H1 plus two alternatives — in this exact format: <!-- titles: First | Second | Third -->`
 }
 
 

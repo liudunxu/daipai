@@ -2,8 +2,10 @@ import Link from 'next/link'
 import { getArticleById, renderArticleHtml, firstImage } from '../../../lib/article'
 import { ensureLeadingH1 } from '../../../lib/articleTitle'
 import { relatedDirectories } from '../../../lib/articleLinks'
+import { getOffer } from '../../../lib/offers'
 import { AdBanner } from '../../../components/Ads'
 import SubscribeForm from '../../../components/SubscribeForm'
+import AffiliateLink from '../../../components/AffiliateLink'
 import ArticleAdminBar from './ArticleAdminBar'
 
 // ISR：正文服务端渲染，爬虫可直接读到内容（此前是 'use client' + useEffect，正文对爬虫为空）
@@ -57,6 +59,8 @@ export default async function ArticlePage({ params }) {
   // 兜底：万一正文仍无 H1（标题为空等极端情况），用 JSX 再补一个
   const hasH1 = /<h1[\s>]/i.test(html)
   const related = relatedDirectories(article.keyword)
+  const offerId = /<!--\s*offer:\s*([a-z-]+)\s*-->/.exec(article.content || '')?.[1]
+  const offer = getOffer(offerId)
   // Article 结构化数据：让文章页有资格出富媒体搜索结果（此前只有 canonical/OG/Twitter）
   const canonicalUrl = `https://www.zkwatcher.top/article/${encodeURIComponent(articleId)}`
   const coverImage = firstImage(html)
@@ -114,6 +118,13 @@ export default async function ArticlePage({ params }) {
           <p className="text-xs text-[#999] mb-3">Join the list and never miss a new plain-English guide.</p>
           <SubscribeForm />
         </section>
+
+        {offer && (
+          <section className="mt-6 bg-white rounded-lg shadow-sm p-5">
+            <h2 className="text-sm font-bold text-[#333] mb-2">Recommended next step</h2>
+            <AffiliateLink offer={offer.id} />
+          </section>
+        )}
 
         <AdBanner placement="article" className="mt-6" />
 

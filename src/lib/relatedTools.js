@@ -8,5 +8,6 @@ export const popularTools = [
   { href: '/stock', emoji: '📈', name: 'AI Finance' },
   { href: '/ai-quiz', emoji: '🧪', name: 'AI Replacement Quiz' },
   { href: '/turing-test', emoji: '🕵️', name: 'Turing Test' },
+  { href: '/ai-decision', emoji: '🧠', name: 'AI Decision Puzzle' },
   { href: '/github-rank', emoji: '⭐', name: 'GitHub Trending' },
 ]

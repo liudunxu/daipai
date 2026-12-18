@@ -1,5 +1,6 @@
 import { generateSEOArticle, extractMetadata } from './generator'
 import { applyArticleImages } from './images'
+import { applyReview, parseTitleCandidates, reviewArticle } from './review'
 import { ensureLeadingH1, resolveArticleTitle } from '../articleTitle'
 import { pingIndexNow } from '../indexnow'
 import { supabase } from '../supabase'
@@ -16,7 +17,7 @@ export function generateShortId() {
 
 /**
  * 生成并保存一篇 SEO 文章（generate 路由与每日 Cron 共用）。
- * @returns {{success, keyword, articleId, metadata, contentLength, pagePath}}
+ * @returns {{success, keyword, articleId, metadata, review, contentLength, pagePath}}
  */
 export async function generateAndSaveArticle({ keyword, userContent, targetQuery }) {
   let effectiveKeyword = keyword
@@ -30,11 +31,14 @@ export async function generateAndSaveArticle({ keyword, userContent, targetQuery
   const content = await generateSEOArticle(effectiveKeyword, userContent, { targetQuery })
   // 配图：按正文里的 gen:N 占位符生成插画并托管到自有 Storage；失败回落 picsum，不阻塞发布
   const articleId = generateShortId()
-  const fixedContent = await applyArticleImages(content, {
+  const illustrated = await applyArticleImages(content, {
     keyword: effectiveKeyword,
     title: resolveArticleTitle({ keyword: effectiveKeyword, content }),
     articleId,
   })
+  const { titles, content: withoutTitles } = parseTitleCandidates(illustrated)
+  const review = await reviewArticle({ keyword: effectiveKeyword, content: withoutTitles, titles, userContent })
+  const fixedContent = applyReview(withoutTitles, review)
   const metadata = await extractMetadata(fixedContent, effectiveKeyword, userContent)
   // 正文保证有一个规范 H1：模型漏写、或把 H1 写成裸关键词时补/换，页面 H1 与标题保持一致
   const finalContent = ensureLeadingH1(fixedContent, metadata.title, effectiveKeyword)
@@ -80,6 +84,7 @@ export async function generateAndSaveArticle({ keyword, userContent, targetQuery
     keyword: effectiveKeyword,
     articleId,
     metadata,
+    review,
     contentLength: content.length,
     pagePath: articlePath,
   }

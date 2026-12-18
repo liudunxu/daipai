@@ -103,6 +103,7 @@ export default async function Home() {
         { href: '/ai-quiz', emoji: '🧪', name: isZh ? 'AI替代指数测试' : 'AI Replacement Quiz', desc: isZh ? '你的工作会被 AI 取代吗' : 'Will AI replace your job?' },
         { href: '/turing-test', emoji: '🕵️', name: isZh ? '图灵测试挑战' : 'Turing Test', desc: isZh ? '你能分辨 AI 和人类吗' : 'Can you tell AI from human?' },
         { href: '/ai-tictactoe', emoji: '⭕', name: isZh ? 'AI井字棋' : 'AI Tic-Tac-Toe', desc: isZh ? '挑战不可战胜的 AI' : 'Beat the unbeatable AI' },
+        { href: '/ai-decision', emoji: '🧠', name: isZh ? 'AI决策每日题' : 'AI Decision Puzzle', desc: isZh ? '决策模型每天解一题' : 'Daily decision-model puzzle' },
       ],
     },
   ]

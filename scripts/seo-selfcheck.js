@@ -1,6 +1,6 @@
 /**
  * SEO 引擎自检：node scripts/seo-selfcheck.js
- * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / API 持久化 / 免费 API 解析 / 实时检索 / 搜索型选题 / 每日配比 / 返佣守卫 / 文章配图。
+ * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / API 持久化 / 免费 API 解析 / 实时检索 / 搜索型选题 / 每日配比 / 返佣守卫 / 文章配图 / 决策评审 / 每日决策题。
  */
 import assert from 'node:assert'
 
@@ -282,6 +282,7 @@ try {
   assert.ok(!completionPrompt.includes('naturally 5-8 times'))
   // 配图：提示词只教占位符，不再让模型编造真实图片 URL
   assert.ok(completionPrompt.includes('(gen:1)'))
+  assert.ok(completionPrompt.includes('<!-- titles: First | Second | Third -->'))
   assert.ok(!completionPrompt.includes('Unsplash'))
 } finally {
   globalThis.fetch = originalFetch
@@ -453,9 +454,159 @@ const capped = await applyArticleImages(many + '\n\n![broken marker](gen: 1)', {
 assert.equal((capped.match(/picsum\.photos/g) || []).length, 6)
 assert.ok(!capped.includes('gen:'))
 
+// 12) 决策模型：请求格式、额度预留、候选标题清理、一次多问评审与失败降级
+const { askDecisions, canSpendFreeQuota, getDecisionKey, getFreeQuota } = await import('../src/lib/decision.js')
+const {
+  applyReview, buildReviewQuestions, parseReviewAnswers, parseTitleCandidates, reviewArticle,
+} = await import('../src/lib/seo/review.js')
+assert.equal(getDecisionKey({ OPENROUTER_API_KEY: ' primary ', OPENROUTER_API_KEYS: 'secondary' }), 'primary')
+assert.equal(getDecisionKey({ OPENROUTER_API_KEYS: 'secondary, third' }), 'secondary')
+assert.equal(getDecisionKey({}), '')
+assert.equal(canSpendFreeQuota(null, 20), true) // 额度接口不可用时放行，由调用方处理真实 API 错误
+assert.equal(canSpendFreeQuota({ remaining: 20 }, 20), false)
+assert.equal(canSpendFreeQuota({ remaining: 21 }, 20), true)
+assert.deepEqual(await getFreeQuota({
+  env: { OPENROUTER_API_KEY: 'test-key' },
+  fetchImpl: async () => Response.json({ data: { free_model_daily_requests: { used: 30, limit: 50 } } }),
+}), { used: 30, limit: 50, remaining: 20 })
+let decisionBody = null
+const decisionResult = await askDecisions({
+  model: 'test/decider', state: 'state', questions: { ok: { type: 'noul' } },
+  env: { OPENROUTER_API_KEY: 'test-key' },
+  fetchImpl: async (url, init) => {
+    assert.equal(url, 'https://openrouter.ai/api/v1/decisions')
+    assert.equal(new Headers(init.headers).get('authorization'), 'Bearer test-key')
+    decisionBody = JSON.parse(init.body)
+    return Response.json({ model: 'test/decider', answers: { ok: { type: 'noul', noul: 0.9 } } })
+  },
+})
+assert.deepEqual(decisionBody, { model: 'test/decider', state: 'state', questions: { ok: { type: 'noul' } } })
+assert.equal(decisionResult.answers.ok.noul, 0.9)
+await assert.rejects(() => askDecisions({ model: 'm', state: 's', questions: {}, env: {} }), /not configured/)
+
+const reviewSource = '# Original Title\n\nArticle body.\n\n<!-- titles: Original Title | Better Title | Third Title -->'
+const parsedTitles = parseTitleCandidates(reviewSource)
+assert.deepEqual(parsedTitles.titles, ['Original Title', 'Better Title', 'Third Title'])
+assert.ok(!parsedTitles.content.includes('<!--'))
+const reviewQuestions = buildReviewQuestions({ titles: parsedTitles.titles, keyword: 'AI tools' })
+assert.equal(reviewQuestions.title_pick.type, 'choice')
+assert.ok(Array.isArray(reviewQuestions.commercial_intent.criteria))
+const parsedReview = parseReviewAnswers({
+  title_pick: { type: 'choice', choice: 't2' },
+  invented_claims: { type: 'noul', noul: 0.12345 },
+  offer_fit: { type: 'choice', choice: 'ai-book' },
+  commercial_intent: { type: 'score', score: 1.234 },
+}, { titles: parsedTitles.titles })
+assert.deepEqual(parsedReview, { title: 'Better Title', inventedRisk: 0.123, offer: 'ai-book', commercialIntent: 1.23 })
+const reviewedContent = applyReview('# Original Title\n\nBody.\n<!-- offer: prompt-book -->', parsedReview)
+assert.ok(reviewedContent.startsWith('# Better Title'))
+assert.ok(reviewedContent.includes('<!-- offer: ai-book -->'))
+assert.ok(!reviewedContent.includes('prompt-book'))
+assert.ok(!applyReview('# Title\n\nBody', { offer: 'none' }).includes('offer:'))
+
+let reviewCalls = 0
+const reviewed = await reviewArticle({
+  keyword: 'AI tools', content: parsedTitles.content, titles: parsedTitles.titles, userContent: 'Source facts',
+}, {
+  env: { OPENROUTER_API_KEY: 'test-key' },
+  fetchImpl: async (url, init) => {
+    if (url.endsWith('/key')) return Response.json({ data: { free_model_daily_requests: { remaining: 40, limit: 50 } } })
+    assert.equal(url, 'https://openrouter.ai/api/v1/decisions')
+    reviewCalls++
+    assert.equal(JSON.parse(init.body).questions.title_pick.type, 'choice')
+    return Response.json({ answers: {
+      title_pick: { type: 'choice', choice: 't2' },
+      invented_claims: { type: 'noul', noul: 0.1 },
+      offer_fit: { type: 'choice', choice: 'none' },
+      commercial_intent: { type: 'score', score: 1 },
+    } })
+  },
+})
+assert.equal(reviewCalls, 1)
+assert.equal(reviewed.title, 'Better Title')
+assert.equal(reviewed.offer, 'none')
+const quotaSkipped = await reviewArticle({ keyword: 'AI tools', content: '# Title\n\nBody' }, {
+  env: { OPENROUTER_API_KEY: 'test-key' },
+  fetchImpl: async () => Response.json({ data: { free_model_daily_requests: { remaining: 15, limit: 50 } } }),
+})
+assert.equal(quotaSkipped.skipped, 'quota-reserve')
+const originalWarn3 = console.warn
+console.warn = () => {}
+try {
+  const failedReview = await reviewArticle({ keyword: 'AI tools', content: '# Title\n\nBody' }, {
+    env: { OPENROUTER_API_KEY: 'test-key' },
+    fetchImpl: async url => url.endsWith('/key')
+      ? Response.json({ data: { free_model_daily_requests: { remaining: 40, limit: 50 } } })
+      : Response.json({}, { status: 500 }),
+  })
+  assert.equal(failedReview.skipped, 'error')
+} finally {
+  console.warn = originalWarn3
+}
+
+// 13) 每日决策题：确定性、唯一最优解、答案归一化、每日两模型与 Redis 历史
+const {
+  SQUARE_NAMES, generatePuzzle, loadPuzzle, loadRecentPuzzles, normalizeModelAnswer,
+  rankMoves, runDailyPuzzle, savePuzzle, todayUtc, winner,
+} = await import('../src/lib/decisionPuzzle.js')
+assert.equal(todayUtc(new Date('2026-12-18T15:00:00.000Z')), '2026-12-18')
+assert.equal(winner(['X', 'X', 'X', null, 'O', 'O', null, null, null]), 'X')
+assert.equal(winner(['X', 'O', 'X', 'X', 'O', 'O', 'O', 'X', 'X']), 'draw')
+for (const date of ['2026-12-18', '2026-12-19', '2026-12-20']) {
+  const puzzle = generatePuzzle(date)
+  assert.deepEqual(generatePuzzle(date), puzzle)
+  const ranked = rankMoves(puzzle.board)
+  assert.equal(ranked[0].index, puzzle.best)
+  assert.ok(ranked[0].score > ranked[1].score)
+  assert.deepEqual(puzzle.options, puzzle.options.slice().sort((a, b) => a - b)) // 不按答案质量排序，避免向模型泄题
+  assert.equal(puzzle.board.filter(cell => !cell).length, puzzle.options.length)
+  const normalized = normalizeModelAnswer({
+    type: 'choice', choice: SQUARE_NAMES[puzzle.best], confidence: 0.98765,
+    probabilities: { [SQUARE_NAMES[puzzle.best]]: 0.98765 },
+  }, puzzle)
+  assert.equal(normalized.correct, true)
+  assert.equal(normalized.confidence, 0.9877)
+  const occupied = puzzle.board.findIndex(Boolean)
+  assert.equal(normalizeModelAnswer({ type: 'choice', choice: SQUARE_NAMES[occupied] }, puzzle), null)
+}
+const puzzle = generatePuzzle('2026-12-18')
+let puzzleDecisionCalls = 0
+const daily = await runDailyPuzzle('2026-12-18', {
+  env: { OPENROUTER_API_KEY: 'test-key' }, models: ['test/model-a', 'test/model-b'], reserve: 20,
+  fetchImpl: async (url, init) => {
+    if (url.endsWith('/key')) return Response.json({ data: { free_model_daily_requests: { remaining: 40, limit: 50 } } })
+    puzzleDecisionCalls++
+    const body = JSON.parse(init.body)
+    const choice = body.model === 'test/model-a' ? puzzle.best : puzzle.options.find(index => index !== puzzle.best)
+    return Response.json({ answers: { best_move: {
+      type: 'choice', choice: SQUARE_NAMES[choice], confidence: 0.9,
+      probabilities: { [SQUARE_NAMES[choice]]: 0.9 },
+    } } })
+  },
+})
+assert.equal(puzzleDecisionCalls, 2)
+assert.deepEqual(daily.models.map(model => model.correct), [true, false])
+const puzzleQuotaSkipped = await runDailyPuzzle('2026-12-18', {
+  env: { OPENROUTER_API_KEY: 'test-key' },
+  fetchImpl: async () => Response.json({ data: { free_model_daily_requests: { remaining: 20, limit: 50 } } }),
+})
+assert.equal(puzzleQuotaSkipped.skipped, 'quota-reserve')
+assert.equal(puzzleQuotaSkipped.models.length, 0)
+const puzzleValues = new Map()
+const puzzleRedis = {
+  async set(key, value, options) { puzzleValues.set(key, { value, options }) },
+  async get(key) { return puzzleValues.get(key)?.value ?? null },
+  async mget(...keys) { return keys.map(key => puzzleValues.get(key)?.value ?? null) },
+}
+await savePuzzle(puzzleRedis, daily)
+await savePuzzle(puzzleRedis, { ...daily, date: '2026-12-17' })
+assert.equal(puzzleValues.get('decision:daily:2026-12-18').options.ex, 90 * 86400)
+assert.equal((await loadPuzzle(puzzleRedis, '2026-12-18')).best, puzzle.best)
+assert.deepEqual((await loadRecentPuzzles(puzzleRedis, '2026-12-18')).map(record => record.date), ['2026-12-18', '2026-12-17'])
+
 for (const name of storageEnvNames) {
   if (originalStorageEnv[name] === undefined) delete process.env[name]
   else process.env[name] = originalStorageEnv[name]
 }
 
-console.log('✅ seo self-check passed (budget / title / model quality / account failover / API persistence / free APIs / research / search intent / mix / offers / article images)')
+console.log('✅ seo self-check passed (budget / title / model quality / account failover / API persistence / free APIs / research / search intent / mix / offers / article images / decisions)')

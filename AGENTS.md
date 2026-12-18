@@ -20,7 +20,7 @@ src/
 │   ├── page.js            # 首页
 │   ├── nav/               # 导航页（所有页面入口）
 │   ├── ai/ prompt/ ai-compare/ draw-prompts/ prompt-generator/ weekly-report/ maic/ llm-leaderboard/
-│   ├── ai-quiz/ turing-test/ ai-tictactoe/   # AI 互动
+│   ├── ai-quiz/ turing-test/ ai-tictactoe/ ai-decision/   # AI 互动
 │   ├── stock/ guru/       # AI 财经
 │   ├── nvidia/ alibaba/ harness/ claude-code-leak/ news/openclaw/ github-rank/  # AI 资讯
 │   ├── chinese-ai/ free-ai-tools/ ai-art-tools/ ai-coding-tools/ ai-assistants/
@@ -32,7 +32,7 @@ src/
 │   └── api/               # news/ seo/ stock/ subscribe/ newsletter/ health/ og-image
 ├── components/            # SiteHeader/ SiteFooter/ RelatedTools/ Ads/ SubscribeForm/ ShareButtons 等
 └── lib/                   # supabase/ redis/ i18n/ offers/ monetization/ track/ newsletter/ indexnow/ github/
-                           # seo/（auth/budget/generator/pipeline/trends/sources/research/telemetry）· wechat/（遗留）
+                           # decision/ decisionPuzzle（决策模型）· seo/（auth/budget/generator/pipeline/review/trends/sources/research/telemetry）· wechat/（遗留）
 ```
 
 ## 开发规范
@@ -67,6 +67,7 @@ src/
 - 多 Key：`OPENROUTER_API_KEY` 保留主 Key，可选 `OPENROUTER_API_KEYS` 配置额外已有 Key（逗号/空白分隔）；401/402、预算 403、OpenRouter 平台 429 自动换 Key并记录冷却，模型自身错误换模型；健康摘要 `accounts` 只暴露账号序号。
 - 搜索型选题：新闻类选题先抽「读者会搜的实体词」（`lib/seo/intent.js`，如 GPT-5.2 / Claude 4.5 Sonnet）作为写作焦点，并按该词加一次 Tavily 意图检索（3 条短摘要，1 credit），提示词点明「读者搜的是什么」；抽不出实体就退回「标题即话题」，整句英文标题不再要求重复 5-8 次。热点每日上限按「当日已发布热点数」扣减（`lib/seo/mix.js`），配额用完不再抓热点。
 - 质量：首行 H1 标题 + 正文 600–900 词；低于 500 词视为偏短，自动换模型重试。
+- 决策评审：`seo/review.js` 每篇调用一次 OpenRouter Decisions API，同时评审候选标题、无来源具体数据的风险、商业意图与返佣位；选中的标题写回 H1，返佣位写入 `offer` 标记，其余进入 cron 摘要。`DECISION_REVIEW_MODEL` / `DECISION_QUOTA_RESERVE` 可调，失败或剩余额度不足时跳过，不阻塞发布。
 - 发布即推 IndexNow（Bing/Yandex）+ sitemap + SSR。
 - 配图：Cloudflare Workers AI（`CF_ACCOUNT_ID`/`CF_API_TOKEN`，每日 1 万 Neurons 免费）按正文 `![alt](gen:N)` 占位符生成插画，上传 Supabase Storage 公开 bucket `article-images`（先执行 `scripts/article-images-bucket.sql`，上传需 `SUPABASE_SERVICE_ROLE_KEY`）；生图/上传失败或未配置时回落 picsum。**不热链外部图片**（模型写出的 Unsplash/Pexels 链接一律替换）。
 - 社媒文案（X/Reddit/HN）在 `/seo` 后台按需生成 + 一键复制，**人工发布，不自动发帖**（防封号）。
@@ -76,8 +77,9 @@ src/
 - `/api/health` 每日 06:00 UTC：云服务保活 + 报告 `lastCronRun` / `lastCronSummary` / `lastNewsletter`
 - `/api/seo/cron` 每日 07:00 + 08:00 UTC：见上节
 - `/api/newsletter` 每周一 09:00 UTC：近 7 天文章摘要发订阅者（Resend，未配 key 自动跳过）
+- `/api/decision/daily` 每日 09:30 UTC：生成一道唯一最优解井字棋题，两个免费决策模型各投票一次，结果存 Redis 90 天；`/ai-decision` 展示概率与近 14 天成绩，访客操作不调用模型。`DECISION_PUZZLE_MODELS` / `DECISION_PUZZLE_RESERVE` 可调。
 - 外部定时巡检 09:15 UTC：检查文章/云服务/广告位，异常才提醒（非 Vercel cron）
-- 环境变量：`CRON_SECRET`、`OPENROUTER_API_KEY`、`TAVILY_API_KEY`、`SUPABASE_SERVICE_ROLE_KEY` 已配，`OPENROUTER_API_KEYS`、`GITHUB_TOKEN` 可选；API 历史日志与 newsletter 共用 service-role，newsletter 还需 `RESEND_API_KEY`、`NEWSLETTER_FROM`
+- 环境变量：`CRON_SECRET`、`OPENROUTER_API_KEY`、`TAVILY_API_KEY`、`SUPABASE_SERVICE_ROLE_KEY` 已配，`OPENROUTER_API_KEYS`、`GITHUB_TOKEN`、决策模型与额度预留配置可选；API 历史日志与 newsletter 共用 service-role，newsletter 还需 `RESEND_API_KEY`、`NEWSLETTER_FROM`
 
 ## 变现（详见 MONETIZATION.md）
 - 返佣链接：`lib/offers.js`（`AMAZON_TAG` / `TOOL_AFFILIATE` 工具覆盖表，改一处全站生效）

@@ -253,6 +253,7 @@ export async function GET(request) {
         keyword: r.keyword,
         ok: !!r.success,
         pagePath: r.pagePath,
+        review: r.review,
         error: r.success ? undefined : sanitizeError(r.error),
       })),
       models: modelStats,

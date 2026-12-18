@@ -17,6 +17,7 @@ const AI_GAMES = [
   { href: '/ai-quiz', emoji: '🧪', name: 'AI Replacement Quiz' },
   { href: '/turing-test', emoji: '🕵️', name: 'Turing Test' },
   { href: '/ai-tictactoe', emoji: '⭕', name: 'AI Tic-Tac-Toe' },
+  { href: '/ai-decision', emoji: '🧠', name: 'AI Decision Puzzle' },
 ]
 const AI_FINANCE = [
   { href: '/stock', emoji: '📈', name: 'AI Finance' },
@@ -160,6 +161,7 @@ const relatedTools = {
   'ai-quiz': [...AI_GAMES.filter(t => t.href !== '/ai-quiz'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
   'turing-test': [...AI_GAMES.filter(t => t.href !== '/turing-test'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
   'ai-tictactoe': [...AI_GAMES.filter(t => t.href !== '/ai-tictactoe'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
+  'ai-decision': [...AI_GAMES.filter(t => t.href !== '/ai-decision'), { href: '/ai', emoji: '🤖', name: 'AI Tools' }],
 
   default: [
     { href: '/ai', emoji: '🤖', name: 'AI Tools' },

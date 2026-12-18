@@ -14,6 +14,7 @@ export async function GET() {
     { title: 'AI Replacement Index Quiz', url: '/ai-quiz', desc: 'Will AI replace your job?' },
     { title: 'Turing Test Challenge', url: '/turing-test', desc: 'Can you tell AI from human?' },
     { title: 'AI Tic-Tac-Toe', url: '/ai-tictactoe', desc: 'Beat the unbeatable AI' },
+    { title: 'Daily AI Decision Puzzle', url: '/ai-decision', desc: 'Compare AI decision-model choices and confidence' },
     { title: 'AI Weekly Report Generator', url: '/weekly-report', desc: 'Generate a work report in one click' },
     { title: 'GitHub Trending', url: '/github-rank', desc: 'Trending open-source AI projects' },
   ]
