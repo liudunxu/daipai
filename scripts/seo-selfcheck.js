@@ -1,6 +1,6 @@
 /**
  * SEO 引擎自检：node scripts/seo-selfcheck.js
- * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / API 持久化 / 免费 API 解析 / 实时检索 / 搜索型选题 / 每日配比 / 返佣守卫。
+ * 不联网、不碰 DB：验证时间预算 / 标题兜底 / 模型质量 / 多 Key / API 持久化 / 免费 API 解析 / 实时检索 / 搜索型选题 / 每日配比 / 返佣守卫 / 文章配图。
  */
 import assert from 'node:assert'
 
@@ -280,6 +280,9 @@ try {
   assert.equal(await generateSEOArticle('Google launches a brand new AI model that writes code better than humans'), qualityArticle)
   assert.ok(completionPrompt.includes('never a phrase to repeat verbatim'))
   assert.ok(!completionPrompt.includes('naturally 5-8 times'))
+  // 配图：提示词只教占位符，不再让模型编造真实图片 URL
+  assert.ok(completionPrompt.includes('(gen:1)'))
+  assert.ok(!completionPrompt.includes('Unsplash'))
 } finally {
   globalThis.fetch = originalFetch
   if (originalPrimaryKey === undefined) delete process.env.OPENROUTER_API_KEY
@@ -337,9 +340,122 @@ const queue = buildDailyQueue({
 })
 assert.deepEqual(queue.map(row => row.keyword), ['news1', 'kw1', 'kw2']) // 配额外的热点不进队，重复的只进一次
 
+// 11) 文章配图：占位符/外链解析、提示词、生成请求、失败回落 picsum、绝不残留外链或 gen: 标记
+const {
+  applyArticleImages, buildImagePath, buildImagePrompt, generateImage, getFallbackImageUrl,
+  isImageGenerationEnabled, isUsableAlt, parseArticleImages,
+} = await import('../src/lib/seo/images.js')
+const imgEnv = {
+  CF_ACCOUNT_ID: 'acct-test', CF_API_TOKEN: 'cf-token-test',
+  NEXT_PUBLIC_SUPABASE_URL: 'https://test.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'service-role-test',
+}
+assert.equal(isImageGenerationEnabled({}), false)
+assert.equal(isImageGenerationEnabled({ CF_ACCOUNT_ID: 'a', CF_API_TOKEN: 't' }), false) // 缺 Storage 凭证同样不发请求
+assert.equal(isImageGenerationEnabled(imgEnv), true)
+const parsed = parseArticleImages('# T\n\n![A robot sorting a messy inbox into neat folders](gen:1)\n\n![cover](https://images.unsplash.com/photo-1?w=800 "Source: Unsplash")\n')
+assert.equal(parsed.length, 2)
+assert.equal(parsed[0].isPlaceholder, true)
+assert.equal(parsed[1].isPlaceholder, false)
+assert.equal(parsed[1].url, 'https://images.unsplash.com/photo-1?w=800')
+assert.equal(isUsableAlt('A robot sorting a messy inbox into neat folders'), true)
+assert.equal(isUsableAlt('cover'), false)
+const imagePrompt = buildImagePrompt('A robot sorting a messy inbox into neat folders')
+assert.ok(imagePrompt.startsWith('A robot sorting a messy inbox into neat folders, '))
+assert.ok(imagePrompt.includes('no text'))
+assert.equal(buildImagePath('mxr97syg491w', 2), 'mxr97syg491w-2.jpg')
+assert.equal(buildImagePath('../etc/passwd', 1), 'etcpasswd-1.jpg')
+let cfCall = null
+const fakeBytes = Buffer.from('fake-jpeg-bytes')
+const cfBytes = await generateImage('a cat', {
+  env: { ...imgEnv, CF_IMAGE_STEPS: '6', CF_IMAGE_WIDTH: '1280', CF_IMAGE_HEIGHT: '720' },
+  fetchImpl: async (url, init) => {
+    cfCall = { url, init, body: JSON.parse(init.body) }
+    return Response.json({ success: true, result: { image: fakeBytes.toString('base64') } })
+  },
+})
+assert.ok(cfCall.url.startsWith('https://api.cloudflare.com/client/v4/accounts/acct-test/ai/run/@cf/black-forest-labs/flux-1-schnell'))
+assert.equal(new Headers(cfCall.init.headers).get('authorization'), 'Bearer cf-token-test')
+assert.deepEqual(cfCall.body, { prompt: 'a cat', steps: 6, width: 1280, height: 720 })
+assert.ok(cfBytes.equals(fakeBytes))
+await assert.rejects(() => generateImage('a cat', {
+  env: imgEnv,
+  fetchImpl: async () => Response.json({ success: false, errors: [{ message: 'daily neurons exceeded' }] }, { status: 429 }),
+}), /429/)
+
+// 回填：占位符与外链都换成自有 Storage 链接；生成失败的那张回落 picsum
+const uploaded = []
+const fakeUpload = async (buffer, path) => {
+  uploaded.push(path)
+  return `https://test.supabase.co/storage/v1/object/public/article-images/${path}`
+}
+const articleWithImages = [
+  '# How To Use ChatGPT',
+  '',
+  'Intro paragraph that stays.',
+  '',
+  '![A robot sorting a messy inbox into neat folders](gen:1)',
+  '',
+  '## 1. One',
+  '',
+  'Body.',
+  '',
+  '![A person comparing two laptop screens side by side](gen:2)',
+  '',
+  '![cover](https://images.unsplash.com/photo-1?w=800)',
+  '',
+].join('\n')
+const originalWarn2 = console.warn
+console.warn = () => {}
+let illustrated
+try {
+  illustrated = await applyArticleImages(articleWithImages, {
+    keyword: 'how to use ChatGPT',
+    title: 'How To Use ChatGPT',
+    articleId: 'abc123',
+    env: imgEnv,
+    generate: async (p) => {
+      if (p.includes('laptop')) throw new Error('neurons exhausted')
+      return fakeBytes
+    },
+    upload: fakeUpload,
+  })
+} finally {
+  console.warn = originalWarn2
+}
+assert.deepEqual([...uploaded].sort(), ['abc123-1.jpg', 'abc123-3.jpg'])
+assert.ok(illustrated.includes('![A robot sorting a messy inbox into neat folders](https://test.supabase.co/storage/v1/object/public/article-images/abc123-1.jpg)'))
+assert.ok(illustrated.includes(`![A person comparing two laptop screens side by side](${getFallbackImageUrl('how to use ChatGPT', 2)})`))
+assert.ok(!illustrated.includes('unsplash'))
+assert.ok(!illustrated.includes('gen:'))
+assert.ok(illustrated.includes('Intro paragraph that stays.'))
+
+// 未配置凭证：不发任何请求，图位全部回落 picsum
+let generateCalled = false
+const disabled = await applyArticleImages(articleWithImages, {
+  keyword: 'kw', title: 'T', articleId: 'abc', env: {},
+  generate: async () => { generateCalled = true; return fakeBytes },
+  upload: fakeUpload,
+})
+assert.equal(generateCalled, false)
+assert.ok(!disabled.includes('unsplash') && !disabled.includes('gen:'))
+assert.equal((disabled.match(/picsum\.photos/g) || []).length, 3)
+// 一个图位都没有：按标题补一张 hero，插在 H1 之后
+const hero = await applyArticleImages('# Title Here\n\nIntro paragraph.', {
+  keyword: 'kw', title: 'Title Here', articleId: 'abc', env: imgEnv,
+  generate: async () => fakeBytes, upload: fakeUpload,
+})
+assert.equal(hero, '# Title Here\n\n![Illustration for Title Here](https://test.supabase.co/storage/v1/object/public/article-images/abc-1.jpg)\n\nIntro paragraph.')
+// 超过上限的图位直接删掉；写坏的 gen: 标记也不会残留
+const many = Array.from({ length: 8 }, (_, i) => `![Illustration number ${i} of a robot at work](gen:${i + 1})`).join('\n\n')
+const capped = await applyArticleImages(many + '\n\n![broken marker](gen: 1)', {
+  keyword: 'kw', title: 'T', articleId: 'abc', env: {}, generate: async () => fakeBytes, upload: fakeUpload, maxImages: 6,
+})
+assert.equal((capped.match(/picsum\.photos/g) || []).length, 6)
+assert.ok(!capped.includes('gen:'))
+
 for (const name of storageEnvNames) {
   if (originalStorageEnv[name] === undefined) delete process.env[name]
   else process.env[name] = originalStorageEnv[name]
 }
 
-console.log('✅ seo self-check passed (budget / title / model quality / account failover / API persistence / free APIs / research / search intent / mix / offers)')
+console.log('✅ seo self-check passed (budget / title / model quality / account failover / API persistence / free APIs / research / search intent / mix / offers / article images)')

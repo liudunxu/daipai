@@ -53,6 +53,7 @@
 - [x] 重写优先级回填 SQL 已执行并验证：12/14 补位跑取到的正是 `how to use ChatGPT`，14 篇约 12/18 重写完
 - [x] **Google Search Console**：DNS 验证完成（TXT 记录已确认）+ sitemap 已提交（12/14）。旧中文页全 404、索引残留数周内自清；新英文页等收录起量，GSC 后台可看收录状态/覆盖错误，重点页可手动 Request Indexing
 - [ ] GA4 把 `affiliate_click` / `lead_open` 设为转化
+- [ ] 文章配图（Cloudflare Workers AI）待启用：把 `CF_ACCOUNT_ID`/`CF_API_TOKEN`（Workers AI Read+Edit）配到 Vercel 与 .env.local，并在 Supabase 执行 `scripts/article-images-bucket.sql`；未配时新文章回落 picsum 随机图
 
 ## ⏳ 规模期再做（收益低/风险高，延后）
 - [ ] 根布局静态化渲染（日 UV 上千后再做）

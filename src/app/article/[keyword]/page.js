@@ -18,6 +18,9 @@ const ARTICLE_CSS = `
   .article-content p:first-child { margin-top: 0; }
   .article-content p:last-child { margin-bottom: 0; }
   .article-content img { max-width: 100%; height: auto; margin: 15px 0; border-radius: 4px; }
+  .article-content figure.gen-figure { margin: 22px 0; }
+  .article-content img.gen-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; border-radius: 8px; }
+  .article-content figure.gen-figure figcaption { margin-top: 8px; font-size: 12px; color: #999; text-align: center; }
   .article-content ul, .article-content ol { margin: 18px 0; padding-left: 28px; }
   .article-content li { margin: 8px 0; line-height: 1.8; }
   .article-content blockquote { margin: 15px 0; padding: 10px 15px; background: #f8f8f8; border-left: 3px solid #ccc; color: #666; }

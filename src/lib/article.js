@@ -61,6 +61,23 @@ function sanitize(html) {
     .replace(/(href|src)\s*=\s*(['"])\s*javascript:[^'"]*\2/gi, '$1=$2#$2')
 }
 
+/**
+ * 自有 Storage 里的生成配图：包成 figure + 「AI 生成插画」说明，
+ * 首张（hero）eager + 高优先级，其余 lazy；外链兜底图（picsum）保持原样。
+ */
+function decorateGeneratedImages(html) {
+  const marker = `/storage/v1/object/public/${process.env.ARTICLE_IMAGE_BUCKET || 'article-images'}/`
+  let first = true
+  return html.replace(/<img\b[^>]*>/gi, (tag) => {
+    if (!tag.includes(marker)) return tag
+    const src = /src="([^"]*)"/i.exec(tag)?.[1] || ''
+    const alt = /alt="([^"]*)"/i.exec(tag)?.[1] || ''
+    const loading = first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'
+    first = false
+    return `<figure class="gen-figure"><img class="gen-image" src="${src}" alt="${alt}" ${loading} decoding="async"><figcaption>AI-generated illustration</figcaption></figure>`
+  })
+}
+
 /** Markdown -> 带样式的 HTML（与服务端渲染共用） */
 export function renderArticleHtml(md) {
   if (!md) return ''
@@ -70,7 +87,7 @@ export function renderArticleHtml(md) {
     return `<img class="rounded-xl w-full max-w-2xl mx-auto my-8 shadow-lg" loading="lazy"${attrs}>`
   })
   html = html.replace(/<p>\s*<\/p>/gi, '')
-  return sanitize(html)
+  return sanitize(decorateGeneratedImages(html))
 }
 
 /** 从 HTML 中提取第一张图，用作 og:image */

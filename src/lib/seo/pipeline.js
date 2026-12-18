@@ -1,5 +1,6 @@
 import { generateSEOArticle, extractMetadata } from './generator'
-import { ensureLeadingH1 } from '../articleTitle'
+import { applyArticleImages } from './images'
+import { ensureLeadingH1, resolveArticleTitle } from '../articleTitle'
 import { pingIndexNow } from '../indexnow'
 import { supabase } from '../supabase'
 
@@ -11,41 +12,7 @@ export function generateShortId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
 }
 
-async function checkImageAccessible(url) {
-  // 仅直连 HEAD、短超时；不走慢代理，避免拖垮函数时长
-  try {
-    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(3000) })
-    return response.ok
-  } catch {
-    return false
-  }
-}
-
-function getFallbackImageUrl(keyword, index) {
-  const seed = encodeURIComponent(keyword.slice(0, 15) + index)
-  return `https://picsum.photos/seed/${seed}/800/400`
-}
-
-async function validateAndFixImages(content, keyword) {
-  const imageRegex = /!\[([^\]]*)\]\(([^)]+)\)/g
-  const images = []
-  let match
-  while ((match = imageRegex.exec(content)) !== null) {
-    images.push({ fullMatch: match[0], alt: match[1], url: match[2] })
-  }
-  if (images.length === 0) return content
-
-  // 并行校验，最多取前 6 张，控制总耗时
-  const subset = images.slice(0, 6)
-  const results = await Promise.all(subset.map(img => checkImageAccessible(img.url)))
-  let fixedContent = content
-  subset.forEach((img, i) => {
-    if (!results[i]) {
-      fixedContent = fixedContent.replace(img.fullMatch, `![${img.alt}](${getFallbackImageUrl(keyword, i)})`)
-    }
-  })
-  return fixedContent
-}
+// 配图逻辑见 ./images.js：按占位符生成插画并托管到自有 Storage，失败回落 picsum。
 
 /**
  * 生成并保存一篇 SEO 文章（generate 路由与每日 Cron 共用）。
@@ -61,12 +28,17 @@ export async function generateAndSaveArticle({ keyword, userContent, targetQuery
   }
 
   const content = await generateSEOArticle(effectiveKeyword, userContent, { targetQuery })
-  const fixedContent = await validateAndFixImages(content, effectiveKeyword)
+  // 配图：按正文里的 gen:N 占位符生成插画并托管到自有 Storage；失败回落 picsum，不阻塞发布
+  const articleId = generateShortId()
+  const fixedContent = await applyArticleImages(content, {
+    keyword: effectiveKeyword,
+    title: resolveArticleTitle({ keyword: effectiveKeyword, content }),
+    articleId,
+  })
   const metadata = await extractMetadata(fixedContent, effectiveKeyword, userContent)
   // 正文保证有一个规范 H1：模型漏写、或把 H1 写成裸关键词时补/换，页面 H1 与标题保持一致
   const finalContent = ensureLeadingH1(fixedContent, metadata.title, effectiveKeyword)
 
-  const articleId = generateShortId()
   const articlePath = `/article/${articleId}`
   const now = new Date().toISOString()
 

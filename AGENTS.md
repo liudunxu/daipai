@@ -68,6 +68,7 @@ src/
 - 搜索型选题：新闻类选题先抽「读者会搜的实体词」（`lib/seo/intent.js`，如 GPT-5.2 / Claude 4.5 Sonnet）作为写作焦点，并按该词加一次 Tavily 意图检索（3 条短摘要，1 credit），提示词点明「读者搜的是什么」；抽不出实体就退回「标题即话题」，整句英文标题不再要求重复 5-8 次。热点每日上限按「当日已发布热点数」扣减（`lib/seo/mix.js`），配额用完不再抓热点。
 - 质量：首行 H1 标题 + 正文 600–900 词；低于 500 词视为偏短，自动换模型重试。
 - 发布即推 IndexNow（Bing/Yandex）+ sitemap + SSR。
+- 配图：Cloudflare Workers AI（`CF_ACCOUNT_ID`/`CF_API_TOKEN`，每日 1 万 Neurons 免费）按正文 `![alt](gen:N)` 占位符生成插画，上传 Supabase Storage 公开 bucket `article-images`（先执行 `scripts/article-images-bucket.sql`，上传需 `SUPABASE_SERVICE_ROLE_KEY`）；生图/上传失败或未配置时回落 picsum。**不热链外部图片**（模型写出的 Unsplash/Pexels 链接一律替换）。
 - 社媒文案（X/Reddit/HN）在 `/seo` 后台按需生成 + 一键复制，**人工发布，不自动发帖**（防封号）。
 - 可观测性：`/api/health` 的 `lastCronSummary`（`dailyTotal` / `skipped` 原因 / `pendingTotal` 关键词余量 / 模型表现），巡检不用翻 Vercel 日志。
 

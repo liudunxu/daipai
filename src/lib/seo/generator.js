@@ -298,13 +298,13 @@ function buildGeneratePrompt(keyword, userContent, research = '', targetQuery = 
 
 ## Structure
 - Intro: 1-2 sentences stating the core point and what the reader gains. Keep it under 160 characters (it becomes the meta description). Separate it from the body with a blank line.
-- Body: 3-4 sections. Each: H2 heading ("## 1. ...") -> bold core sentence -> 1-2 explanatory paragraphs (80-120 words, full sentences, concrete examples) -> 2-4 bullet points written as complete sentences -> a relevant image.
+- Body: 3-4 sections. Each: H2 heading ("## 1. ...") -> bold core sentence -> 1-2 explanatory paragraphs (80-120 words, full sentences, concrete examples) -> 2-4 bullet points written as complete sentences.
 - Conclusion: 3 bold key takeaways + one actionable suggestion. No filler.
 
 ## Images (important)
-- Include 3-4 images spread through the article, each right after the related text.
-- Use real, accessible URLs from free sources (Pexels/Pixabay/Unsplash/Wikimedia). No placeholders or local paths.
-- Format: ![alt](URL "Source: xxx")
+- Include exactly 3 images: one right after the H1, one after the 2nd section, one after the 3rd section.
+- Never write a real URL. Use only this placeholder syntax: ![what the picture shows](gen:1), ![what the picture shows](gen:2), ![what the picture shows](gen:3)
+- The alt text is the picture description (10-20 words): a concrete visual scene, no brand logos, no real people, no text in the picture.
 
 ## SEO
 1. Length: 600-900 words of body text. Hard requirement: every body section is at least 150 words. Do not stop early, summarize, or cut sections short.
@@ -317,7 +317,7 @@ function buildGeneratePrompt(keyword, userContent, research = '', targetQuery = 
 - Blank lines between paragraphs, especially around intro and conclusion.
 
 ## Output
-Output only the article, no preamble. The first line must be the "# Title" H1. End with a cover image line: ![cover](URL) for social sharing.`
+Output only the article, no preamble. The first line must be the "# Title" H1.`
 }
 
 
