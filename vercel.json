@@ -18,7 +18,7 @@
     },
     {
       "path": "/api/decision/daily",
-      "schedule": "30 9 * * *"
+      "schedule": "30 6 * * *"
     }
   ],
   "functions": {

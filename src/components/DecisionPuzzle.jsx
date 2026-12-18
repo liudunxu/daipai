@@ -19,7 +19,7 @@ function topProbabilities(model) {
 
 export default function DecisionPuzzle({ puzzle, squareNames }) {
   const [picked, setPicked] = useState(null)
-  const { board, best, toMove, kind, models = [] } = puzzle
+  const { board, best, toMove, kind, models = [], skipped } = puzzle
   const answered = picked !== null
   const votes = {}
   for (const model of models) {
@@ -89,7 +89,11 @@ export default function DecisionPuzzle({ puzzle, squareNames }) {
         {!answered ? (
           <p className="text-white/60 text-sm">Make your pick first. The answer and model probability distributions will appear here.</p>
         ) : models.length === 0 ? (
-          <p className="text-white/60 text-sm">Today&apos;s model votes have not been generated yet. The daily job runs at 09:30 UTC; you can still solve the puzzle above.</p>
+          <p className="text-white/60 text-sm">
+            {skipped === 'quota-reserve'
+              ? 'Model votes were skipped today to preserve the shared free quota for article generation. You can still solve the puzzle above.'
+              : 'Today\'s model votes have not been generated yet. The daily job runs at 06:30 UTC; you can still solve the puzzle above.'}
+          </p>
         ) : (
           <ul className="space-y-5">
             {models.map(model => (

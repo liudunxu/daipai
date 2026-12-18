@@ -77,7 +77,7 @@ src/
 - `/api/health` 每日 06:00 UTC：云服务保活 + 报告 `lastCronRun` / `lastCronSummary` / `lastNewsletter`
 - `/api/seo/cron` 每日 07:00 + 08:00 UTC：见上节
 - `/api/newsletter` 每周一 09:00 UTC：近 7 天文章摘要发订阅者（Resend，未配 key 自动跳过）
-- `/api/decision/daily` 每日 09:30 UTC：生成一道唯一最优解井字棋题，两个免费决策模型各投票一次，结果存 Redis 90 天；`/ai-decision` 展示概率与近 14 天成绩，访客操作不调用模型。`DECISION_PUZZLE_MODELS` / `DECISION_PUZZLE_RESERVE` 可调。
+- `/api/decision/daily` 每日 06:30 UTC（在文章生成前运行）：生成一道唯一最优解井字棋题，两个免费决策模型各投票一次，结果存 Redis 90 天；`/ai-decision` 展示概率与近 14 天成绩，访客操作不调用模型。`DECISION_PUZZLE_MODELS` / `DECISION_PUZZLE_RESERVE` 可调。
 - 外部定时巡检 09:15 UTC：检查文章/云服务/广告位，异常才提醒（非 Vercel cron）
 - 环境变量：`CRON_SECRET`、`OPENROUTER_API_KEY`、`TAVILY_API_KEY`、`SUPABASE_SERVICE_ROLE_KEY` 已配，`OPENROUTER_API_KEYS`、`GITHUB_TOKEN`、决策模型与额度预留配置可选；API 历史日志与 newsletter 共用 service-role，newsletter 还需 `RESEND_API_KEY`、`NEWSLETTER_FROM`
 
